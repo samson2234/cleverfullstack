@@ -5,7 +5,7 @@ Method: Scrum-style, scaled down for a small team. **One-week sprints**, one pot
 ## Roles
 | Role | Who | Responsibility |
 |---|---|---|
-| Product Owner | Henry George | Owns the backlog order and acceptance; decides what is true/publishable |
+| Product Owner | Falope Henry Sam | Owns the backlog order and acceptance; decides what is true/publishable |
 | Developer(s) | Henry + Claude (pair) → team experts later | Build, test, demo |
 | Scrum Master | Rotates / Henry | Keeps sprint scope honest, removes blockers |
 

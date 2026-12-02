@@ -1,6 +1,6 @@
 # CleverStack — Software Requirements Specification (living document)
 
-Version 0.2 · 2026-10-05 · Owner: Henry George (product owner) · Status key: ✅ verified by automated test · 🟡 implemented, not yet verified at production scale · ⬜ planned
+Version 0.2 · 2026-10-05 · Owner: Falope Henry Sam (product owner) · Status key: ✅ verified by automated test · 🟡 implemented, not yet verified at production scale · ⬜ planned
 
 ## 1. Purpose and scope
 CleverStack is an agency platform: a fast public marketing site that ranks on Google and converts paid traffic, plus a back office (CRM) that manages leads, clients and past clients, collects verified reviews, and re-engages past clients. It must stay light, keep working under traffic spikes, and be extended by adding data (services, niches, countries) rather than rewriting pages.

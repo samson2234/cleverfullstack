@@ -8,7 +8,7 @@
   if (window.CSWidget) return;
   var me = document.currentScript, base = (me && me.src) || location.href;
   function asset(name) { var v = me && me.getAttribute(name); return v ? new URL(v, base).href : ''; }
-  var KEY = 'cleverstack_chat', AGENT = 'Henry George', FIRST = 'Henry';
+  var KEY = 'cleverstack_chat', AGENT = 'Falope Henry Sam', FIRST = 'Henry';
   var store = { get: function () { try { return JSON.parse(localStorage.getItem(KEY) || 'null') || {}; } catch (e) { return {}; } },
     set: function (o) { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} } };
   var state = store.get(), panel = null, thread = null, since = '', busy = false, timer = null, peekTimer = null, isOpen = false, editMinutes = 15, lastSeen = state.seen || 0;

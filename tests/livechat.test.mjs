@@ -41,7 +41,7 @@ test('starting a chat returns a private token, emails the owner and the visitor,
   assert.equal(t.body.conversation.subject, 'Website chat');
   assert.equal(t.body.messages.length, 2);
   assert.equal(t.body.messages[0].from, 'you');
-  assert.equal(t.body.messages[1].name, 'Henry George');
+  assert.equal(t.body.messages[1].name, 'Falope Henry Sam');
   assert.match(t.body.messages[1].body, /within an hour/);
 });
 

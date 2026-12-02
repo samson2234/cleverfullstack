@@ -89,7 +89,7 @@ Yes. We start with a short review of the code, infrastructure and open issues, t
 - Location: remote, worldwide
 
 ## Founder
-Henry George, full-stack developer and founder of CleverStack.
+Falope Henry Sam, full-stack developer and founder of CleverStack.
 
 ## Team
 - Clever Web, Full Stack Developer & Zoho CRM Expert. Builds web apps, dashboards and SaaS MVPs with React, Next.js and Node, plus Wix and WordPress business sites and Zoho CRM automation.

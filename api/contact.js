@@ -150,7 +150,7 @@ async function handler(req, res) {
         if (isChat) {
           submission.chatToken = token;
           const first = submission.name.split(/\s+/)[0];
-          await addMessage(conversation.id, { sender: 'system', staffName: 'Henry George', log: false,
+          await addMessage(conversation.id, { sender: 'system', staffName: 'Falope Henry Sam', log: false,
             body: 'Thanks, ' + first + '! I\'ve got your message and I usually reply within an hour. If you leave this page, I\'ll also email you at ' + submission.email + ' as soon as I reply, so you won\'t miss it. Feel free to add any details in the meantime.' });
         }
         // the team's phones (CRM Inbox notifications). Never throws.

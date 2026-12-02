@@ -17,7 +17,7 @@ converts. Owner decisions (13 Nov 2026) are recorded at the bottom.
 ## Phase 1: "Chat with Henry" on every page, WhatsApp removed
 - The WhatsApp floating bubble, header button, hero buttons, mobile bar button and in-text links become chat
   buttons (links to `/contact?chat=1` so they still work without JavaScript).
-- Clicking opens a chat window styled like WhatsApp / Messenger: Henry George's avatar, "Typically replies within
+- Clicking opens a chat window styled like WhatsApp / Messenger: Falope Henry Sam's avatar, "Typically replies within
   an hour", a welcome message.
 - Before the first message the visitor gives their name and email ("so we can reply if you leave"), then writes.
 - Starting a chat goes through the contact pipeline with `chat: true`: CRM contact, lead score (page, UTM,
@@ -53,7 +53,7 @@ Every phase: tests, deploy, live check before the next one.
 
 ## Owner decisions (13 Nov 2026)
 1. Name and email are asked before the first message.
-2. The chat shows Henry George (a real person builds more trust). A photo is needed; until then the avatar uses
+2. The chat shows Falope Henry Sam (a real person builds more trust). A photo is needed; until then the avatar uses
    his initials.
 3. Reply promise: "Typically replies within an hour".
 4. Automatic reply when a chat starts, so nobody waits in silence; the owner is notified and replies.
