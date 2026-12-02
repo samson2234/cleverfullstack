@@ -1,4 +1,4 @@
-// Source for blog/should-i-fix-or-rebuild-my-website.html — built by `npm run blog`
+// Source for blog/should-i-fix-or-rebuild-my-website.html, built by `npm run blog`
 module.exports = {
   id: 'should-i-fix-or-rebuild-my-website',
   title: 'Should I Fix My Website or Rebuild It? A Simple Decision Guide',

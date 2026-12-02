@@ -1,4 +1,4 @@
-// Service pages (SEO plan Phase 2.1). Built by scripts/build-landing.js — edit here, then run `npm run landing`.
+// Service pages (SEO plan Phase 2.1). Built by scripts/build-landing.js, edit here, then run `npm run landing`.
 // Rules: prices and delivery times only from the published packages on /services; case studies only from
 // work-src/projects.json (described by what was built, no unverified percentages); plain text (escaped by the builder).
 module.exports = [

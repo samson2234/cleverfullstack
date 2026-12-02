@@ -1,4 +1,4 @@
-// Source for blog/wordpress-vs-custom-website-law-firm.html — built by `npm run blog`
+// Source for blog/wordpress-vs-custom-website-law-firm.html, built by `npm run blog`
 module.exports = {
   id: 'wordpress-vs-custom-website-law-firm',
   title: 'WordPress vs a Custom Website for a Law Firm: Which Is Right?',

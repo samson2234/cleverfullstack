@@ -1,4 +1,4 @@
-// Source for blog/how-to-get-more-client-reviews.html — built by `npm run blog`
+// Source for blog/how-to-get-more-client-reviews.html, built by `npm run blog`
 module.exports = {
   id: 'how-to-get-more-client-reviews',
   title: 'How to Get More Client Reviews (and Use Them to Win New Customers)',

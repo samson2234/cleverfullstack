@@ -50,7 +50,7 @@ test('no mojibake: no UTF-8 text saved through the wrong encoding (e.g. a checkm
 });
 
 test('header: every page highlights exactly the section it belongs to', () => {
-  const MAP = { 'index.html': 'index', 'about.html': 'about', 'services.html': 'services', 'portfolio.html': 'portfolio', 'portfolio-detail.html': 'portfolio', 'case-studies.html': 'portfolio', 'reviews.html': 'reviews', 'review.html': 'reviews', 'contact.html': 'contact', 'welcome-back.html': 'contact' };
+  const MAP = { 'index.html': 'index', 'about.html': 'about', 'services.html': 'services', 'portfolio.html': 'portfolio', 'portfolio-detail.html': 'portfolio', 'case-studies.html': 'portfolio', 'reviews.html': 'reviews', 'review.html': 'reviews', 'contact.html': 'contact', 'welcome-back.html': 'contact', 'pricing.html': 'pricing' };
   const norm = (href, rel) => (rel.startsWith('blog/') && href === 'index.html') ? 'blog' : (href.replace(/^\.\.\//, '').replace(/\/index\.html$/, '').replace(/\.html$/, '') || 'index');
   for (const file of htmlFiles(root)) {
     const rel = path.relative(root, file).replace(/\\/g, '/');

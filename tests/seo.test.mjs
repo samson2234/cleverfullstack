@@ -353,7 +353,7 @@ test('translation page: substantial, linked from /services and llms.txt, honest,
   assert.ok(read('services.html').includes('href="/translation-services"'), 'linked from /services');
   assert.ok(read('llms.txt').includes(SITE + '/translation-services'), 'listed in llms.txt');
   assert.ok(read('sitemap.xml').includes('<loc>' + SITE + '/translation-services</loc>'), 'in the sitemap');
-  assert.ok(!read('index.html').includes('href="/translation-services"'), 'kept out of the site-wide footer');
+  assert.ok(!(read('index.html').match(/<footer[\s\S]*<\/footer>/) || [''])[0].includes('href="/translation-services"'), 'kept out of the site-wide footer (the Services mega menu may link it)');
   const j = ld(html);
   assert.equal(j.find((x) => x['@type'] === 'Service').provider['@id'], SITE + '/#organization');
   assert.equal(j.find((x) => x['@type'] === 'FAQPage').mainEntity.length, p.faqs.length);
@@ -361,4 +361,8 @@ test('translation page: substantial, linked from /services and llms.txt, honest,
   assert.doesNotMatch(html, /\+1 \(575\)|575\) 336|falopesamson|@gmail\.com|Kemah/i, 'no personal contact details from the CV');
   assert.doesNotMatch(text, /\d+(\.\d+)?%/, 'no unsourced percentages');
   assert.doesNotMatch(html, /Altagram/i, 'no company names from job applications');
+});
+
+test('no long dashes (—) in the text of any public page (owner request, Dec 2026)', () => {
+  execFileSync(process.execPath, [path.join(root, 'scripts/no-em-dash.js'), '--check'], { cwd: root, stdio: 'pipe' });
 });

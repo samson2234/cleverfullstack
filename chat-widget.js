@@ -1,6 +1,6 @@
-/* chat-widget.js — website chat with Henry (replaces the old WhatsApp buttons). Any [data-chat-open] link opens it;
+/* chat-widget.js, website chat with Henry (replaces the old WhatsApp buttons). Any [data-chat-open] link opens it;
    without JavaScript those links go to /contact?chat=1, which opens it on arrival. First message goes through
-   /api/contact (chat:true) — that creates the CRM conversation, emails the owner and returns the visitor's private
+   /api/contact (chat:true), that creates the CRM conversation, emails the owner and returns the visitor's private
    token. After that the thread is the same conversation as /messages and the CRM Inbox (api/portal.js).
    chat-ui.js/.css and chat-widget.css load only when the chat is first opened. */
 (function () {

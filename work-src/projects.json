@@ -156,7 +156,7 @@
       "country": "Germany"
     },
     "goal": "Create an SEO-optimized WordPress blog designed to generate affiliate income through product reviews, comparison articles, and tutorial content with ad integration.",
-    "challenges": "Balancing SEO requirements with reader experience — the site needed to rank on Google while keeping readers engaged and clicking through to affiliate offers.",
+    "challenges": "Balancing SEO requirements with reader experience, the site needed to rank on Google while keeping readers engaged and clicking through to affiliate offers.",
     "solutions": "Built a custom WordPress theme with schema markup, optimized Core Web Vitals, and a strategic internal linking structure. Integrated Ezoic ads and Amazon Associates with custom placement controls.",
     "outcome": "The blog reached 15,000 monthly visitors within 4 months. Affiliate commission income grew steadily month-over-month, with top articles ranking on the first page of Google.",
     "skills": [
@@ -376,7 +376,7 @@
     "goal": "Build an AI-powered music platform where listeners can track every listen, battle genre rivals, get AI song suggestions, and mint their sonic legacy as NFTs on Solana.",
     "challenges": "Bringing together AI-driven personalization, real-time listening analytics, and blockchain minting in one cohesive experience that feels effortless for everyday music fans.",
     "solutions": "Architected a Next.js application powered by Google Gemini for song suggestions and genre-rivalry matchmaking. Integrated Solana Web3 minting so users can tokenize their listening history and achievements as on-chain collectibles.",
-    "outcome": "The platform ships a fully on-chain \"sonic legacy\" — users mint listening milestones as NFTs — while the Gemini-powered recommendation engine keeps listeners engaged session after session.",
+    "outcome": "The platform ships a fully on-chain \"sonic legacy\", users mint listening milestones as NFTs, while the Gemini-powered recommendation engine keeps listeners engaged session after session.",
     "skills": [
       "Next.js",
       "Solana",
@@ -404,7 +404,7 @@
     "goal": "Create a real-time collaborative research management platform that lets academic teams organize projects, share findings, and work together seamlessly from anywhere.",
     "challenges": "Designing real-time collaboration that handles concurrent edits, versioning, and role-based access without losing speed or overwhelming researchers used to simpler tools.",
     "solutions": "Built a Next.js frontend with an Express and Node.js backend. Implemented live document sync and activity feeds so every collaborator sees updates instantly, with granular permissions per project.",
-    "outcome": "Research teams can manage the full lifecycle of a project — from proposal to publication — in one place, keeping every draft, note, and citation in sync while cutting coordination overhead.",
+    "outcome": "Research teams can manage the full lifecycle of a project, from proposal to publication, in one place, keeping every draft, note, and citation in sync while cutting coordination overhead.",
     "skills": [
       "Express",
       "Next.js",

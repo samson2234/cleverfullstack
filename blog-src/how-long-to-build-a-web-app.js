@@ -1,4 +1,4 @@
-// Source for blog/how-long-to-build-a-web-app.html — built by `npm run blog`
+// Source for blog/how-long-to-build-a-web-app.html, built by `npm run blog`
 module.exports = {
   id: 'how-long-to-build-a-web-app',
   title: 'How Long Does It Take to Build a Web App? Realistic Timelines, Stage by Stage',

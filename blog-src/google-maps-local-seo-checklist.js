@@ -1,4 +1,4 @@
-// Source for blog/google-maps-local-seo-checklist.html — built by `npm run blog`
+// Source for blog/google-maps-local-seo-checklist.html, built by `npm run blog`
 module.exports = {
   id: 'google-maps-local-seo-checklist',
   title: 'How to Show Up on Google Maps and "Near Me" Searches: A Local Business Checklist',

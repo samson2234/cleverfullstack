@@ -1,4 +1,4 @@
-// Source for blog/zoho-crm-vs-hubspot.html — built by `npm run blog`
+// Source for blog/zoho-crm-vs-hubspot.html, built by `npm run blog`
 module.exports = {
   id: 'zoho-crm-vs-hubspot',
   title: 'Zoho CRM vs HubSpot: Which CRM Is Right for a Small Business?',

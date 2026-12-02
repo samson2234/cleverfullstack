@@ -1,4 +1,4 @@
-// Source for blog/upwork-fiverr-vs-development-team.html — built by `npm run blog`
+// Source for blog/upwork-fiverr-vs-development-team.html, built by `npm run blog`
 module.exports = {
   id: 'upwork-fiverr-vs-development-team',
   title: 'Upwork or Fiverr vs a Dedicated Development Team: Which Should You Hire?',

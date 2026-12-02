@@ -1,0 +1,153 @@
+#!/usr/bin/env node
+// scripts/apply-redesign.js: puts the 2027 redesign on every public page. Safe to run again and again.
+//   - fonts: Bricolage Grotesque (headings), Geist (text), Geist Mono (labels)
+//   - theme.css after style.css, site-nav.js before </body>
+//   - header: the Services link gets the mega menu (built from landing-src, so new service pages appear by themselves)
+//     and a Pricing link after it
+//   - homepage blocks between markers: <!--svc-directory-->, <!--pk3--> (3 packages read from services.html)
+// Run after the page builders (blog, landing, work, pricing), then npm run assets.
+const fs = require('fs');
+const path = require('path');
+
+const ROOT = path.resolve(__dirname, '..');
+const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const FONTS = 'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&amp;family=Geist:wght@400..700&amp;family=Geist+Mono:wght@400..600&amp;display=swap';
+
+// ---------- catalogue ----------
+const PAGES = ['services', 'apps', 'hire', 'industries', 'locations', 'translation'].flatMap((f) => require('../landing-src/' + f + '.js'));
+const GROUP = {
+  'shopify-development': 'web', 'wordpress-woocommerce-development': 'web', 'website-redesign': 'web', 'landing-page-design': 'web', 'seo-speed-optimization': 'web',
+  'react-nextjs-development': 'apps', 'saas-mvp-development': 'apps', 'multi-vendor-marketplace-development': 'apps', 'mobile-app-development': 'apps',
+  'desktop-app-development': 'apps', 'plugin-extension-development': 'apps', 'lovable-bolt-app-fixes': 'apps',
+  'zoho-crm-automation': 'auto', 'n8n-automation': 'auto'
+};
+const ICON_OF = {
+  'shopify-development': 'bag', 'wordpress-woocommerce-development': 'layout', 'website-redesign': 'brush', 'landing-page-design': 'cursor', 'seo-speed-optimization': 'gauge',
+  'react-nextjs-development': 'window', 'saas-mvp-development': 'rocket', 'multi-vendor-marketplace-development': 'store', 'mobile-app-development': 'phone',
+  'desktop-app-development': 'monitor', 'plugin-extension-development': 'plug', 'lovable-bolt-app-fixes': 'wrench', 'zoho-crm-automation': 'flow', 'n8n-automation': 'zap',
+  'hire-full-stack-developers': 'layers', 'hire-frontend-developers': 'code', 'hire-backend-developers': 'server', 'hire-claude-code-developers': 'spark',
+  'dental-clinic-websites': 'heart', 'law-firm-websites': 'scale', 'real-estate-websites': 'home', 'restaurant-websites': 'fork', 'saas-startup-websites': 'rocket',
+  'ecommerce-websites': 'cart', 'cleaning-company-websites': 'spark', 'coaching-websites': 'compass', 'translation-services': 'lang'
+};
+const ICONS = {
+  bag: '<path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/>',
+  layout: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>',
+  brush: '<path d="M18 3l3 3-9 9-3-3z"/><path d="M9 12c-3 0-4 2-4 4s-1 3-2 4c3 1 8 0 9-5"/>',
+  cursor: '<path d="M4 4l7 17 2-7 7-2z"/>',
+  gauge: '<path d="M3 16a9 9 0 0 1 18 0"/><path d="M12 16l4-5"/>',
+  window: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/>',
+  rocket: '<path d="M9 15l-3-3c1.5-4 5-8 12-9-1 7-5 10.5-9 12z"/><path d="M6 12l-2 1 1 3M12 18l-1 2-3-1M5 19c0-2 1-3 2-3"/>',
+  store: '<path d="M3 9l2-5h14l2 5"/><path d="M4 9v11h16V9M9 20v-6h6v6"/>',
+  phone: '<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
+  monitor: '<rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>',
+  plug: '<path d="M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0zM12 18v4"/>',
+  wrench: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-2.4z"/>',
+  flow: '<rect x="3" y="4" width="7" height="5" rx="1"/><rect x="14" y="15" width="7" height="5" rx="1"/><path d="M6.5 9v4a2 2 0 0 0 2 2H14"/>',
+  zap: '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+  layers: '<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
+  code: '<path d="M8 8l-4 4 4 4M16 8l4 4-4 4"/>',
+  server: '<rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/>',
+  spark: '<path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z"/><path d="M19 15l.8 1.7 1.7.8-1.7.8L19 20l-.8-1.7-1.7-.8 1.7-.8z"/>',
+  heart: '<path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 6-8 11-8 11z"/>',
+  scale: '<path d="M12 3v18M6 21h12M5 7h14"/><path d="M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/>',
+  home: '<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10M10 20v-6h4v6"/>',
+  fork: '<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 2-2 6 0 8v10"/>',
+  cart: '<circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.5 12h11L21 7H6"/>',
+  compass: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+  lang: '<path d="M4 5h8M8 3v2M5 9c1.5 3 4 5 7 6M11 5c-1 4-4 8-7 10M13 21l4-9 4 9M14.5 18h5"/>',
+  globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+  chev: '<path d="M6 9l6 6 6-6"/>'
+};
+const sprite = '<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>' +
+  Object.entries(ICONS).map(([k, d]) => `<symbol id="mi-${k}" viewBox="0 0 24 24">${d}</symbol>`).join('') + '</defs></svg>';
+const icon = (k) => `<span class="mi-ic"><svg aria-hidden="true"><use href="#mi-${k}"/></svg></span>`;
+const money = (n, cur) => (cur === 'EUR' ? '€' : '$') + Number(n).toLocaleString('en-US');
+const priceOf = (p) => (p.kind === 'translation' ? p.price.label : p.price.from ? 'From ' + money(p.price.from, p.price.currency) : 'Fixed quote');
+const entry = (p) => ({ href: '/' + p.slug, name: p.name, price: priceOf(p), icon: ICON_OF[p.slug] || (p.kind === 'industry' ? 'spark' : 'layers') });
+
+const svc = PAGES.filter((p) => p.kind === 'service');
+for (const p of svc) if (!p.slug.startsWith('hire-') && !GROUP[p.slug]) console.warn('apply-redesign: ' + p.slug + ' has no menu group yet; shown under Apps & Products');
+const G = {
+  web: svc.filter((p) => GROUP[p.slug] === 'web').map(entry),
+  apps: svc.filter((p) => !p.slug.startsWith('hire-') && (GROUP[p.slug] === 'apps' || !GROUP[p.slug])).map(entry),
+  auto: svc.filter((p) => GROUP[p.slug] === 'auto').map(entry),
+  hire: svc.filter((p) => p.slug.startsWith('hire-')).map(entry),
+  lang: PAGES.filter((p) => p.kind === 'translation').map(entry),
+  ind: PAGES.filter((p) => p.kind === 'industry').map(entry)
+};
+const REGIONS = [['/web-development-usa', 'USA'], ['/web-development-uk', 'United Kingdom'], ['/web-development-canada', 'Canada'], ['/web-development-germany', 'Germany'], ['/web-development-europe', 'Europe']]
+  .map(([href, name]) => ({ href, name, price: 'Remote, your time zone', icon: 'globe' }));
+
+const item = (e) => `<a class="mi" href="${e.href}">${icon(e.icon)}<span class="mi-t"><span class="mi-n">${esc(e.name)}</span><span class="mi-p">${esc(e.price)}</span></span></a>`;
+const col = (title, list) => list.length ? `<div><div class="mega-h">${esc(title)}</div>${list.map(item).join('')}</div>` : '';
+const MEGA = '<!--mega--><button type="button" class="mega-toggle" aria-expanded="false" aria-controls="mega" aria-label="Show all services"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>' +
+  `<div class="mega" id="mega">${sprite}<div class="mega-cols">` +
+  `<div class="mega-col">${col('Websites & Stores', G.web)}${col('Automation', G.auto)}</div>` +
+  `<div class="mega-col">${col('Apps & Products', G.apps)}</div>` +
+  `<div class="mega-col">${col('Hire a team', G.hire)}${col('Translation', G.lang)}</div>` +
+  `<div class="mega-col">${col('By industry', G.ind)}</div></div>` +
+  `<div class="mega-foot"><div class="where"><span>Where we work</span>${REGIONS.map((r) => `<a href="${r.href}">${esc(r.name)}</a>`).join('')}</div>` +
+  '<div class="where"><a href="/pricing">See pricing</a><a class="all" href="/services">All services &#8594;</a></div></div></div><!--/mega-->';
+
+// ---------- homepage blocks ----------
+function directory() {
+  const tabs = [
+    ['dir-svc', 'Services', 'Detailed pages with what is included, pricing, timelines and related projects.', [...G.web, ...G.apps, ...G.auto, ...G.hire, ...G.lang]],
+    ['dir-ind', 'Industries', 'Websites built around how your industry wins customers.', G.ind],
+    ['dir-reg', 'Where we work', 'Wherever your business is, we work with you remotely, at times that suit your time zone.', REGIONS]
+  ];
+  return '<!--svc-directory--><div class="dir reveal"><div class="dir-top"><div class="dir-tabs" role="tablist" aria-label="Browse services">' +
+    tabs.map(([id, label, note], i) => `<button type="button" role="tab" id="${id}-tab" aria-controls="${id}" aria-selected="${i ? 'false' : 'true'}" tabindex="${i ? -1 : 0}" data-note="${esc(note)}">${esc(label)}</button>`).join('') +
+    `</div><p class="dir-note">${esc(tabs[0][2])}</p></div>` +
+    tabs.map(([id, , , list], i) => `<div class="dir-list" id="${id}" role="tabpanel" aria-labelledby="${id}-tab"${i ? ' hidden' : ''}>${list.map((e) => `<a href="${e.href}">${icon(e.icon)}<span><b>${esc(e.name)}</b><small>${esc(e.price)}</small></span></a>`).join('')}</div>`).join('') +
+    '</div><!--/svc-directory-->';
+}
+
+// three packages for the homepage, read from the cards on /services so prices never drift
+function packages3() {
+  const s = read('services.html');
+  const cards = [...s.matchAll(/<div class="pricing-card[^"]*"><h3>([^<]+)<\/h3><div class="price"><span class="new-price">([^<]+)<\/span><\/div>[\s\S]*?<div class="desc">([^<]+)<\/div><ul>([\s\S]*?)<\/ul>/g)]
+    .map((m) => ({ name: m[1], price: m[2], desc: m[3], items: [...m[4].matchAll(/<li>([\s\S]*?)<\/li>/g)].map((x) => x[1]) }));
+  const pick = ['Business Website', 'E-Commerce Store', 'Custom Web App'].map((n) => cards.find((c) => c.name === n));
+  if (pick.some((c) => !c)) throw new Error('services.html: package cards not found');
+  const BOOK = 'https://calendly.com/henryygeorge25/30min';
+  return '<!--pk3--><div class="pk3">' + pick.map((c, i) => `<div class="pk reveal${i === 1 ? ' pop' : ''}"><span class="tag">${['For growing businesses', 'Ready to sell', 'Custom software'][i]}</span><h3>${c.name}</h3>` +
+    `<div class="amt">${c.price}<small>fixed price</small></div><p>${c.desc}</p><ul>${c.items.slice(0, 5).map((li) => `<li>${li}</li>`).join('')}</ul>` +
+    `<a href="${BOOK}" class="btn ${i === 1 ? 'btn-primary' : 'btn-ghost'}" target="_blank" rel="noopener">Get a fixed quote</a></div>`).join('') +
+    '</div><div class="pk-more reveal"><p>Starter sites from $499, SEO, redesigns, mobile apps and more, all at fixed prices.</p><a href="/pricing" class="card-link">See all packages and pricing &#8594;</a></div><!--/pk3-->';
+}
+
+// ---------- every page ----------
+function files() {
+  const out = [];
+  for (const d of ['', 'blog', 'work']) for (const n of fs.readdirSync(path.join(ROOT, d))) if (n.endsWith('.html')) out.push(path.join(d, n));
+  return out;
+}
+
+let changed = 0;
+for (const rel of files()) {
+  const f = path.join(ROOT, rel);
+  const s = fs.readFileSync(f, 'utf8');
+  if (!s.includes('class="site-header"')) continue;
+  const up = rel.includes(path.sep) ? '../' : '';
+  let h = s;
+  h = h.replace(/https:\/\/fonts\.googleapis\.com\/css2\?family=[^"]*/, FONTS);
+  if (!h.includes('theme.css')) h = h.replace(/(<link rel="stylesheet" href="(?:\.\.\/)?style\.css(?:\?v=[0-9a-f]+)?">)/, `$1<link rel="stylesheet" href="${up}theme.css">`);
+  // header nav: wrap Services with the mega menu, then a Pricing link
+  h = h.replace(/<nav class="main-nav">[\s\S]*?<\/nav>/, (nav) => {
+    let n = nav.replace(/<div class="nav-svc">(<a [^>]*data-i18n="nav\.services">[^<]*<\/a>)<!--mega-->[\s\S]*?<!--\/mega--><\/div>/, '$1');
+    n = n.replace(/<a href="[^"]*services\.html"[^>]*data-i18n="nav\.services">[^<]*<\/a>/, (a) => `<div class="nav-svc">${a}${MEGA}</div>`);
+    if (!n.includes('data-i18n="nav.pricing"')) n = n.replace(/<!--\/mega--><\/div>/, `<!--/mega--></div> <a href="${up}pricing.html"${rel === 'pricing.html' ? ' class="active"' : ''} data-i18n="nav.pricing">Pricing</a>`);
+    return n;
+  });
+  // in <head> (it is deferred): keeps clear of the tags other scripts manage before </body>
+  h = h.replace(/\n?<script src="(?:\.\.\/)?site-nav\.js[^"]*" defer><\/script>/g, '');
+  h = h.replace(/<\/head>/, `<script src="${up}site-nav.js" defer></script></head>`);
+  if (rel === 'index.html') {
+    h = h.replace(/<!--svc-directory-->[\s\S]*?<!--\/svc-directory-->/, directory());
+    h = h.replace(/<!--pk3-->[\s\S]*?<!--\/pk3-->/, packages3());
+  }
+  if (h !== s) { fs.writeFileSync(f, h); changed++; }
+}
+console.log('apply-redesign: updated', changed, 'pages');

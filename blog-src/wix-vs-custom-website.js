@@ -1,4 +1,4 @@
-// Source for blog/wix-vs-custom-website.html — built by `npm run blog`
+// Source for blog/wix-vs-custom-website.html, built by `npm run blog`
 module.exports = {
   id: 'wix-vs-custom-website',
   title: 'Wix vs a Custom Website: When to Switch and What It Costs',

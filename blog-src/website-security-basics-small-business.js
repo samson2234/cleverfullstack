@@ -1,4 +1,4 @@
-// Source for blog/website-security-basics-small-business.html — built by `npm run blog`
+// Source for blog/website-security-basics-small-business.html, built by `npm run blog`
 module.exports = {
   id: 'website-security-basics-small-business',
   title: 'Website Security for Small Businesses: 10 Basics That Prevent Most Hacks',

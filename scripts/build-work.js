@@ -35,7 +35,7 @@ function related(p) {
 }
 
 function body(p) {
-  const h1 = p.title + ' — ' + p.subtitle.split('•').pop().trim() + (p.demo ? '' : ' Case Study');
+  const h1 = p.title + ': ' + p.subtitle.split('•').pop().trim() + (p.demo ? '' : ' Case Study');
   let h = '<div class="pd-hero">'; // on screen at load: no reveal animation (Core Web Vitals)
   h += '<h1 class="pd-h1" style="font-size:34px;line-height:1.25;margin:0 0 18px;color:var(--text-dark);">' + esc(h1) + '</h1>';
   h += '<div class="pd-img-wrap"><img src="' + p.img + '" alt="' + esc(p.imgAlt) + '" data-lightbox loading="eager" fetchpriority="high" decoding="async" width="1200" height="800"></div>';
@@ -46,7 +46,7 @@ function body(p) {
   // our own demos have no client, no rating and no results
   h += p.demo
     ? '<div class="pd-client-card"><div class="info"><b>Demo project</b><span>Built by CleverStack to show what this kind of site can do. Not a client project.</span></div></div>'
-    : '<div class="pd-client-card"><div class="info"><b>' + esc(p.client.name) + '</b><span>' + esc(p.client.title) + ' — ' + esc(p.client.country) + '</span></div>' + (p.rated === false ? '' : '<div class="stars">★★★★★</div>') + '</div>';
+    : '<div class="pd-client-card"><div class="info"><b>' + esc(p.client.name) + '</b><span>' + esc(p.client.title) + ' · ' + esc(p.client.country) + '</span></div>' + (p.rated === false ? '' : '<div class="stars">★★★★★</div>') + '</div>';
   h += '<h2>The Goal</h2><p>' + esc(p.goal) + '</p>';
   h += '<h2>Challenges</h2><p>' + esc(p.challenges) + '</p>';
   h += '<h2>Solutions</h2><p>' + esc(p.solutions) + '</p>';
@@ -57,7 +57,7 @@ function body(p) {
     (p.duration ? '<div class="pd-stat"><div class="val">' + esc(p.duration) + '</div><div class="lbl">Project Duration</div></div>' : '') +
     '<div class="pd-stat"><div class="val">' + esc(p.industry) + '</div><div class="lbl">Industry</div></div>' +
     '<div class="pd-stat"><div class="val">' + p.skills.length + '</div><div class="lbl">Core Skills</div></div></div>';
-  h += '<h2>More projects</h2><div class="pd-nav" style="flex-wrap:wrap;">' + related(p).map((q) => '<a href="/work/' + q.slug + '">' + esc(q.title) + ' — ' + esc(q.subtitle.replace(/\s*•\s*/g, ' ')) + ' →</a>').join('') + '</div>';
+  h += '<h2>More projects</h2><div class="pd-nav" style="flex-wrap:wrap;">' + related(p).map((q) => '<a href="/work/' + q.slug + '">' + esc(q.title) + ': ' + esc(q.subtitle.replace(/\s*•\s*/g, ' ')) + ' →</a>').join('') + '</div>';
   h += '<div style="text-align:center;margin-top:20px;"><p style="font-size:16px;color:var(--text-dark);font-weight:500;">Need something similar built for your business?</p><div class="ctas" style="justify-content:center;">' +
     '<a href="https://calendly.com/henryygeorge25/30min" class="btn btn-primary" target="_blank" rel="noopener">Book a Free Call <span class="btn-arrow">→</span></a>' +
     '<a href="/contact?chat=1" data-chat-open class="btn-chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.9 2 11.7c0 2.6 1.3 4.9 3.4 6.5L4.6 22l4.3-2.3c1 .3 2 .4 3.1.4 5.5 0 10-3.9 10-8.7S17.5 3 12 3z"/></svg> <span>Chat with an expert</span></a></div></div>';

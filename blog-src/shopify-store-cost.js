@@ -1,4 +1,4 @@
-// Source for blog/shopify-store-cost.html — built by `npm run blog`
+// Source for blog/shopify-store-cost.html, built by `npm run blog`
 module.exports = {
   id: 'shopify-store-cost',
   title: 'How Much Does a Shopify Store Cost? Setup, Apps and Monthly Fees',

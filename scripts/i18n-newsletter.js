@@ -18,7 +18,7 @@ if (t.indexOf('footer.newsletter_heading') !== -1) {
 const enTagline = '"footer.tagline":"Built with the stack we sell."';
 const enKeys =
   '"footer.newsletter_heading":"Stay in the loop",' +
-  '"footer.newsletter_text":"Get web growth tips and studio updates — no spam, unsubscribe anytime.",' +
+  '"footer.newsletter_text":"Get web growth tips and studio updates. No spam, unsubscribe anytime.",' +
   '"footer.newsletter_placeholder":"you@company.com",' +
   '"footer.newsletter_btn":"Subscribe",' +
   '"blog.newsletter_heading":"Get web growth tips in your inbox",' +
@@ -34,7 +34,7 @@ t = t.replace(enTagline, enTagline + ',' + enKeys);
 const frTagline = '"footer.tagline":"Construit avec la stack que nous vendons."';
 const frKeys =
   '"footer.newsletter_heading":"Restez informé",' +
-  '"footer.newsletter_text":"Des conseils de croissance web et des nouveautés du studio — pas de spam, désabonnement à tout moment.",' +
+  '"footer.newsletter_text":"Des conseils de croissance web et des nouveautés du studio. Pas de spam, désabonnement à tout moment.",' +
   '"footer.newsletter_placeholder":"vous@entreprise.com",' +
   '"footer.newsletter_btn":"S\'abonner",' +
   '"blog.newsletter_heading":"Recevez des conseils web dans votre boîte mail",' +
