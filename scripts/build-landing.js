@@ -82,16 +82,13 @@ const head2 = (eyebrow, h2, sub) => `<div class="section-head reveal"><div class
 const prose = (paras) => paras.map((t) => `<p style="margin-bottom:16px;line-height:1.75;">${esc(t)}</p>`).join('');
 
 function hero(p, wa) {
-  const chips = p.heroStats
-    ? p.heroStats.map(([n, l], i) => `<div><div style="font-size:2rem; font-weight:700; color:var(--${i % 2 ? 'teal' : 'indigo'});">${esc(n)}</div><div style="font-size:0.9rem; color:var(--text-muted);">${esc(l)}</div></div>`).join('')
-    : p.price.from
-    ?`<div><div style="font-size:2rem; font-weight:700; color:var(--indigo);">From ${money(p.price.from, p.price.currency)}</div><div style="font-size:0.9rem; color:var(--text-muted);">${esc(p.price.label)}</div></div><div><div style="font-size:2rem; font-weight:700; color:var(--teal);">${esc(p.price.delivery)}</div><div style="font-size:0.9rem; color:var(--text-muted);">Typical delivery</div></div>`
-    : `<div><div style="font-size:2rem; font-weight:700; color:var(--indigo);">Fixed quote</div><div style="font-size:0.9rem; color:var(--text-muted);">Agreed before work starts</div></div>`;
+  const stats = p.heroStats || (p.price.from ? [['From ' + money(p.price.from, p.price.currency), p.price.label], [p.price.delivery, 'Typical delivery']] : [['Fixed quote', 'Agreed before work starts']]);
+  const chips = stats.map(([n, l]) => `<div class="q"><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join('');
   return `<section class="hero"><div class="mesh-bg"><div class="orb"></div><div class="orb"></div><div class="orb"></div></div><div class="container hero-grid" style="position:relative; z-index:1;"><div>` +
     `<nav aria-label="Breadcrumb" style="font-size:0.85rem; color:var(--text-muted); margin-bottom:14px;"><a href="/" style="color:inherit;">Home</a> / <a href="/services" style="color:inherit;">Services</a> / <span aria-current="page">${esc(p.name)}</span></nav>` +
     `<div class="eyebrow">${esc(p.eyebrow)}</div><h1>${esc(p.h1)}</h1><p class="hero-sub">${esc(p.sub)}</p>` +
-    `<div class="hero-ctas"><a href="${BOOK}" class="btn btn-primary btn-glow" target="_blank" rel="noopener">Book a Free Call <span class="btn-arrow">&#8594;</span></a> ${wa}</div>` +
-    `<div class="hero-stats" style="margin-top:32px; display:flex; gap:40px; flex-wrap:wrap;">${chips}</div></div></div></section>`;
+    `<div class="hero-ctas"><a href="${BOOK}" class="btn btn-primary btn-glow" target="_blank" rel="noopener">Book a Free Call <span class="btn-arrow">&#8594;</span></a> ${wa}</div></div>` +
+    `<aside class="quote-card">${chips}<ul>${['Fixed quote in writing before any work starts', 'Free 30-minute discovery call', 'Quoted in USD, GBP or EUR'].map((t) => `<li>${t}</li>`).join('')}</ul></aside></div></section>`;
 }
 
 function caseCards(p) {

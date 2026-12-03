@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // scripts/apply-redesign.js: puts the 2027 redesign on every public page. Safe to run again and again.
 //   - fonts: Bricolage Grotesque (headings), Geist (text), Geist Mono (labels)
-//   - theme.css after style.css, site-nav.js before </body>
+//   - site.css (built here: style.css inside @layer legacy, then theme.css) instead of style.css; page <style> blocks go
+//     into the same layer, so the new design always wins without fighting the old one. site-nav.js in <head>
 //   - header: the Services link gets the mega menu (built from landing-src, so new service pages appear by themselves)
 //     and a Pricing link after it
 //   - homepage blocks between markers: <!--svc-directory-->, <!--pk3--> (3 packages read from services.html)
@@ -118,6 +119,12 @@ function packages3() {
     '</div><div class="pk-more reveal"><p>Starter sites from $499, SEO, redesigns, mobile apps and more, all at fixed prices.</p><a href="/pricing" class="card-link">See all packages and pricing &#8594;</a></div><!--/pk3-->';
 }
 
+// ---------- site.css ----------
+{
+  const legacy = read('style.css').replace(/\r\n/g, '\n').replace(/!important/g, (m, i, all) => (/display:\s*none\s*$/.test(all.slice(Math.max(0, i - 16), i)) ? m : ''));
+  fs.writeFileSync(path.join(ROOT, 'site.css'), '/* built by scripts/apply-redesign.js from style.css and theme.css: edit those */\n@layer legacy{' + legacy + '}\n' + read('theme.css').replace(/\r\n/g, '\n'));
+}
+
 // ---------- every page ----------
 function files() {
   const out = [];
@@ -133,7 +140,17 @@ for (const rel of files()) {
   const up = rel.includes(path.sep) ? '../' : '';
   let h = s;
   h = h.replace(/https:\/\/fonts\.googleapis\.com\/css2\?family=[^"]*/, FONTS);
-  if (!h.includes('theme.css')) h = h.replace(/(<link rel="stylesheet" href="(?:\.\.\/)?style\.css(?:\?v=[0-9a-f]+)?">)/, `$1<link rel="stylesheet" href="${up}theme.css">`);
+  h = h.replace(/<link rel="stylesheet" href="(?:\.\.\/)?theme\.css(?:\?v=[0-9a-f]+)?">/g, '');
+  h = h.replace(/<link rel="stylesheet" href="(?:\.\.\/)?style\.css(?:\?v=[0-9a-f]+)?">/, `<link rel="stylesheet" href="${up}site.css">`);
+  h = h.replace(/<style>(?!@layer)([\s\S]*?)<\/style>/g, (m, css) => `<style>@layer legacy{${css}}</style>`);
+  // every header has the booking button and the phone menu button (the country pages had neither)
+  h = h.replace(/(<div class="header-actions">)([\s\S]*?)(<\/div>)/, (m, o, d, c) => {
+    if (!d.includes('btn-primary')) d = d.replace(/( ?<button class="nav-toggle"|$)/, (x) => ' <a href="https://calendly.com/henryygeorge25/30min" class="btn btn-primary" target="_blank" rel="noopener" data-i18n="nav.book_call">Book a Call</a>' + x);
+    if (!d.includes('nav-toggle')) d += ' <button class="nav-toggle" aria-label="Menu"><span></span></button>';
+    return o + d + c;
+  });
+  // project cards: "Sector / Type" on its own line, as in the design
+  h = h.replace(/<h3>([^<]*)<\/h3><p>([^•<]{2,40}?) • ([^:.<]{2,44})[:.] /g, '<div class="pc-cat">$2 <i>/ $3</i></div><h3>$1</h3><p>');
   // header nav: wrap Services with the mega menu, then a Pricing link
   h = h.replace(/<nav class="main-nav">[\s\S]*?<\/nav>/, (nav) => {
     let n = nav.replace(/<div class="nav-svc">(<a [^>]*data-i18n="nav\.services">[^<]*<\/a>)<!--mega-->[\s\S]*?<!--\/mega--><\/div>/, '$1');
