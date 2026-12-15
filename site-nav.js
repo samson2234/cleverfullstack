@@ -39,6 +39,40 @@
       var r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px');
     }, { passive: true });
 
+    // ---- hero globe: a turning sphere of dots, brighter where the "land" is. Pauses when off screen.
+    var cv = document.querySelector('.orb-canvas');
+    if (cv && cv.getContext) {
+      var ctx = cv.getContext('2d'), N = 1500, pts = [], ang = 0.6, run = false, raf = 0;
+      for (var k = 0; k < N; k++) {
+        var yy = 1 - (k / (N - 1)) * 2, rr = Math.sqrt(1 - yy * yy), th = k * 2.39996323;
+        var x0 = Math.cos(th) * rr, z0 = Math.sin(th) * rr, lat = Math.asin(yy), lon = Math.atan2(z0, x0);
+        var land = Math.sin(lon * 2.1 + 0.8) * Math.cos(lat * 3.2) + Math.sin(lon * 4.7 - lat * 2.3) * 0.55 + Math.cos(lat * 1.4 + lon) * 0.35;
+        pts.push([x0, yy, z0, land > 0.32]);
+      }
+      var size = function () { var r = cv.getBoundingClientRect(), dp = Math.min(window.devicePixelRatio || 1, 2); cv.width = Math.max(1, r.width * dp); cv.height = Math.max(1, r.height * dp); };
+      var draw = function () {
+        var W = cv.width, H = cv.height, R = Math.min(W, H) * 0.4, cx = W / 2, cy = H / 2, light = document.documentElement.getAttribute('data-theme') === 'light';
+        var s = Math.sin(ang), c = Math.cos(ang), tilt = 0.38, st = Math.sin(tilt), ct = Math.cos(tilt), dot = Math.max(1, W / 360);
+        ctx.clearRect(0, 0, W, H);
+        for (var i = 0; i < N; i++) {
+          var p = pts[i], x = p[0] * c - p[2] * s, z = p[0] * s + p[2] * c, y = p[1] * ct - z * st; z = p[1] * st + z * ct;
+          if (z < -0.15) continue;
+          var a = Math.min(1, (z + 0.15) / 1.15);
+          if (light) ctx.fillStyle = p[3] ? 'rgba(79,70,229,' + (0.18 + a * 0.72) + ')' : 'rgba(79,70,229,' + (a * 0.16) + ')';
+          else ctx.fillStyle = p[3] ? (i % 3 ? 'rgba(165,180,252,' : 'rgba(55,196,187,') + (0.25 + a * 0.75) + ')' : 'rgba(129,140,248,' + (a * 0.22) + ')';
+          var r0 = p[3] ? dot * (0.7 + a * 0.7) : dot * 0.55;
+          ctx.beginPath(); ctx.arc(cx + x * R, cy - y * R, r0, 0, 6.283); ctx.fill();
+        }
+      };
+      var loop = function () { ang += 0.0024; draw(); if (run) raf = requestAnimationFrame(loop); };
+      size(); draw();
+      window.addEventListener('resize', function () { size(); draw(); });
+      new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+      if (!calm && 'IntersectionObserver' in window) new IntersectionObserver(function (e) {
+        var on = e[0].isIntersecting && !document.hidden; if (on && !run) { run = true; raf = requestAnimationFrame(loop); } else if (!on) { run = false; cancelAnimationFrame(raf); }
+      }).observe(cv);
+    }
+
     // ---- hero plates lean towards the pointer
     var s3 = document.querySelector('.stack3d'), plates = s3 && s3.querySelector('.plates');
     if (plates && !calm && matchMedia('(hover: hover) and (min-width: 961px)').matches) {
