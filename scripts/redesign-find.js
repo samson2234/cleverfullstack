@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // scripts/redesign-find.js: the search panel right after the homepage hero (Fiverr style: a search box, "Quick search"
-// and "Popular services" tabs, results as you type) with the coloured stack logos under it, where Fiverr shows its
-// trust badges. The logos are the original strip from the homepage (scripts/partials/stack-logos.html). The search data is
+// and "Popular services" tabs, results as you type) with the stack pills under it, where Fiverr shows its
+// trust badges, as quiet glass pills. The search data is
 // filled in by apply-redesign.js between <!--find-data--> markers. Safe to run again.
 const fs = require('fs');
 const path = require('path');
@@ -11,7 +11,9 @@ let h = fs.readFileSync(F, 'utf8');
 const cut = (start, tag) => { const re = new RegExp(`<(/)?${tag}\\b`, 'g'); re.lastIndex = start; let d = 0, m; while ((m = re.exec(h))) { d += m[1] ? -1 : 1; if (!d) return h.indexOf('>', re.lastIndex) + 1; } throw new Error('unclosed'); };
 // drop the text-pill strip and any earlier search block
 for (const marker of ['<section class="tech"', '<section class="find"']) { const a = h.indexOf(marker); if (a > -1) h = h.slice(0, a) + h.slice(cut(a, 'section')); }
-const logos = fs.readFileSync(path.join(__dirname, 'partials', 'stack-logos.html'), 'utf8').replace(' reveal"', '"');
+// the stack as quiet glass pills that scroll (the second copy is only there to make the loop seamless)
+const TECH = ['React', 'Next.js', 'Tailwind CSS', 'TypeScript', 'Node.js', 'PHP', 'Laravel', 'MongoDB', 'MySQL', 'PostgreSQL', 'WordPress', 'Shopify', 'WooCommerce', 'Wix', 'Squarespace', 'Sanity', 'Contentful', 'Stripe', 'Vercel', 'n8n', 'Make.com'];
+const logos = '<div class="marq"><div class="marq-t">' + TECH.map((t) => '<span class="tech-pill">' + t + '</span>').join('') + TECH.map((t) => '<span class="tech-pill" aria-hidden="true">' + t + '</span>').join('') + '</div></div>';
 const arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
 const QUICK = [
   ['WordPress website for a real estate agency', '/real-estate-websites'],
