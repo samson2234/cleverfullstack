@@ -215,7 +215,7 @@ test('AI search (llms.txt): lists every landing page, the email contact, and no 
 test('the homepage heading reads as one sentence to crawlers, in every language', () => {
   const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const h1 = /<h1[^>]*>([\s\S]*?)<\/h1>/.exec(html)[1];
-  assert.equal(h1.replace(/<[^>]+>/g, ''), 'Websites and web apps built to turn visitors into leads, sales, and revenue.');
+  assert.equal(h1.replace(/<[^>]+>/g, ''), 'Websites and apps built to win you more clients.'); // shorter headline, owner request Dec 2026
   assert.match(h1, /data-text="[^"]{20,}"/, 'the animation still reserves its space');
   const i18n = fs.readFileSync(path.join(root, 'i18n.js'), 'utf8');
   assert.doesNotMatch(i18n, /visually-hidden[^<]*<\/span>'?,\s*"?hero\.rotate/, 'no hidden list of phrases');

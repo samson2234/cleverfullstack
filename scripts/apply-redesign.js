@@ -13,7 +13,7 @@ const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const FONTS = 'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&amp;family=Geist:wght@400..700&amp;family=Geist+Mono:wght@400..600&amp;display=swap';
+const FONTS = 'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&amp;family=Geist:wght@400..700&amp;family=Geist+Mono:wght@400..600&amp;family=Playfair+Display:wght@700&amp;family=Inter:wght@500;600;700&amp;display=swap';
 
 // ---------- catalogue ----------
 const PAGES = ['services', 'apps', 'hire', 'industries', 'locations', 'translation'].flatMap((f) => require('../landing-src/' + f + '.js'));
@@ -132,6 +132,17 @@ function files() {
   return out;
 }
 
+// search data for the homepage search panel: every service page and every guide, with words to match on
+function findData() {
+  const words = (p) => [p.eyebrow, p.sub, p.description, ...(p.forWho || [])].filter(Boolean).join(' ').toLowerCase().replace(/[^a-z0-9&+.\s-]/g, ' ').replace(/\s+/g, ' ').slice(0, 420);
+  const rows = PAGES.filter((p) => p.kind !== 'location').map((p) => [p.name, '/' + p.slug, words(p), priceOf(p)]);
+  for (const r of REGIONS) rows.push(['Web development ' + r.name, r.href, 'country remote time zone ' + r.name.toLowerCase(), 'Where we work']);
+  rows.push(['Pricing and packages', '/pricing', 'price cost budget package quote fixed how much', 'All prices']);
+  let posts = []; try { const j = JSON.parse(read('blog/posts.json')); posts = Array.isArray(j) ? j : (j.posts || []); } catch (e) {}
+  for (const p of posts) rows.push([p.title, '/blog/' + p.id, ((p.excerpt || '') + ' ' + (p.category || '')).toLowerCase().slice(0, 300), 'Guide']);
+  return '<!--find-data--><script type="application/json" id="find-data">' + JSON.stringify(rows).replace(/</g, '\\u003c') + '</script><!--/find-data-->';
+}
+
 let changed = 0;
 for (const rel of files()) {
   const f = path.join(ROOT, rel);
@@ -161,9 +172,12 @@ for (const rel of files()) {
   // in <head> (it is deferred): keeps clear of the tags other scripts manage before </body>
   h = h.replace(/\n?<script src="(?:\.\.\/)?site-nav\.js[^"]*" defer><\/script>/g, '');
   h = h.replace(/<\/head>/, `<script src="${up}site-nav.js" defer></script></head>`);
+  // the back-to-top button on every page (most service pages and guides had none)
+  if (!h.includes('class="back-to-top"')) h = h.replace(/<\/footer>/, '</footer><button class="back-to-top" aria-label="Back to top">&#8593;</button>');
   if (rel === 'index.html') {
     h = h.replace(/<!--svc-directory-->[\s\S]*?<!--\/svc-directory-->/, directory());
     h = h.replace(/<!--pk3-->[\s\S]*?<!--\/pk3-->/, packages3());
+    h = h.replace(/<!--find-data-->[\s\S]*?<!--\/find-data-->/, findData);
   }
   if (h !== s) { fs.writeFileSync(f, h); changed++; }
 }

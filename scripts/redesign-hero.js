@@ -1,7 +1,8 @@
 #!/usr/bin/env node
-// scripts/redesign-hero.js: the homepage hero as a centred headline over a dotted globe, with four glass service cards
-// around it and a glass proof bar under it. Headline, text, buttons and their data-i18n keys are read from the current
-// hero, so content never changes here. Safe to run again.
+// scripts/redesign-hero.js: the homepage hero, sized to fit one screen on a computer: a short headline with a typed
+// ending, a glowing dotted earth with orbit rings (drawn by site-nav.js), four glass service cards around it and a glass
+// proof bar with real numbers. The eyebrow and buttons are read from the current hero (with their data-i18n keys).
+// The headline and sub line match hero.heading / hero.sub in i18n.js. Safe to run again.
 const fs = require('fs');
 const path = require('path');
 const F = path.join(__dirname, '..', 'index.html');
@@ -13,12 +14,11 @@ while ((m = re.exec(h))) { d += m[1] ? -1 : 1; if (!d) { b = h.indexOf('>', re.l
 const old = h.slice(a, b);
 const pick = (rx, what) => { const x = old.match(rx); if (!x) throw new Error('hero: ' + what + ' not found'); return x[0]; };
 const eyebrow = pick(/<div class="eyebrow"[^>]*>[\s\S]*?<\/div>/, 'eyebrow');
-const h1 = pick(/<h1[\s\S]*?<\/h1>/, 'h1');
-const sub = pick(/<p class="hero-sub"[\s\S]*?<\/p>/, 'sub');
 const ctas = pick(/<div class="hero-ctas">[\s\S]*?<\/a> <a[\s\S]*?<\/a><\/div>/, 'buttons');
-const note = pick(/<p class="hero-note"[\s\S]*?<\/p>/, 'note');
 const faces = pick(/<span class="hero-faces"[\s\S]*?<\/span>/, 'faces');
 const label = pick(/<span class="label"[^>]*>[\s\S]*?<\/span>/, 'label');
+const h1 = '<h1 data-i18n="hero.heading">Websites and apps built to <span class="hl"><span class="rotating-text-wrapper"><span class="tw-sizer" aria-hidden="true" data-text="automate the busywork."></span><span id="rotatingText" aria-live="polite">win you more clients.</span></span></span></h1>';
+const sub = '<p class="hero-sub" data-i18n="hero.sub">Frontend, backend, database and SEO from one team, at a fixed price.</p>';
 const ic = (k) => `<span class="mi-ic"><svg aria-hidden="true"><use href="#mi-${k}"/></svg></span>`;
 const CARDS = [
   ['tl', '/services', 'layout', 'Websites', 'Business sites and landing pages that load fast and convert.'],
@@ -29,10 +29,8 @@ const CARDS = [
 const arrow = '<svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 const STATS = [['68+', 'Projects delivered'], ['5.0', 'Average rating'], ['60', 'Five-star reviews'], ['5+', 'Years building']];
 const hero = '<section class="hero hero-orb"><div class="container">' +
-  `<div class="hero-center">${eyebrow}${h1}${sub}${ctas}${note}</div>` +
-  '<div class="orb-stage"><div class="orb" aria-hidden="true"><canvas class="orb-canvas" width="600" height="600"></canvas>' +
-  '<svg class="orb-rings" viewBox="0 0 600 600"><g class="r1"><ellipse cx="300" cy="300" rx="288" ry="92"/><circle class="sat" r="5"><animateMotion dur="9s" repeatCount="indefinite" path="M12 300a288 92 0 1 0 576 0a288 92 0 1 0 -576 0"/></circle></g>' +
-  '<g class="r2"><ellipse cx="300" cy="300" rx="262" ry="70"/><circle class="sat" r="4"><animateMotion dur="13s" repeatCount="indefinite" path="M562 300a262 70 0 1 0 -524 0a262 70 0 1 0 524 0"/></circle></g></svg></div>' +
+  `<div class="hero-center">${eyebrow}${h1}${sub}${ctas}</div>` +
+  '<div class="orb-stage"><div class="orb" aria-hidden="true"><canvas class="orb-canvas" width="900" height="900"></canvas></div>' +
   `<div class="orb-cards">${CARDS.map(([pos, href, icon, t, p]) => `<a class="orb-card ${pos}" href="${href}">${ic(icon)}<b>${t}</b><span>${p}</span>${arrow}</a>`).join('')}</div></div>` +
   `<div class="proof-bar">${faces}${label}<div class="proof-stats">${STATS.map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join('')}</div></div>` +
   '</div></section>';
