@@ -16,12 +16,18 @@ const donor = fs.readFileSync(path.join(ROOT, 'services.html'), 'utf8');
 const PAGES = ['services', 'apps', 'hire', 'industries', 'locations', 'translation'].flatMap((f) => require('../landing-src/' + f + '.js'));
 
 function section(html, id) {
-  const a = html.indexOf(`<section class="section-pad section-dark" id="${id}">`);
-  if (a < 0) throw new Error('services.html: #' + id + ' not found');
-  const re = /<(\/)?section\b/g; re.lastIndex = a; let d = 0, m;
-  while ((m = re.exec(html))) { d += m[1] ? -1 : 1; if (!d) return html.slice(a, html.indexOf('>', re.lastIndex) + 1); }
+  const m = new RegExp('<section[^>]*\\sid="' + id + '"[^>]*>').exec(html);
+  if (!m) throw new Error('services.html: #' + id + ' not found');
+  const a = m.index, re = /<(\/)?section\b/g; re.lastIndex = a; let d = 0, x;
+  while ((x = re.exec(html))) { d += x[1] ? -1 : 1; if (!d) return html.slice(a, html.indexOf('>', re.lastIndex) + 1); }
   throw new Error('unclosed section');
 }
+// the custom-package calculator (driven by script.js) and the budget planner come over as they are; the planner's script
+// sits after </main> in services.html, so the copied layout already carries it (checked here so it cannot go missing)
+const calcSec = section(donor, 'calculator');
+const budgetSec = section(donor, 'budget');
+const budgetJs = (donor.match(/<script>\(function\(\)\{var f=document\.getElementById\('budgetForm'\)[\s\S]*?<\/script>/) || [])[0];
+if (!budgetJs) throw new Error('services.html: budget planner script not found');
 const pricingSec = section(donor, 'pricing');
 const grid = pricingSec.match(/<div class="pricing-grid[\s\S]*<\/div><\/div><\/section>$/);
 if (!grid) throw new Error('services.html: pricing grid not found');
@@ -50,14 +56,14 @@ const start = PAGES.filter((p) => (p.kind === 'service' || p.kind === 'translati
 const main = '<main id="main">' +
   `<section class="page-hero section-light"><div class="container"><div class="eyebrow">Pricing</div><h1>Fixed prices. Real value. No surprises.</h1>` +
   `<p class="hero-sub">Every project gets a written, fixed quote before work starts. Pick a package below, or tell us your budget and we will plan the best build it can buy.</p>` +
-  `<div class="hero-ctas"><a href="${BOOK}" class="btn btn-primary" target="_blank" rel="noopener">Get a fixed quote</a> <a href="/services#budget" class="btn btn-ghost">Plan around my budget</a></div></div></section>` +
+  `<div class="hero-ctas"><a href="${BOOK}" class="btn btn-primary" target="_blank" rel="noopener">Get a fixed quote</a> <a href="#budget" class="btn btn-ghost">Plan around my budget</a></div></div></section>` +
   `<section class="section-pad section-dark" id="packages"><div class="container"><div class="section-head reveal"><div class="eyebrow">Packages</div><h2>Six packages, one promise: the price you agree is the price you pay.</h2><p>Every plan includes responsive design, SEO basics, and a satisfaction guarantee.</p></div>${cards}</div></section>` +
   `<section class="section-pad section-light" id="included"><div class="container"><div class="section-head reveal"><div class="eyebrow">In every project</div><h2>What you get, whichever package you choose.</h2></div><div class="grid grid-3">${INCLUDED.map(([h, b]) => `<div class="card reveal" style="padding:28px;"><h3 style="margin-bottom:8px;">${esc(h)}</h3><p style="color:var(--text-muted);">${esc(b)}</p></div>`).join('')}</div></div></section>` +
   `<section class="section-pad section-light" id="starting-prices"><div class="container"><div class="section-head reveal"><div class="eyebrow">Specialist work</div><h2>Starting prices for every service.</h2><p>Apps, automation, marketplaces, hiring a team and translation. Each one ends in a fixed quote after a free call.</p></div><div class="sp-list reveal">${start}</div></div></section>` +
-  `<section class="section-pad section-light" id="custom"><div class="container"><div class="pk-more reveal"><p>Need something in between? Build a custom package feature by feature, or tell us your budget and we will plan around it.</p><span style="display:flex;gap:18px;flex-wrap:wrap;"><a href="/services#calculator" class="card-link">Build a custom package &#8594;</a><a href="/services#budget" class="card-link">Plan around my budget &#8594;</a></span></div></div></section>` +
+  calcSec + budgetSec +
   `<section class="section-pad section-light" id="faq"><div class="container"><div class="section-head reveal"><div class="eyebrow">Common questions</div><h2>Pricing, answered.</h2></div><div class="reveal" style="max-width:820px;">${FAQ.map(([q, a]) => `<div class="faq-item"><div class="faq-q"><span>${esc(q)}</span><span class="plus">+</span></div><div class="faq-a"><p>${esc(a)}</p></div></div>`).join('')}</div></div></section>` +
   `<section class="section-pad section-light"><div class="container"><div class="final-cta reveal"><div class="eyebrow" style="justify-content:center;">Ready when you are</div><h2>Tell us what you're building. We'll tell you what it costs.</h2><p>Book a free 30-minute call and walk away with a clear plan and a fixed quote, whether or not you hire us.</p><div class="ctas"><a href="${BOOK}" class="btn btn-primary" target="_blank" rel="noopener">Book a Free Call <span class="btn-arrow">&#8594;</span></a> <a href="/contact?chat=1" data-chat-open class="btn btn-ghost" style="border-color:rgba(255,255,255,.25); color:#fff;">Chat with us</a></div></div></div></section>` +
-  '</main>';
+  '</main>'; // the budget planner script already comes with the services.html layout (it sits after </main>)
 
 const url = SITE + '/pricing';
 const title = 'Pricing: Fixed-Price Websites, Stores & Web Apps | CleverStack';

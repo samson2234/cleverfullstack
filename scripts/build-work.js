@@ -50,6 +50,8 @@ function body(p) {
   h += '<h2>The Goal</h2><p>' + esc(p.goal) + '</p>';
   h += '<h2>Challenges</h2><p>' + esc(p.challenges) + '</p>';
   h += '<h2>Solutions</h2><p>' + esc(p.solutions) + '</p>';
+  // optional screenshots inside the write-up (for example a dashboard)
+  for (const g of p.gallery || []) h += '<figure class="pd-figure"><img src="' + g.src + '" alt="' + esc(g.alt) + '" data-lightbox loading="lazy" decoding="async" width="' + (g.width || 1200) + '" height="' + (g.height || 750) + '">' + (g.caption ? '<figcaption>' + esc(g.caption) + '</figcaption>' : '') + '</figure>';
   h += '<h2>' + (p.demo ? 'See It Yourself' : 'The Result') + '</h2><p>' + esc(p.outcome) + '</p>';
   h += '<h2>Role & Skills</h2><div class="pd-skills">' + p.skills.map((s) => '<span>' + esc(s) + '</span>').join('') + '</div>';
   h += '<div class="pd-stats">' +

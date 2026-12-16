@@ -89,7 +89,8 @@
         if (land > 0) { pts.push([x0, yy, z0, land]); if ((k * 7919) % 23 === 0) cities.push([x0, yy, z0, (k % 97) / 97]); }
         else if (k % 4 === 0) pts.push([x0, yy, z0, 0]);
       }
-      var RINGS = [{ k: 1.42, inc: 72, rot: -18, spd: 0.00055, ph: 0 }, { k: 1.28, inc: 78, rot: 24, spd: -0.0008, ph: 2.1 }];
+      // spd is radians per millisecond: one lap takes about 14 s and 20 s
+      var RINGS = [{ k: 1.4, inc: 72, rot: -18, spd: 0.00045, ph: 0 }, { k: 1.26, inc: 78, rot: 24, spd: -0.00031, ph: 2.1 }];
       var W = 1, H = 1, dpr = 1;
       var size = function () { var r = cv.getBoundingClientRect(); dpr = Math.min(window.devicePixelRatio || 1, 2); W = cv.width = Math.max(1, Math.round(r.width * dpr)); H = cv.height = Math.max(1, Math.round(r.height * dpr)); };
       // a point on a ring, rotated into view: returns [x, y, z] in sphere units
@@ -106,7 +107,7 @@
           ctx.beginPath(); ctx.moveTo(cx + p[0] * R, cy - p[1] * R); ctx.lineTo(cx + q[0] * R, cy - q[1] * R); ctx.stroke();
         }
         // comet with a fading tail
-        var head = rg.ph + time * rg.spd * 60;
+        var head = rg.ph + time * rg.spd;
         for (var j = 24; j >= 0; j--) {
           var c = ringPt(rg, head - j * 0.03 * Math.sign(rg.spd || 1)); if ((c[2] > 0) !== front) continue;
           var f = 1 - j / 24, rad = dpr * (j ? 2.2 * f : 3.6);
@@ -117,7 +118,7 @@
       };
       var draw = function (time) {
         var light = document.documentElement.getAttribute('data-theme') === 'light';
-        var R = Math.min(W, H) * 0.315, cx = W / 2, cy = H / 2, s = Math.sin(ang), c = Math.cos(ang), tilt = 0.32, st = Math.sin(tilt), ct = Math.cos(tilt), d0 = Math.max(1, W / 560);
+        var R = Math.min(W, H) * 0.34, cx = W / 2, cy = H / 2, s = Math.sin(ang), c = Math.cos(ang), tilt = 0.32, st = Math.sin(tilt), ct = Math.cos(tilt), d0 = Math.max(1, W / 560);
         ctx.clearRect(0, 0, W, H);
         for (var r = 0; r < RINGS.length; r++) drawRing(RINGS[r], false, R, cx, cy, light, time);
         // atmosphere and body
@@ -154,7 +155,7 @@
         ctx.fillStyle = rim; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 6.283); ctx.fill();
         for (var r2 = 0; r2 < RINGS.length; r2++) drawRing(RINGS[r2], true, R, cx, cy, light, time);
       };
-      var loop = function (now) { if (!t0) t0 = now; ang += 0.0016; draw(now - t0); if (run) raf = requestAnimationFrame(loop); };
+      var loop = function (now) { if (!t0) t0 = now; ang += 0.0012; draw(now - t0); if (run) raf = requestAnimationFrame(loop); };
       size(); draw(0);
       window.addEventListener('resize', function () { size(); draw(0); });
       new MutationObserver(function () { draw(0); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });

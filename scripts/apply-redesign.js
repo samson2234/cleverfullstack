@@ -21,7 +21,7 @@ const GROUP = {
   'shopify-development': 'web', 'wordpress-woocommerce-development': 'web', 'website-redesign': 'web', 'landing-page-design': 'web', 'seo-speed-optimization': 'web',
   'react-nextjs-development': 'apps', 'saas-mvp-development': 'apps', 'multi-vendor-marketplace-development': 'apps', 'mobile-app-development': 'apps',
   'desktop-app-development': 'apps', 'plugin-extension-development': 'apps', 'lovable-bolt-app-fixes': 'apps',
-  'zoho-crm-automation': 'auto', 'n8n-automation': 'auto'
+  'zoho-crm-automation': 'auto', 'n8n-automation': 'auto', 'ai-seo-aeo-geo-services': 'web'
 };
 const ICON_OF = {
   'shopify-development': 'bag', 'wordpress-woocommerce-development': 'layout', 'website-redesign': 'brush', 'landing-page-design': 'cursor', 'seo-speed-optimization': 'gauge',
@@ -29,7 +29,7 @@ const ICON_OF = {
   'desktop-app-development': 'monitor', 'plugin-extension-development': 'plug', 'lovable-bolt-app-fixes': 'wrench', 'zoho-crm-automation': 'flow', 'n8n-automation': 'zap',
   'hire-full-stack-developers': 'layers', 'hire-frontend-developers': 'code', 'hire-backend-developers': 'server', 'hire-claude-code-developers': 'spark',
   'dental-clinic-websites': 'heart', 'law-firm-websites': 'scale', 'real-estate-websites': 'home', 'restaurant-websites': 'fork', 'saas-startup-websites': 'rocket',
-  'ecommerce-websites': 'cart', 'cleaning-company-websites': 'spark', 'coaching-websites': 'compass', 'translation-services': 'lang'
+  'ecommerce-websites': 'cart', 'cleaning-company-websites': 'spark', 'coaching-websites': 'compass', 'translation-services': 'lang', 'ai-seo-aeo-geo-services': 'spark'
 };
 const ICONS = {
   bag: '<path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/>',
@@ -58,7 +58,8 @@ const ICONS = {
   compass: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
   lang: '<path d="M4 5h8M8 3v2M5 9c1.5 3 4 5 7 6M11 5c-1 4-4 8-7 10M13 21l4-9 4 9M14.5 18h5"/>',
   globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
-  chev: '<path d="M6 9l6 6 6-6"/>'
+  chev: '<path d="M6 9l6 6 6-6"/>',
+  lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'
 };
 const sprite = '<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>' +
   Object.entries(ICONS).map(([k, d]) => `<symbol id="mi-${k}" viewBox="0 0 24 24">${d}</symbol>`).join('') + '</defs></svg>';
@@ -132,6 +133,46 @@ function files() {
   return out;
 }
 
+// ---------- page heroes: text on the left, a visual that fits the page on the right, a line under the hero ----------
+const ART_ICON = (k) => `<span class="mi-ic"><svg aria-hidden="true"><use href="#mi-${k}"/></svg></span>`;
+function latestPosts(n) {
+  try { const j = JSON.parse(read('blog/posts.json')); return (Array.isArray(j) ? j : j.posts || []).slice(0, n); } catch (e) { return []; }
+}
+function heroArt(rel) {
+  const up = rel.includes(path.sep) || rel.includes('/') ? '../' : '';
+  const shots = (list) => '<div class="ph-shots">' + list.map(([img, t, c], i) => `<figure class="ph-shot s${i}"><img src="/images/portfolio/${img}" alt="" width="800" height="500" loading="eager" decoding="async"><figcaption><b>${esc(t)}</b><span>${esc(c)}</span></figcaption></figure>`).join('') + '</div>';
+  const A = {
+    'about.html': () => '<div class="ph-card ph-team"><div class="hero-faces">' + ['henry-avatar.webp', 'team-cleverweb.webp', 'team-mike-v2.webp', 'team-clevian.webp', 'team-vicky.webp'].map((f) => `<img src="${up}images/${f}" alt="" width="48" height="48">`).join('') +
+      '</div><b>One team, every layer</b><span>Design, frontend, backend, database and SEO under one roof.</span><div class="ph-nums"><div><b>68+</b><span>Projects delivered</span></div><div><b>5+</b><span>Years building</span></div><div><b>5.0</b><span>Average rating</span></div></div></div>',
+    'services.html': () => '<div class="ph-tiles">' + [['layout', 'Websites'], ['window', 'Web apps'], ['cart', 'E-commerce'], ['phone', 'Mobile apps'], ['zap', 'Automation'], ['spark', 'AI SEO']].map(([k, t]) => `<div class="ph-tile">${ART_ICON(k)}<b>${t}</b></div>`).join('') + '</div>',
+    'pricing.html': () => '<div class="ph-card ph-ticket"><span class="ph-tag">Fixed price</span><b>Business Website</b><div class="ph-amt">$999</div><ul><li>Price agreed in writing first</li><li>No hourly billing</li><li>Delivery in 7–14 days</li><li>You own the code</li></ul></div>',
+    'portfolio.html': () => shots([['killerpool-800.webp', 'Killer Pool UK', 'Pub game platform'], ['fytrhub-800.webp', 'FYTR HUB', 'Fight night platform'], ['lumea-glow-800.webp', 'Lumea Glow', 'Skin clinic website']]),
+    'case-studies.html': () => shots([['bouhan-800.webp', 'Bouhan Falligant', 'Law firm website'], ['ab-clean-800.webp', 'A&B Cleaning Solution', 'Cleaning company website'], ['fytrhub-800.webp', 'FYTR HUB', 'Fight night platform']]),
+    'blog/index.html': () => '<div class="ph-posts">' + latestPosts(3).map((p, i) => `<div class="ph-post p${i}"><span>${esc(p.category || 'Guide')}</span><b>${esc(p.title)}</b></div>`).join('') + '</div>',
+    'contact.html': () => '<div class="ph-card ph-chat"><div class="ph-chat-h"><img src="' + up + 'images/henry-avatar.webp" alt="" width="40" height="40"><span><b>Falope Henry Sam</b><small>Typically replies within an hour</small></span></div><p class="in">Hi, I need a new website for my clinic. Can you help?</p><p class="out">Yes. Tell me a little about the clinic and I will send a plan and a fixed quote.</p><span class="ph-note">Example conversation</span></div>',
+    'privacy.html': () => '<div class="ph-card ph-shield">' + ART_ICON('lock') + '<b>Your data stays yours</b><span>We only collect what we need to reply to you and run the site, and we never sell it.</span></div>',
+    'terms.html': () => '<div class="ph-card ph-shield">' + ART_ICON('scale') + '<b>Clear terms, no surprises</b><span>Fixed quotes, agreed scope and you own what we build for you.</span></div>',
+    'press.html': () => '<div class="ph-card ph-logo"><span class="logo"><span class="stackmark"></span>Clever<span class="dot">Stack</span></span><span>Full-stack web development studio</span></div>',
+    'review.html': () => '<div class="ph-card ph-stars"><div class="stars">★★★★★</div><b>Your words help the next client</b><span>Every genuine review is published, good or critical.</span></div>',
+    'welcome-back.html': () => '<div class="ph-card ph-stars"><div class="stars">★★★★★</div><b>Good to see you again</b><span>Tell us what you need next and we will pick up where we left off.</span></div>'
+  };
+  return A[rel.replace(/\\/g, '/')];
+}
+function withHeroArt(h, rel) {
+  const art = heroArt(rel); if (!art) return h;
+  const a = h.indexOf('<section class="page-hero'); if (a < 0) return h;
+  const c = h.indexOf('<div class="container', a); if (c < 0) return h;
+  const re = /<(\/)?div\b/g; re.lastIndex = c; let d = 0, m, e = -1;
+  while ((m = re.exec(h))) { d += m[1] ? -1 : 1; if (!d) { e = h.indexOf('>', re.lastIndex) + 1; break; } }
+  if (e < 0) return h;
+  const open = h.slice(c, h.indexOf('>', c) + 1);
+  let inner = h.slice(c + open.length, e - '</div>'.length);
+  const prev = inner.match(/^<div class="ph-text">([\s\S]*)<\/div><aside class="ph-art"[\s\S]*<\/aside>$/);
+  if (prev) inner = prev[1];
+  const opened = open.includes('ph-grid') ? open : open.replace('class="container', 'class="container ph-grid');
+  return h.slice(0, c) + opened + '<div class="ph-text">' + inner + '</div><aside class="ph-art" aria-hidden="true">' + art() + '</aside></div>' + h.slice(e);
+}
+
 // search data for the homepage search panel: every service page and every guide, with words to match on
 function findData() {
   const words = (p) => [p.eyebrow, p.sub, p.description, ...(p.forWho || [])].filter(Boolean).join(' ').toLowerCase().replace(/[^a-z0-9&+.\s-]/g, ' ').replace(/\s+/g, ' ').slice(0, 420);
@@ -174,6 +215,7 @@ for (const rel of files()) {
   h = h.replace(/<\/head>/, `<script src="${up}site-nav.js" defer></script></head>`);
   // the back-to-top button on every page (most service pages and guides had none)
   if (!h.includes('class="back-to-top"')) h = h.replace(/<\/footer>/, '</footer><button class="back-to-top" aria-label="Back to top">&#8593;</button>');
+  h = withHeroArt(h, rel);
   if (rel === 'index.html') {
     h = h.replace(/<!--svc-directory-->[\s\S]*?<!--\/svc-directory-->/, directory());
     h = h.replace(/<!--pk3-->[\s\S]*?<!--\/pk3-->/, packages3());
