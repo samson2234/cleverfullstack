@@ -884,3 +884,34 @@ html[data-theme=dark] .ph-post { background: linear-gradient(180deg, rgba(255,25
 .ph-art .ph-shot img { width: 100% !important; height: auto !important; max-height: none !important; aspect-ratio: 16 / 10; object-fit: cover; }
 .ph-text > *, .ph-text > div > * { margin-left: 0 !important; margin-right: 0 !important; text-align: left !important; justify-content: flex-start !important; }
 .ph-text > div:has(> h1) { display: block !important; }
+
+/* ---------- tech stack page and the /about summary ---------- */
+.ts-tabs { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 0 auto 36px; padding: 8px; width: fit-content; max-width: 100%; border-radius: 22px; border: 1px solid var(--line-2); background: var(--wash); }
+.ts-tab { display: inline-flex; align-items: center; gap: 10px; padding: 10px 18px 10px 10px; border-radius: 16px; color: var(--fg-2); font: 600 .95rem/1 var(--font-display); text-decoration: none; transition: background .25s, color .25s; }
+.ts-tab .mi-ic { width: 34px; height: 34px; border-radius: 11px; } .ts-tab .mi-ic svg { width: 17px; height: 17px; }
+.ts-tab em, .ts-new { font: 500 .66rem/1 var(--font-mono); font-style: normal; padding: 4px 7px; border-radius: 99px; color: var(--mint); border: 1px solid var(--line-2); }
+.ts-tab:hover { color: var(--fg); } .ts-tab.on { color: var(--fg); background: var(--wash-2); box-shadow: var(--glass-shadow); }
+html[data-theme=dark] .ts-tab.on { background: linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.05)); }
+html[data-theme=light] .ts-tab.on { background: #fff; }
+.ts-js .ts-panel { display: none; } .ts-js .ts-panel.on { display: block; animation: tsIn .35s var(--ease) both; }
+.ts-panel + .ts-panel { margin-top: 72px; } .ts-js .ts-panel + .ts-panel { margin-top: 0; }
+@keyframes tsIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.ts-head { text-align: center; max-width: 760px; margin: 0 auto 32px; } .ts-head h2 { margin: 0 0 12px; } .ts-head p { color: var(--fg-2); margin: 0 0 14px; }
+.ts-count { font: 500 .78rem/1 var(--font-mono); color: var(--mint); }
+.ts-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
+.ts-group .skill-pill { font-size: .84rem; padding: 8px 13px; }
+.ts-legacy { opacity: .85; } .ts-legacy .layer-tag { color: var(--fg-3); }
+.ts-why-h { text-align: center; margin: 56px 0 22px; font: 600 1.6rem/1.2 var(--font-display); }
+.ts-why { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.ts-reason { padding: 24px; display: grid; gap: 8px; align-content: start; } .ts-reason b { font: 600 1.08rem/1.25 var(--font-display); color: var(--fg); }
+.ts-best { font: 500 .76rem/1.4 var(--font-mono); color: var(--mint); } .ts-reason p { margin: 0; color: var(--fg-2); font-size: .93rem; line-height: 1.6; }
+.ts-how { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+.ts-step { padding: 24px; display: grid; gap: 8px; align-content: start; } .ts-step b { font: 600 1.05rem/1.25 var(--font-display); color: var(--fg); } .ts-step p { margin: 0; color: var(--fg-2); font-size: .92rem; line-height: 1.55; }
+.ts-num { font: 500 .8rem/1 var(--font-mono); color: var(--mint); }
+.ts-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.ts-sum { display: grid; gap: 12px; align-content: start; text-decoration: none; color: var(--fg); transition: transform .3s var(--ease), border-color .3s; }
+.ts-sum:hover { transform: translateY(-4px); } .ts-sum b { font: 600 1.3rem/1.1 var(--font-display); }
+.ts-sum-top { display: flex; align-items: center; gap: 10px; } .ts-sum-top .mi-ic { width: 38px; height: 38px; border-radius: 12px; }
+.ts-sum .skill-pill-group { margin-top: 0; } .ts-sum .skill-pill { font-size: .8rem; padding: 7px 11px; } .ts-sum .card-link { font-size: .85rem; margin-top: 4px; }
+.ts-sum-more { text-align: center; margin: 28px 0 0; }
+@media (max-width: 640px) { .ts-tabs { border-radius: 18px; } .ts-tab { padding: 8px 12px 8px 8px; font-size: .86rem; } .ts-groups, .ts-why { grid-template-columns: 1fr; } }

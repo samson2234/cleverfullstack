@@ -78,6 +78,8 @@ Yes. We start with a short review of the code, infrastructure and open issues, t
 
 ## Key pages
 - Services and pricing: https://cleverstack.dev/services
+- Pricing: https://cleverstack.dev/pricing
+- Tech stack (languages, frameworks and tools for web, mobile, desktop, AI and games): https://cleverstack.dev/tech-stack
 - Portfolio and case studies: https://cleverstack.dev/portfolio
 - Client reviews: https://cleverstack.dev/reviews
 - Blog: https://cleverstack.dev/blog

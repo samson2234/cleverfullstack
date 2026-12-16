@@ -206,6 +206,10 @@
     <image:image><image:loc>https://cleverstack.dev/images/portfolio/demo-ecom-800.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://cleverstack.dev/tech-stack</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
     <loc>https://cleverstack.dev/terms</loc>
     <lastmod>2026-12-16</lastmod>
   </url>
