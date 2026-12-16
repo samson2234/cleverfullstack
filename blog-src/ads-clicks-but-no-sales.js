@@ -7,6 +7,7 @@ module.exports = {
   readingTime: '5 min read',
   date: 'December 15, 2026',
   iso: '2026-12-15',
+  imageAlt: 'Ad performance graphs on a laptop screen',
   icon: 'funnel',
   related: [
     ['../landing-page-design.html', 'Our landing page design service'],

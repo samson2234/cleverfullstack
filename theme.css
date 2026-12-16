@@ -537,7 +537,7 @@ html[data-theme=light] .hero-orb h1 #rotatingText { -webkit-text-fill-color: #4F
 .hero-orb .hero-ctas { justify-content: center; margin-top: clamp(16px, 2.6vh, 24px); }
 .hero-orb .hero-ctas > * { min-height: 50px; padding: 0 26px; }
 .orb-stage { position: relative; min-height: 0; margin-top: -1vh; }
-.orb { position: absolute; left: 50%; top: 50%; height: 158%; aspect-ratio: 1; transform: translate(-50%, -50%); pointer-events: none; }
+.orb { position: absolute; left: 50%; top: 56%; height: 200%; aspect-ratio: 1; transform: translate(-50%, -50%); pointer-events: none; }
 .orb-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .orb-cards { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
 .orb-card { pointer-events: auto; position: absolute; width: min(236px, 20vw); padding: 16px 16px 14px; border-radius: 20px; text-align: left; color: var(--fg); display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-items: end;

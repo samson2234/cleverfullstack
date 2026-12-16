@@ -7,6 +7,7 @@ module.exports = {
   readingTime: '5 min read',
   date: 'December 15, 2026',
   iso: '2026-12-15',
+  imageAlt: 'A business owner replying to a customer on his phone late at night',
   icon: 'bolt',
   related: [
     ['../n8n-automation.html', 'Our n8n and workflow automation service'],

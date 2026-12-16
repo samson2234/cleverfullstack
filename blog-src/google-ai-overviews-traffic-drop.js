@@ -7,6 +7,7 @@ module.exports = {
   readingTime: '5 min read',
   date: 'December 15, 2026',
   iso: '2026-12-15',
+  imageAlt: 'A computer screen showing a Google search',
   icon: 'gauge',
   related: [
     ['../ai-seo-aeo-geo-services.html', 'Our AI SEO, AEO and GEO service'],

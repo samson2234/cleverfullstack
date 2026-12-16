@@ -7,6 +7,7 @@ module.exports = {
   readingTime: '5 min read',
   date: 'December 15, 2026',
   iso: '2026-12-15',
+  imageAlt: 'Application code open on a laptop',
   icon: 'shield',
   related: [
     ['../lovable-bolt-app-fixes.html', 'Our Lovable and Bolt app fixing service'],

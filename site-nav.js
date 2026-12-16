@@ -89,8 +89,8 @@
         if (land > 0) { pts.push([x0, yy, z0, land]); if ((k * 7919) % 23 === 0) cities.push([x0, yy, z0, (k % 97) / 97]); }
         else if (k % 4 === 0) pts.push([x0, yy, z0, 0]);
       }
-      // spd is radians per millisecond: one lap takes about 14 s and 20 s
-      var RINGS = [{ k: 1.4, inc: 72, rot: -18, spd: 0.00045, ph: 0 }, { k: 1.26, inc: 78, rot: 24, spd: -0.00031, ph: 2.1 }];
+      // spd is radians per millisecond: one lap takes about 31 s and 45 s
+      var RINGS = [{ k: 1.4, inc: 72, rot: -18, spd: 0.0002, ph: 0 }, { k: 1.26, inc: 78, rot: 24, spd: -0.00014, ph: 2.1 }];
       var W = 1, H = 1, dpr = 1;
       var size = function () { var r = cv.getBoundingClientRect(); dpr = Math.min(window.devicePixelRatio || 1, 2); W = cv.width = Math.max(1, Math.round(r.width * dpr)); H = cv.height = Math.max(1, Math.round(r.height * dpr)); };
       // a point on a ring, rotated into view: returns [x, y, z] in sphere units

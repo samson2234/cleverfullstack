@@ -7,6 +7,7 @@ module.exports = {
   readingTime: '5 min read',
   date: 'December 15, 2026',
   iso: '2026-12-15',
+  imageAlt: 'A business owner on the phone with a customer while working on her laptop',
   icon: 'compare',
   related: [
     ['../zoho-crm-automation.html', 'Our Zoho CRM setup and automation service'],
