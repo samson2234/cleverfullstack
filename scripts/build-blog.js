@@ -29,9 +29,9 @@ const ORDER = [ // tie-break for posts published the same day (first = shown fir
 // added here or the build stops. /blog?topic=<slug> shows one topic (shareable, e.g. as an ad landing page).
 const TOPICS = [
   { slug: 'get-more-customers', name: 'Get More Customers', blurb: 'Your website gets visitors but not enough calls, bookings or sales? Start here.',
-    posts: ['website-no-enquiries-fix', 'website-mistakes-conversions', 'poor-website-killing-business', 'how-to-get-more-client-reviews', 'optimized-website-advantages', 'why-small-business-needs-website', 'businesses-refuse-to-scale'] },
-  { slug: 'get-found-on-google', name: 'Get Found on Google', blurb: 'Show up when customers search for what you do on Google and Google Maps.',
-    posts: ['google-maps-local-seo-checklist', 'seo-tips-2026'] },
+    posts: ['missed-leads-after-hours-automation', 'ads-clicks-but-no-sales', 'leads-falling-through-the-cracks', 'website-no-enquiries-fix', 'website-mistakes-conversions', 'poor-website-killing-business', 'how-to-get-more-client-reviews', 'optimized-website-advantages', 'why-small-business-needs-website', 'businesses-refuse-to-scale'] },
+  { slug: 'get-found-on-google', name: 'Get Found on Google', blurb: 'Show up when customers search for what you do on Google, Google Maps and AI assistants like ChatGPT.',
+    posts: ['how-to-get-recommended-by-chatgpt', 'google-ai-overviews-traffic-drop', 'google-maps-local-seo-checklist', 'seo-tips-2026'] },
   { slug: 'costs-and-pricing', name: 'Costs & Pricing', blurb: 'What websites, online stores, apps and developers really cost, and what drives the price.',
     posts: ['how-much-does-business-website-cost', 'website-cost-2026', 'shopify-store-cost', 'mobile-app-development-cost', 'cost-to-hire-full-stack-developer'] },
   { slug: 'compare-platforms', name: 'Compare Platforms', blurb: 'Shopify, WooCommerce, WordPress, Wix, no-code, custom code or a CRM: which one fits your business.',
@@ -39,7 +39,7 @@ const TOPICS = [
   { slug: 'plan-and-hire', name: 'Plan & Hire', blurb: 'Who should build your project, how long it takes, and how to choose a partner you can trust.',
     posts: ['upwork-fiverr-vs-development-team', 'best-web-development-company-usa', 'how-long-to-build-a-web-app'] },
   { slug: 'fix-your-website', name: 'Fix Your Website', blurb: 'Slow, hacked or outdated? Find the cause and decide whether to fix or rebuild.',
-    posts: ['why-is-my-website-slow', 'website-security-basics-small-business', 'should-i-fix-or-rebuild-my-website'] }
+    posts: ['lovable-bolt-app-production-problems', 'why-is-my-website-slow', 'website-security-basics-small-business', 'should-i-fix-or-rebuild-my-website'] }
 ];
 function topicOf(id) {
   const t = TOPICS.find((x) => x.posts.includes(id));
@@ -102,12 +102,13 @@ function renderPost(p, tpl) {
     author: { '@type': 'Person', name: AUTHOR }, publisher: { '@type': 'Organization', '@id': BASE + '/#organization' },
     articleSection: p.category, datePublished: p.iso, dateModified: p.iso, mainEntityOfPage: { '@type': 'WebPage', '@id': url(p.id) }, image: BASE + cover(p.id) });
   let n = 0;
-  html = html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, () => (n++ === 0 ? crumbs + article : ''));
+  const faqLd = p.faqs ? ld({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: p.faqs.map(([q, an]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: an } })) }) : '';
+  html = html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, () => (n++ === 0 ? crumbs + article + faqLd : ''));
   if (n !== 2) throw new Error('expected 2 JSON-LD blocks in template, found ' + n);
 
   const related = p.related.map(([href, label]) => '<a href="' + esc(href) + '" style="color:var(--indigo);font-weight:600">' + esc(label) + '</a>').join('');
   const main = '<main id="main"><div class="post-hero" style="background-image:url(\'' + cover(p.id) + '\')"><div class="overlay"></div><div class="content"><div class="meta"><a class="cat" href="' + topicHref(topicOf(p.id)) + '">' + esc(p.category) + '</a><span>' + esc(p.date) + '</span><span>' + esc(p.readingTime) + '</span></div><h1>' + title + '</h1><div class="author-line">By ' + AUTHOR + '</div></div></div>' +
-    '<div class="post-body rich"><div class="back-bar"><a href="index.html">&larr; Back to all articles</a></div>' + p.body.trim() +
+    '<div class="post-body rich"><div class="back-bar"><a href="index.html">&larr; Back to all articles</a></div>' + p.body.trim() + (p.faqs ? '<h2>Frequently asked questions</h2>' + p.faqs.map(([q, an]) => '<h3>' + esc(q) + '</h3><p>' + esc(an) + '</p>').join('') : '') +
     '<div class="keep-reading" style="display:flex;flex-wrap:wrap;gap:8px 20px;margin:32px 0 0;padding-top:24px;border-top:1px solid var(--border);font-size:14px;color:var(--text-muted)"><span style="font-weight:600;color:var(--text-dark)">Keep reading:</span>' + related + '</div>' +
     '<div class="cta-section"><h3>' + esc(p.cta.h3) + '</h3><p>' + esc(p.cta.p) + '</p><a href="' + esc(p.cta.href) + '" class="btn btn-primary btn-glow">' + esc(p.cta.btn) + ' <span class="btn-arrow">&rarr;</span></a></div>' +
     '<div class="post-nav" id="postNav"></div></div></main>';

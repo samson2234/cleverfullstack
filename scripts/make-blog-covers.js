@@ -20,6 +20,13 @@ const star = (cx, cy, r) => {
 };
 
 const icons = {
+  spark: `
+    <path d="M0 -200 C22 -70 70 -22 200 0 C70 22 22 70 0 200 C-22 70 -70 22 -200 0 C-70 -22 -22 -70 0 -200 Z" fill="url(#ic)" stroke="#fff" stroke-opacity=".3" stroke-width="3"/>
+    <path d="M150 -190 C157 -158 168 -147 200 -140 C168 -133 157 -122 150 -90 C143 -122 132 -133 100 -140 C132 -147 143 -158 150 -190 Z" fill="#2AA79F"/>
+    <circle cx="-160" cy="170" r="16" fill="#FF6B4A"/><circle cx="-160" cy="170" r="34" fill="none" stroke="#FF6B4A" stroke-opacity=".5" stroke-width="4"/>`,
+  bolt: `
+    <path d="M40 -220 L-130 30 H-10 L-50 220 L130 -40 H10 Z" fill="url(#ic)" stroke="#fff" stroke-opacity=".3" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="170" cy="-170" r="14" fill="#F5A524"/><circle cx="-180" cy="-140" r="10" fill="#2AA79F"/><circle cx="160" cy="170" r="12" fill="#FF6B4A"/>`,
   funnel: `
     <path d="M-190 -170 H190 L48 10 V150 L-48 190 V10 Z" fill="url(#ic)" stroke="#fff" stroke-opacity=".3" stroke-width="3"/>
     <circle cx="-120" cy="-222" r="11" fill="#2AA79F"/><circle cx="0" cy="-232" r="13" fill="#FF6B4A"/><circle cx="112" cy="-218" r="10" fill="#F5A524"/>
@@ -68,7 +75,8 @@ const svg = (icon) => `<svg xmlns="http://www.w3.org/2000/svg" width="1400" heig
 
 (async () => {
   const srcDir = path.join(root, 'blog-src');
-  for (const f of fs.readdirSync(srcDir).filter((x) => x.endsWith('.js'))) {
+  const only = process.argv.slice(2); // optional: post ids to (re)generate
+  for (const f of fs.readdirSync(srcDir).filter((x) => x.endsWith('.js') && (!only.length || only.includes(x.slice(0, -3))))) {
     const post = require(path.join(srcDir, f));
     if (!icons[post.icon]) throw new Error(post.id + ': unknown icon ' + post.icon);
     const out = path.join(outDir, post.id + '.webp');

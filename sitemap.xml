@@ -256,6 +256,12 @@
   <url>
     <loc>https://cleverstack.dev/blog</loc>
     <lastmod>2026-12-16</lastmod>
+    <image:image><image:loc>https://cleverstack.dev/images/blog/ads-clicks-but-no-sales.webp</image:loc></image:image>
+    <image:image><image:loc>https://cleverstack.dev/images/blog/google-ai-overviews-traffic-drop.webp</image:loc></image:image>
+    <image:image><image:loc>https://cleverstack.dev/images/blog/how-to-get-recommended-by-chatgpt.webp</image:loc></image:image>
+    <image:image><image:loc>https://cleverstack.dev/images/blog/leads-falling-through-the-cracks.webp</image:loc></image:image>
+    <image:image><image:loc>https://cleverstack.dev/images/blog/lovable-bolt-app-production-problems.webp</image:loc></image:image>
+    <image:image><image:loc>https://cleverstack.dev/images/blog/missed-leads-after-hours-automation.webp</image:loc></image:image>
     <image:image><image:loc>https://cleverstack.dev/images/blog/shopify-store-cost-photo-800.webp</image:loc></image:image>
     <image:image><image:loc>https://cleverstack.dev/images/blog/wordpress-vs-custom-website-law-firm-photo-800.webp</image:loc></image:image>
     <image:image><image:loc>https://cleverstack.dev/images/blog/zoho-crm-vs-hubspot-photo-800.webp</image:loc></image:image>
@@ -270,12 +276,11 @@
     <image:image><image:loc>https://cleverstack.dev/images/blog/how-to-get-more-client-reviews-photo-800.webp</image:loc></image:image>
     <image:image><image:loc>https://cleverstack.dev/images/blog/should-i-fix-or-rebuild-my-website-photo-800.webp</image:loc></image:image>
     <image:image><image:loc>https://cleverstack.dev/images/blog/website-security-basics-small-business-photo-800.webp</image:loc></image:image>
-    <image:image><image:loc>https://cleverstack.dev/images/blog/u-1460925895917-afdab827c52f-800.webp</image:loc></image:image>
-    <image:image><image:loc>https://cleverstack.dev/images/blog/u-1556742049-0cfed4f6a45d-800.webp</image:loc></image:image>
-    <image:image><image:loc>https://cleverstack.dev/images/blog/u-1562577309-4932fdd64cd1-800.webp</image:loc></image:image>
-    <image:image><image:loc>https://cleverstack.dev/images/blog/u-1554224155-6726b3ff858f-800.webp</image:loc></image:image>
-    <image:image><image:loc>https://cleverstack.dev/images/blog/u-1551288049-bebda4e38f71-800.webp</image:loc></image:image>
-    <image:image><image:loc>https://cleverstack.dev/images/blog/u-1518432031352-d6fc5c10da5a-800.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://cleverstack.dev/blog/ads-clicks-but-no-sales</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image><image:loc>https://cleverstack.dev/images/blog/ads-clicks-but-no-sales.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://cleverstack.dev/blog/best-web-development-company-usa</loc>
@@ -299,6 +304,11 @@
     <image:image><image:loc>https://cleverstack.dev/images/blog/u-1518432031352-d6fc5c10da5a-1400.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://cleverstack.dev/blog/google-ai-overviews-traffic-drop</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image><image:loc>https://cleverstack.dev/images/blog/google-ai-overviews-traffic-drop.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://cleverstack.dev/blog/google-maps-local-seo-checklist</loc>
     <lastmod>2026-12-16</lastmod>
     <image:image><image:loc>https://cleverstack.dev/images/blog/google-maps-local-seo-checklist-photo-1200.webp</image:loc></image:image>
@@ -318,6 +328,26 @@
     <loc>https://cleverstack.dev/blog/how-to-get-more-client-reviews</loc>
     <lastmod>2026-12-16</lastmod>
     <image:image><image:loc>https://cleverstack.dev/images/blog/how-to-get-more-client-reviews-photo-1200.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://cleverstack.dev/blog/how-to-get-recommended-by-chatgpt</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image><image:loc>https://cleverstack.dev/images/blog/how-to-get-recommended-by-chatgpt.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://cleverstack.dev/blog/leads-falling-through-the-cracks</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image><image:loc>https://cleverstack.dev/images/blog/leads-falling-through-the-cracks.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://cleverstack.dev/blog/lovable-bolt-app-production-problems</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image><image:loc>https://cleverstack.dev/images/blog/lovable-bolt-app-production-problems.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://cleverstack.dev/blog/missed-leads-after-hours-automation</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image><image:loc>https://cleverstack.dev/images/blog/missed-leads-after-hours-automation.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://cleverstack.dev/blog/mobile-app-development-cost</loc>
