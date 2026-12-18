@@ -151,6 +151,20 @@ test('Flutterwave and Stripe: international cards, verified the same way', async
   assert.equal((await payment(s.body.reference)).status, 'paid');
 });
 
+test('Flutterwave: checkout expires and limits retries; webhooks without the secret hash are refused', async () => {
+  keys({ FLUTTERWAVE_SECRET_KEY: 'FLWSECK_TEST-f', FLUTTERWAVE_WEBHOOK_HASH: 'my-secret-hash' });
+  const f = await create({ email: 'g@example.com', amount: '50', currency: 'USD' });
+  assert.deepEqual(JSON.parse(calls[0].init.body).configurations, { session_duration: 60, max_retry_attempt: 5 });
+  verifyAnswer.flutterwave = { status: 'successful', amount: 50, currency: 'USD' };
+  const bad = await call(portal, { method: 'POST', url: '/api/portal?pay=webhook&gw=flutterwave', body: { data: { tx_ref: f.body.reference } }, headers: { 'verif-hash': 'wrong' }, ip: ip() });
+  assert.equal(bad.code, 401);
+  assert.equal((await payment(f.body.reference)).status, 'pending');
+  const good = await call(portal, { method: 'POST', url: '/api/portal?pay=webhook&gw=flutterwave', body: { data: { tx_ref: f.body.reference } }, headers: { 'verif-hash': 'my-secret-hash' }, ip: ip() });
+  assert.equal(good.code, 200);
+  assert.equal((await payment(f.body.reference)).status, 'paid');
+  delete process.env.FLUTTERWAVE_WEBHOOK_HASH;
+});
+
 test('gateway outage: the client gets a clear message, not a crash', async () => {
   keys({ PAYSTACK_SECRET_KEY: 'sk_test_p' });
   global.fetch = async () => { throw new Error('network down'); };

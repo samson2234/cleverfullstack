@@ -29,7 +29,7 @@ import { rateLimit } from '../lib/rate-limit.js';
 import { isBotPayload } from '../lib/honeypot.js';
 import { withMonitor, reportError } from '../lib/monitor.js';
 import { pushKey, pushToStaff, subscribe, unsubscribe } from '../lib/push.js';
-import { options as payOptions, createPayment, confirmPayment, getPayment, referenceFromWebhook, publicPayment } from '../lib/payments.js';
+import { options as payOptions, createPayment, confirmPayment, getPayment, referenceFromWebhook, publicPayment, webhookAllowed } from '../lib/payments.js';
 
 const publicMessage = (m) => ({ id: m.id, from: m.sender === 'client' ? 'you' : m.sender, name: m.sender === 'client' ? '' : (m.staff_name || 'CleverStack'),
   body: m.body, at: m.created_at, edited: m.edited, deleted: m.deleted, file: m.file });
@@ -89,6 +89,7 @@ async function payRoute(req, res, u, pay) {
   }
   if (pay === 'webhook' && req.method === 'POST') {
     if (await limited(req, res, 'pay-webhook', 300, 60000)) return;
+    if (!webhookAllowed(u.searchParams.get('gw'), req.headers)) return res.status(401).json({ error: 'Invalid signature' });
     const ref = referenceFromWebhook(u.searchParams.get('gw'), req.body);
     // always 200 so gateways do not retry forever; a payment only changes after checking with the gateway
     if (ref && (await getPayment(ref))) { try { await confirmPayment(ref); } catch (e) { reportError('api/portal pay webhook', e); } }
