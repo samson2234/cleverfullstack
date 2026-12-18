@@ -90,7 +90,7 @@ const MEGA = '<!--mega--><button type="button" class="mega-toggle" aria-expanded
   `<div class="mega-col">${col('Hire a team', G.hire)}${col('Translation', G.lang)}</div>` +
   `<div class="mega-col">${col('By industry', G.ind)}</div></div>` +
   `<div class="mega-foot"><div class="where"><span>Where we work</span>${REGIONS.map((r) => `<a href="${r.href}">${esc(r.name)}</a>`).join('')}</div>` +
-  '<div class="where"><a href="/tech-stack">Tech stack</a><a href="/pricing">See pricing</a><a class="all" href="/services">All services &#8594;</a></div></div></div><!--/mega-->';
+  '<div class="where"><a href="/enterprise">Enterprise</a><a href="/tech-stack">Tech stack</a><a href="/pricing">See pricing</a><a class="all" href="/services">All services &#8594;</a></div></div></div><!--/mega-->';
 
 // ---------- homepage blocks ----------
 function directory() {
@@ -155,6 +155,9 @@ function heroArt(rel) {
     'press.html': () => '<div class="ph-card ph-logo"><span class="logo"><span class="stackmark"></span>Clever<span class="dot">Stack</span></span><span>Full-stack web development studio</span></div>',
     'review.html': () => '<div class="ph-card ph-stars"><div class="stars">★★★★★</div><b>Your words help the next client</b><span>Every genuine review is published, good or critical.</span></div>',
     'tech-stack.html': () => '<div class="ph-tiles">' + [['layout', 'Websites'], ['phone', 'Mobile'], ['window', 'Desktop'], ['spark', 'AI'], ['rocket', 'Games'], ['code', Math.floor(new Set(require('../stack-src/stack.js').flatMap((t) => t.groups.flatMap((g) => g[1]))).size / 10) * 10 + '+ tools']].map(([k, t]) => '<div class="ph-tile">' + ART_ICON(k) + '<b>' + t + '</b></div>').join('') + '</div>',
+    'enterprise.html': () => '<div class="ph-card ph-ticket"><span class="ph-tag">Enterprise</span><b>One accountable team</b><ul><li>A named project lead</li><li>MSA, SOW, NDA and DPA</li><li>Support with response times</li><li>Everything in your name</li></ul></div>',
+    'security.html': () => '<div class="ph-card ph-shield">' + ART_ICON('lock') + '<b>Protected by default</b><span>Client-owned accounts, least-privilege access, secrets kept out of code and checks before every release.</span></div>',
+    'pay.html': () => '<div class="ph-card ph-shield">' + ART_ICON('lock') + '<b>Secure card payment</b><span>Visa, Mastercard and other major cards from any country, on PCI DSS certified checkouts.</span></div>',
     'welcome-back.html': () => '<div class="ph-card ph-stars"><div class="stars">★★★★★</div><b>Good to see you again</b><span>Tell us what you need next and we will pick up where we left off.</span></div>'
   };
   return A[rel.replace(/\\/g, '/')];
@@ -180,6 +183,9 @@ function findData() {
   const rows = PAGES.filter((p) => p.kind !== 'location').map((p) => [p.name, '/' + p.slug, words(p), priceOf(p)]);
   for (const r of REGIONS) rows.push(['Web development ' + r.name, r.href, 'country remote time zone ' + r.name.toLowerCase(), 'Where we work']);
   rows.push(['Tech stack: languages, frameworks and tools', '/tech-stack', 'tech stack technology language framework react flutter python laravel unity ai desktop game', 'Technology']);
+  rows.push(['Enterprise projects: contracts, SLAs and security', '/enterprise', 'enterprise company corporate procurement contract sla support nda msa', 'Enterprise']);
+  rows.push(['Security and compliance', '/security', 'security gdpr data protection privacy compliance ndpa pci', 'Trust']);
+  rows.push(['Pay an invoice', '/pay', 'pay invoice payment card visa mastercard checkout', 'Payments']);
   rows.push(['Pricing and packages', '/pricing', 'price cost budget package quote fixed how much', 'All prices']);
   let posts = []; try { const j = JSON.parse(read('blog/posts.json')); posts = Array.isArray(j) ? j : (j.posts || []); } catch (e) {}
   for (const p of posts) rows.push([p.title, '/blog/' + p.id, ((p.excerpt || '') + ' ' + (p.category || '')).toLowerCase().slice(0, 300), 'Guide']);
@@ -220,6 +226,11 @@ for (const rel of files()) {
   if (!h.includes('tech-stack.html">Tech Stack')) h = h.replace(/(<li><a href="(?:\.\.\/)?case-studies\.html">Case Studies<\/a><\/li>)/, (m) => m + '<li><a href="' + (m.includes('../') ? '../' : '') + 'tech-stack.html">Tech Stack</a></li>');
   // older guides list footer links without <li>
   if (!h.includes('tech-stack.html">Tech Stack')) h = h.replace(/(<a href="(?:\.\.\/)?case-studies\.html">Case Studies<\/a>)(?!<\/li>)/, (m) => m + ' <a href="' + (m.includes('../') ? '../' : '') + 'tech-stack.html">Tech Stack</a>');
+  for (const [href, label] of [['pay.html', 'Pay an Invoice'], ['security.html', 'Security'], ['enterprise.html', 'Enterprise']]) {
+    if (h.includes(href + '">' + label)) continue;
+    h = h.replace(/<li><a href="((?:\.\.\/)?)tech-stack\.html">Tech Stack<\/a><\/li>/, (m, up) => m + '<li><a href="' + up + href + '">' + label + '</a></li>')
+      .replace(/<a href="((?:\.\.\/)?)tech-stack\.html">Tech Stack<\/a>(?!<\/li>)/, (m, up) => m + ' <a href="' + up + href + '">' + label + '</a>');
+  }
   if (!h.includes('class="back-to-top"')) h = h.replace(/<\/footer>/, '</footer><button class="back-to-top" aria-label="Back to top">&#8593;</button>');
   h = withHeroArt(h, rel);
   if (rel === 'index.html') {

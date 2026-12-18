@@ -318,7 +318,7 @@ function llmsTxt() {
     '## Common questions', ...faqs,
     '',
     '## Key pages',
-    `- Services and pricing: ${SITE}/services`, `- Pricing: ${SITE}/pricing`, `- Tech stack (languages, frameworks and tools for web, mobile, desktop, AI and games): ${SITE}/tech-stack`, `- Portfolio and case studies: ${SITE}/portfolio`, `- Client reviews: ${SITE}/reviews`,
+    `- Services and pricing: ${SITE}/services`, `- Pricing: ${SITE}/pricing`, `- Tech stack (languages, frameworks and tools for web, mobile, desktop, AI and games): ${SITE}/tech-stack`, `- Enterprise projects (contracts, support plans, procurement): ${SITE}/enterprise`, `- Security and compliance: ${SITE}/security`, `- Portfolio and case studies: ${SITE}/portfolio`, `- Client reviews: ${SITE}/reviews`,
     `- Blog: ${SITE}/blog`, `- About: ${SITE}/about`, `- Contact: ${SITE}/contact`,
     '',
     '## Contact',
