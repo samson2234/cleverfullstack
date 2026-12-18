@@ -22,7 +22,7 @@ const pages = [
 const FORM_HTML =
   '<div class="footer-newsletter"><div class="container">' +
   '<h4 data-i18n="footer.newsletter_heading">Stay in the loop</h4>' +
-  '<p data-i18n="footer.newsletter_text">Get web growth tips and studio updates — no spam, unsubscribe anytime.</p>' +
+  '<p data-i18n="footer.newsletter_text">Get web growth tips and studio updates. No spam, unsubscribe anytime.</p>' +
   '<form class="subscribe-form" action="/api/subscribe" method="POST" novalidate>' +
   '<input type="email" name="email" placeholder="you@company.com" required aria-label="Email address" data-i18n-placeholder="footer.newsletter_placeholder">' +
   '<button type="submit" data-i18n="footer.newsletter_btn">Subscribe</button>' +

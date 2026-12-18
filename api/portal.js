@@ -13,6 +13,12 @@ export const config = { runtime: 'nodejs' };
 //   GET  /api/portal?manifest=1&t=TOKEN         -> the installable chat app's manifest
 //   POST /api/portal?t=TOKEN&name=FILE           -> raw file bytes (application/octet-stream, max 4 MB) as a message
 //
+// "Pay an invoice" (/pay, lib/payments.js) shares this function because of the 12-function limit:
+//   GET  /api/portal?pay=options                 -> currencies and gateways switched on
+//   POST /api/portal?pay=create { name, email, company, invoice, amount, currency } -> { url } of the gateway checkout
+//   GET  /api/portal?pay=status&ref=REF          -> re-checks with the gateway, then { status, amount, currency, invoice }
+//   POST /api/portal?pay=webhook&gw=paystack|flutterwave|stripe -> gateway notification (verified with the gateway)
+//
 // NOTE: this is function 12 of the 12 allowed on Vercel's Hobby plan. New server features must be added to an
 // existing function (or the project moved to Pro).
 
@@ -23,6 +29,7 @@ import { rateLimit } from '../lib/rate-limit.js';
 import { isBotPayload } from '../lib/honeypot.js';
 import { withMonitor, reportError } from '../lib/monitor.js';
 import { pushKey, pushToStaff, subscribe, unsubscribe } from '../lib/push.js';
+import { options as payOptions, createPayment, confirmPayment, getPayment, referenceFromWebhook, publicPayment } from '../lib/payments.js';
 
 const publicMessage = (m) => ({ id: m.id, from: m.sender === 'client' ? 'you' : m.sender, name: m.sender === 'client' ? '' : (m.staff_name || 'CleverStack'),
   body: m.body, at: m.created_at, edited: m.edited, deleted: m.deleted, file: m.file });
@@ -58,12 +65,46 @@ async function emailOwner(conv, text) {
   } catch (e) { console.error('portal owner email failed:', e.message); }
 }
 
+// "Pay an invoice": see lib/payments.js
+async function payRoute(req, res, u, pay) {
+  if (pay === 'options' && req.method === 'GET') return res.status(200).json(payOptions());
+  if (pay === 'status' && req.method === 'GET') {
+    if (await limited(req, res, 'pay-status', 30, 60000)) return;
+    const p = await confirmPayment(u.searchParams.get('ref'));
+    if (!p) return res.status(404).json({ error: 'We could not find that payment. If you were charged, contact us with your receipt.' });
+    return res.status(200).json(publicPayment(p));
+  }
+  if (pay === 'create' && req.method === 'POST') {
+    if (await limited(req, res, 'pay-create', 10, 600000, 'Too many payment attempts. Please wait a few minutes or contact us.')) return;
+    const b = req.body || {};
+    if (isBotPayload(b)) return res.status(400).json({ error: 'Please try again.' });
+    try {
+      const r = await createPayment(b);
+      if (r.error) return res.status(r.unavailable ? 409 : 400).json({ error: r.error });
+      return res.status(200).json({ url: r.url, reference: r.reference, gateway: r.gateway });
+    } catch (e) {
+      reportError('api/portal pay', e);
+      return res.status(502).json({ error: 'The payment provider did not respond. Please try again in a minute, or contact us for bank transfer details.' });
+    }
+  }
+  if (pay === 'webhook' && req.method === 'POST') {
+    if (await limited(req, res, 'pay-webhook', 300, 60000)) return;
+    const ref = referenceFromWebhook(u.searchParams.get('gw'), req.body);
+    // always 200 so gateways do not retry forever; a payment only changes after checking with the gateway
+    if (ref && (await getPayment(ref))) { try { await confirmPayment(ref); } catch (e) { reportError('api/portal pay webhook', e); } }
+    return res.status(200).json({ received: true });
+  }
+  return res.status(405).json({ error: 'Method not allowed' });
+}
+
 async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
   res.setHeader('X-Robots-Tag', 'noindex');
   if (!process.env.TURSO_DATABASE_URL) return res.status(503).json({ error: 'Messaging is temporarily unavailable.' });
   try {
     const u = new URL(req.url || '/', 'http://x');
+    const pay = u.searchParams.get('pay');
+    if (pay) return await payRoute(req, res, u, pay);
 
     if (req.method === 'GET') {
       const fileId = parseInt(u.searchParams.get('file'), 10);

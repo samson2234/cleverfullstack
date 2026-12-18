@@ -1,5 +1,77 @@
 [
   {
+    "id": "ads-clicks-but-no-sales",
+    "title": "Paying for Ads but Getting No Sales? Fix the Landing Page, Not the Budget",
+    "excerpt": "Clicks cost more every year. If your Google or Meta ads bring visitors but no enquiries, the page they land on is usually the problem. Here is how to find and fix it.",
+    "author": "Falope Henry Sam",
+    "date": "December 15, 2026",
+    "category": "Get More Customers",
+    "image": "/images/blog/ads-clicks-but-no-sales-photo-800.webp",
+    "imageAlt": "Ad performance graphs on a laptop screen",
+    "readingTime": "5 min read",
+    "topic": "get-more-customers"
+  },
+  {
+    "id": "google-ai-overviews-traffic-drop",
+    "title": "Lost Website Traffic to Google AI Overviews? What Is Happening and How to Win It Back",
+    "excerpt": "Rankings look fine but clicks are down. Google AI Overviews answer many questions on the results page. Here is how to check if they are the cause and what to do next.",
+    "author": "Falope Henry Sam",
+    "date": "December 15, 2026",
+    "category": "Get Found on Google",
+    "image": "/images/blog/google-ai-overviews-traffic-drop-photo-800.webp",
+    "imageAlt": "A computer screen showing a Google search",
+    "readingTime": "5 min read",
+    "topic": "get-found-on-google"
+  },
+  {
+    "id": "how-to-get-recommended-by-chatgpt",
+    "title": "How to Get Your Business Recommended by ChatGPT, Gemini and Perplexity",
+    "excerpt": "More customers now ask an AI assistant who to hire. Here is why some businesses get named and others do not, and the steps that make yours easier to recommend.",
+    "author": "Falope Henry Sam",
+    "date": "December 15, 2026",
+    "category": "Get Found on Google",
+    "image": "/images/blog/how-to-get-recommended-by-chatgpt-photo-800.webp",
+    "imageAlt": "A hand using ChatGPT on a phone to get recommendations",
+    "readingTime": "5 min read",
+    "topic": "get-found-on-google"
+  },
+  {
+    "id": "leads-falling-through-the-cracks",
+    "title": "Leads Falling Through the Cracks? How a Simple CRM Setup Stops Lost Sales",
+    "excerpt": "Enquiries in inboxes, notes on paper, follow-ups in someone's head. Here is how small businesses stop losing sales they already paid for, with a CRM setup that people actually use.",
+    "author": "Falope Henry Sam",
+    "date": "December 15, 2026",
+    "category": "Get More Customers",
+    "image": "/images/blog/leads-falling-through-the-cracks-photo-800.webp",
+    "imageAlt": "A business owner on the phone with a customer while working on her laptop",
+    "readingTime": "5 min read",
+    "topic": "get-more-customers"
+  },
+  {
+    "id": "lovable-bolt-app-production-problems",
+    "title": "Built Your App with Lovable or Bolt? 8 Problems to Fix Before Real Customers Use It",
+    "excerpt": "AI app builders get you to a working demo fast. Getting to a safe, reliable product is a different job. Here are the problems we see most and how to fix them.",
+    "author": "Falope Henry Sam",
+    "date": "December 15, 2026",
+    "category": "Fix Your Website",
+    "image": "/images/blog/lovable-bolt-app-production-problems-photo-800.webp",
+    "imageAlt": "Application code open on a laptop",
+    "readingTime": "5 min read",
+    "topic": "fix-your-website"
+  },
+  {
+    "id": "missed-leads-after-hours-automation",
+    "title": "Losing Leads After Hours? How to Reply to Every Enquiry in Minutes Without Hiring",
+    "excerpt": "Most enquiries go to whoever replies first. Here is how small businesses use simple automation to answer every lead within minutes, even at night and at weekends.",
+    "author": "Falope Henry Sam",
+    "date": "December 15, 2026",
+    "category": "Get More Customers",
+    "image": "/images/blog/missed-leads-after-hours-automation-photo-800.webp",
+    "imageAlt": "A business owner replying to a customer on his phone late at night",
+    "readingTime": "5 min read",
+    "topic": "get-more-customers"
+  },
+  {
     "id": "shopify-store-cost",
     "title": "How Much Does a Shopify Store Cost? Setup, Apps and Monthly Fees",
     "excerpt": "The full cost of a Shopify store: the plan, payment fees, theme, apps and setup, plus the costs most budgets miss and where to save without hurting sales.",
@@ -248,7 +320,7 @@
   {
     "id": "businesses-refuse-to-scale",
     "title": "Why Some Businesses Refuse to Scale (And What It Costs Them)",
-    "excerpt": "Only 47% of SMEs actively seek to grow. Here’s why founders choose stability over growth — and what it really costs them.",
+    "excerpt": "Only 47% of SMEs actively seek to grow. Here’s why founders choose stability over growth, and what it really costs them.",
     "author": "Falope Henry Sam",
     "date": "2026-08-17",
     "category": "Get More Customers",
@@ -271,7 +343,7 @@
   {
     "id": "how-much-does-business-website-cost",
     "title": "How Much Does a Business Website Cost in 2026? (USA & UK Pricing Guide)",
-    "excerpt": "From $499 starter sites to $30,000+ custom builds — here’s exactly what businesses in the USA and UK should expect to pay.",
+    "excerpt": "From $499 starter sites to $30,000+ custom builds, here’s exactly what businesses in the USA and UK should expect to pay.",
     "author": "Falope Henry Sam",
     "date": "2026-08-17",
     "category": "Costs & Pricing",

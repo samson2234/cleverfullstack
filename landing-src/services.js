@@ -1,4 +1,4 @@
-// Service pages (SEO plan Phase 2.1). Built by scripts/build-landing.js — edit here, then run `npm run landing`.
+// Service pages (SEO plan Phase 2.1). Built by scripts/build-landing.js, edit here, then run `npm run landing`.
 // Rules: prices and delivery times only from the published packages on /services; case studies only from
 // work-src/projects.json (described by what was built, no unverified percentages); plain text (escaped by the builder).
 module.exports = [
@@ -714,5 +714,62 @@ module.exports = [
       ]
     ],
     related: ['zoho-crm-automation', 'react-nextjs-development', 'saas-mvp-development']
+  },
+  {
+    slug: 'ai-seo-aeo-geo-services',
+    kind: 'service',
+    name: 'AI SEO, AEO & GEO Services',
+    title: 'AI SEO, AEO & GEO Services: Get Recommended by ChatGPT, Google AI and Perplexity | CleverStack',
+    description: 'Get your business found and recommended in AI answers: ChatGPT, Google AI Overviews, Perplexity, Gemini and Copilot. AI visibility audit, fixes and tracking. Fixed quote.',
+    eyebrow: 'AI SEO, AEO & GEO',
+    h1: 'Get your business recommended by ChatGPT, Google AI and Perplexity',
+    sub: 'More buyers now ask an AI assistant who to hire or what to buy before they ever click a link. We make sure the answer includes you: clear facts about your business, pages that answer real questions, and the signals AI tools trust.',
+    price: {
+      label: 'Fixed quote after a free AI visibility check',
+      delivery: 'first round of fixes in 2–4 weeks, then monthly tracking if you want it',
+      includes: 'AI visibility audit across ChatGPT, Google AI Overviews, Perplexity, Gemini and Copilot, a fix list ranked by impact, structured data and entity fixes, answer-ready rewrites of your key pages, AI crawler and llms.txt setup, and a tracking sheet for the questions that matter to your business.'
+    },
+    introH2: 'Search changed. Most websites did not.',
+    intro: [
+      'For twenty years, being found online meant ranking in the blue links. Today many people type a full question into ChatGPT, Perplexity, Gemini or Copilot, or read the AI Overview at the top of Google, and act on that answer without visiting ten websites. If the answer names three businesses and yours is not one of them, you lose that customer before you ever knew they existed.',
+      'AI assistants build their answers from what they can read and trust: clear facts about who you are and what you do, pages that answer a question directly, consistent details across the web, and what other people say about you. That is what AI SEO, AEO and GEO are about, and most of it can be fixed on your own website within weeks.'
+    ],
+    forWho: [
+      'Service businesses that want to be named when someone asks an AI assistant who to hire',
+      'Shops and brands that want their products to appear in AI shopping answers',
+      'Businesses that lost clicks since Google started showing AI Overviews',
+      'Companies whose details in AI answers are wrong, out of date or missing',
+      'Teams that already do SEO and want to cover AI search as well',
+      'Agencies that need a technical partner for AI visibility work'
+    ],
+    deliverables: [
+      ['AI visibility audit', 'We ask ChatGPT, Google AI Overviews, Perplexity, Gemini and Copilot the questions your customers ask, and record whether you are named, how you are described and which sources they cite. You see exactly where you stand against your competitors.'],
+      ['Entity and brand clarity', 'AI tools need to be sure who you are. We tidy up your Organization and LocalBusiness structured data, your About page, your name, address and contact details and the profiles that link to you, so every source agrees.'],
+      ['Answer-ready pages (AEO)', 'We rewrite your key pages so each one answers a real question in its first lines, then backs it up: short definitions, steps, prices where you publish them, comparison tables and FAQs with matching FAQ structured data.'],
+      ['Generative engine optimisation (GEO)', 'We make your content easy to quote: original facts, clear headings, named sources and a consistent voice, so AI answers can cite you instead of a competitor or a directory.'],
+      ['AI crawler access and llms.txt', 'We check that the AI crawlers you want can read your site, that important text is in the HTML rather than hidden behind scripts, and we add an llms.txt file that summarises your business for AI tools.'],
+      ['Tracking you can trust', 'A monthly sheet of the questions that matter to you, what each assistant answered, and visits from chatgpt.com, perplexity.ai and other AI sources in Google Analytics 4.']
+    ],
+    sections: [
+      ['AI SEO, AEO and GEO in plain words', [
+        'AI SEO is the umbrella: making a business easy for AI search tools to find, understand and recommend. AEO, answer engine optimisation, is about answering questions so clearly that an assistant or Google can lift your answer directly. GEO, generative engine optimisation, is about being one of the sources an AI model cites and names when it writes its own answer.',
+        'All three build on normal SEO, not instead of it. A fast site, sensible pages and real reviews still matter. What changes is the target: instead of one ranking on one results page, you want to be the clear, trusted answer to the questions your customers ask, wherever they ask them.'
+      ]],
+      ['What we will not promise', [
+        'Nobody controls what an AI model says, and anyone who guarantees a ChatGPT recommendation is guessing. What we can do is remove the reasons an assistant skips you: unclear facts, thin pages, inconsistent details and content that is hard to quote. We show you the before and after for the same questions, so you can judge the work on evidence.',
+        'We use the same approach on our own website, with structured data, answer-first service pages, an FAQ on every service page and an llms.txt file, so we can show you exactly what we would change and why.'
+      ]]
+    ],
+    cases: [],
+    faqs: [
+      ['What is the difference between SEO, AEO and GEO?', 'SEO helps you rank in normal search results. AEO, answer engine optimisation, makes your pages answer questions so directly that Google, voice assistants and AI tools can use your answer. GEO, generative engine optimisation, helps AI tools such as ChatGPT and Perplexity cite and name your business when they write an answer. Good AI visibility needs all three.'],
+      ['Can you guarantee ChatGPT will recommend my business?', 'No, and nobody honestly can. AI models decide their own answers. We fix the things that stop them from naming you, then measure the same questions before and after so you can see the change.'],
+      ['How long does AI SEO take to work?', 'Fixes to your own website usually take 2 to 4 weeks. Some assistants pick up changes within weeks, others only after they refresh their data or search the web again, so we track results month by month rather than promising a date.'],
+      ['How much do AEO and GEO services cost?', 'It depends on the size of your site and how many questions and markets you want to cover. We start with a free AI visibility check, then send a fixed quote for the audit and fixes. Ongoing monthly tracking is optional.'],
+      ['Do I still need normal SEO?', 'Yes. AI search tools often read the same pages that rank well in Google, so a fast, well-structured site with good content helps both. We treat AI SEO as an extension of your SEO, not a replacement.'],
+      ['Which AI tools do you check?', 'ChatGPT, Google AI Overviews and AI Mode, Perplexity, Gemini and Microsoft Copilot, plus any assistant that matters in your market. We test the questions your customers actually ask in each one.'],
+      ['Will AI crawlers slow down or harm my site?', 'They should not if your site is set up well. We check which AI crawlers can read your site, keep the ones that help you be found, and make sure your hosting and caching can handle them.']
+    ],
+    related: ['seo-speed-optimization', 'website-redesign', 'landing-page-design']
   }
 ];

@@ -1,4 +1,4 @@
-// Source for blog/mobile-app-development-cost.html — built by `npm run blog`
+// Source for blog/mobile-app-development-cost.html, built by `npm run blog`
 module.exports = {
   id: 'mobile-app-development-cost',
   title: 'How Much Does It Cost to Build a Mobile App? What Drives the Price',

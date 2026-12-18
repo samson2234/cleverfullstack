@@ -215,7 +215,7 @@ test('AI search (llms.txt): lists every landing page, the email contact, and no 
 test('the homepage heading reads as one sentence to crawlers, in every language', () => {
   const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const h1 = /<h1[^>]*>([\s\S]*?)<\/h1>/.exec(html)[1];
-  assert.equal(h1.replace(/<[^>]+>/g, ''), 'Websites and web apps built to turn visitors into leads, sales, and revenue.');
+  assert.equal(h1.replace(/<[^>]+>/g, ''), 'Websites and apps built to win you more clients.'); // shorter headline, owner request Dec 2026
   assert.match(h1, /data-text="[^"]{20,}"/, 'the animation still reserves its space');
   const i18n = fs.readFileSync(path.join(root, 'i18n.js'), 'utf8');
   assert.doesNotMatch(i18n, /visually-hidden[^<]*<\/span>'?,\s*"?hero\.rotate/, 'no hidden list of phrases');
@@ -353,7 +353,7 @@ test('translation page: substantial, linked from /services and llms.txt, honest,
   assert.ok(read('services.html').includes('href="/translation-services"'), 'linked from /services');
   assert.ok(read('llms.txt').includes(SITE + '/translation-services'), 'listed in llms.txt');
   assert.ok(read('sitemap.xml').includes('<loc>' + SITE + '/translation-services</loc>'), 'in the sitemap');
-  assert.ok(!read('index.html').includes('href="/translation-services"'), 'kept out of the site-wide footer');
+  assert.ok(!(read('index.html').match(/<footer[\s\S]*<\/footer>/) || [''])[0].includes('href="/translation-services"'), 'kept out of the site-wide footer (the Services mega menu may link it)');
   const j = ld(html);
   assert.equal(j.find((x) => x['@type'] === 'Service').provider['@id'], SITE + '/#organization');
   assert.equal(j.find((x) => x['@type'] === 'FAQPage').mainEntity.length, p.faqs.length);
@@ -361,4 +361,8 @@ test('translation page: substantial, linked from /services and llms.txt, honest,
   assert.doesNotMatch(html, /\+1 \(575\)|575\) 336|falopesamson|@gmail\.com|Kemah/i, 'no personal contact details from the CV');
   assert.doesNotMatch(text, /\d+(\.\d+)?%/, 'no unsourced percentages');
   assert.doesNotMatch(html, /Altagram/i, 'no company names from job applications');
+});
+
+test('no long dashes (—) in the text of any public page (owner request, Dec 2026)', () => {
+  execFileSync(process.execPath, [path.join(root, 'scripts/no-em-dash.js'), '--check'], { cwd: root, stdio: 'pipe' });
 });

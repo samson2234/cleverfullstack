@@ -1,4 +1,4 @@
-// Source for blog/why-is-my-website-slow.html — built by `npm run blog`
+// Source for blog/why-is-my-website-slow.html, built by `npm run blog`
 module.exports = {
   id: 'why-is-my-website-slow',
   title: 'Why Is My Website Slow? How to Find the Cause and Fix It Without Being Technical',

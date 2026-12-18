@@ -1,4 +1,4 @@
-// Source for blog/website-no-enquiries-fix.html — built by `npm run blog`
+// Source for blog/website-no-enquiries-fix.html, built by `npm run blog`
 module.exports = {
   id: 'website-no-enquiries-fix',
   title: 'My Website Gets Visitors but Nobody Contacts Me: 9 Fixes You Can Make This Week',

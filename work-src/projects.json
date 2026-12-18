@@ -28,6 +28,43 @@
     "industry": "Sports & Events"
   },
   {
+    "id": "killerpool",
+    "slug": "killer-pool-uk-pub-game-platform",
+    "title": "Killer Pool UK",
+    "subtitle": "Pubs & Clubs • Full-Stack Platform",
+    "img": "/images/portfolio/killerpool-1200.webp",
+    "imgAlt": "Killer Pool UK: killer pool nights live on your pub TV",
+    "liveUrl": "https://killerpooluk.com/",
+    "client": {
+      "name": "Killer Pool UK",
+      "title": "Pub game platform",
+      "country": "United Kingdom"
+    },
+    "rated": false,
+    "goal": "Killer Pool UK lets pubs and clubs run killer pool nights on their own TV. Staff run the game from a phone while everyone in the bar watches the draw, the lives and the prize pot on the big screen. It had to be quick for any venue to set up and simple enough to run on a busy night.",
+    "challenges": "Killer pool comes with house rules that change from pub to pub: lives, the black, fouls, buy-backs and the prize money. The phone and the TV had to stay in step, a refreshed screen or a dropped Wi-Fi connection could never lose the game, and every venue wanted its own name, logo and colours on screen. Venues also needed their own accounts, plans and a fast way to connect a TV.",
+    "solutions": "We built a web platform with three parts. On the TV, a random wheel picks the next player, and the lives, rounds and live prize pot update as the game runs. On the phone, staff tap Pot, Black, Miss, Foul or Break, run one or two tables, take buy-backs and undo any mistake. Each venue gets a dashboard to start a game, pair a TV with a QR code or a short code, look back at game history and set its branding and house rules, while the platform admin manages venues and plans. A refreshed TV, a locked phone or a lost Wi-Fi connection picks up exactly where the game left off.",
+    "gallery": [
+      {
+        "src": "/images/portfolio/killerpool-dashboard-1200.webp",
+        "alt": "Killer Pool UK venue dashboard with a Start or continue a game button, plan usage and paired TVs",
+        "caption": "The venue dashboard: start or continue a game, see how much of the plan is used and manage the TVs paired to the venue.",
+        "width": 1200,
+        "height": 720
+      }
+    ],
+    "outcome": "Killer Pool UK is live at killerpooluk.com. Every venue starts on a free plan, and yearly packages from £20 to £75 add more games, unlimited players and the venue's own adverts between rounds.",
+    "skills": [
+      "Vite",
+      "Cloudflare Workers",
+      "Live TV display",
+      "QR code TV pairing",
+      "Venue dashboards",
+      "Admin platform"
+    ],
+    "industry": "Pubs & Entertainment"
+  },
+  {
     "id": "stringmaster",
     "slug": "stringmaster-guitar-learning-platform",
     "title": "StringMaster",
@@ -156,7 +193,7 @@
       "country": "Germany"
     },
     "goal": "Create an SEO-optimized WordPress blog designed to generate affiliate income through product reviews, comparison articles, and tutorial content with ad integration.",
-    "challenges": "Balancing SEO requirements with reader experience — the site needed to rank on Google while keeping readers engaged and clicking through to affiliate offers.",
+    "challenges": "Balancing SEO requirements with reader experience, the site needed to rank on Google while keeping readers engaged and clicking through to affiliate offers.",
     "solutions": "Built a custom WordPress theme with schema markup, optimized Core Web Vitals, and a strategic internal linking structure. Integrated Ezoic ads and Amazon Associates with custom placement controls.",
     "outcome": "The blog reached 15,000 monthly visitors within 4 months. Affiliate commission income grew steadily month-over-month, with top articles ranking on the first page of Google.",
     "skills": [
@@ -376,7 +413,7 @@
     "goal": "Build an AI-powered music platform where listeners can track every listen, battle genre rivals, get AI song suggestions, and mint their sonic legacy as NFTs on Solana.",
     "challenges": "Bringing together AI-driven personalization, real-time listening analytics, and blockchain minting in one cohesive experience that feels effortless for everyday music fans.",
     "solutions": "Architected a Next.js application powered by Google Gemini for song suggestions and genre-rivalry matchmaking. Integrated Solana Web3 minting so users can tokenize their listening history and achievements as on-chain collectibles.",
-    "outcome": "The platform ships a fully on-chain \"sonic legacy\" — users mint listening milestones as NFTs — while the Gemini-powered recommendation engine keeps listeners engaged session after session.",
+    "outcome": "The platform ships a fully on-chain \"sonic legacy\", users mint listening milestones as NFTs, while the Gemini-powered recommendation engine keeps listeners engaged session after session.",
     "skills": [
       "Next.js",
       "Solana",
@@ -404,7 +441,7 @@
     "goal": "Create a real-time collaborative research management platform that lets academic teams organize projects, share findings, and work together seamlessly from anywhere.",
     "challenges": "Designing real-time collaboration that handles concurrent edits, versioning, and role-based access without losing speed or overwhelming researchers used to simpler tools.",
     "solutions": "Built a Next.js frontend with an Express and Node.js backend. Implemented live document sync and activity feeds so every collaborator sees updates instantly, with granular permissions per project.",
-    "outcome": "Research teams can manage the full lifecycle of a project — from proposal to publication — in one place, keeping every draft, note, and citation in sync while cutting coordination overhead.",
+    "outcome": "Research teams can manage the full lifecycle of a project, from proposal to publication, in one place, keeping every draft, note, and citation in sync while cutting coordination overhead.",
     "skills": [
       "Express",
       "Next.js",

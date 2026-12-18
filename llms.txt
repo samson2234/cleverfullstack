@@ -25,6 +25,7 @@
 - [Multi-Vendor Marketplace Development](https://cleverstack.dev/multi-vendor-marketplace-development): from $1,000. Multi-vendor marketplace development on WordPress or as a scalable custom build: seller accounts, listings, commissions and payouts, like Etsy, Amazon or eBay.
 - [Lovable & Bolt App Fixes](https://cleverstack.dev/lovable-bolt-app-fixes): from $300. Lovable or Bolt app that will not deploy or keeps breaking? Developers fix build errors, logins, databases and security, then get it live and ready for real users.
 - [n8n & Make.com Automation](https://cleverstack.dev/n8n-automation): from $500. n8n and Make.com automation for small businesses: lead follow-up, CRM updates, AI steps and connections between your tools, built and handed over by developers.
+- [AI SEO, AEO & GEO Services](https://cleverstack.dev/ai-seo-aeo-geo-services). Get your business found and recommended in AI answers: ChatGPT, Google AI Overviews, Perplexity, Gemini and Copilot. AI visibility audit, fixes and tracking. Fixed quote.
 - [Mobile App Development](https://cleverstack.dev/mobile-app-development): from $3,000. Mobile app development for iOS and Android with React Native: one codebase, native feel, backend and App Store launch included. Fixed quote after a free call.
 - [Desktop App Development](https://cleverstack.dev/desktop-app-development): from $5,000. Desktop app development for Windows, macOS and Linux with Electron or Tauri: offline-ready tools, auto-updates, installers and secure sync. Fixed quotes.
 - [Plugin & Extension Development](https://cleverstack.dev/plugin-extension-development): from $1,000. Custom plugin and extension development: WordPress and WooCommerce plugins, Shopify apps, and Chrome, Edge and Firefox browser extensions. Fixed quotes.
@@ -77,6 +78,10 @@ Yes. We start with a short review of the code, infrastructure and open issues, t
 
 ## Key pages
 - Services and pricing: https://cleverstack.dev/services
+- Pricing: https://cleverstack.dev/pricing
+- Tech stack (languages, frameworks and tools for web, mobile, desktop, AI and games): https://cleverstack.dev/tech-stack
+- Enterprise projects (contracts, support plans, procurement): https://cleverstack.dev/enterprise
+- Security and compliance: https://cleverstack.dev/security
 - Portfolio and case studies: https://cleverstack.dev/portfolio
 - Client reviews: https://cleverstack.dev/reviews
 - Blog: https://cleverstack.dev/blog

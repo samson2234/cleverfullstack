@@ -11,6 +11,12 @@ const sharp = require('sharp');
 const root = path.resolve(__dirname, '..');
 // post id -> [Unsplash photo id, alt text describing the photo for this article]
 const PHOTOS = {
+  'how-to-get-recommended-by-chatgpt': ['1746286721981-f4bb5be91cf5', 'A hand using ChatGPT on a phone to get recommendations'],
+  'google-ai-overviews-traffic-drop': ['1586125674857-4eb86880905d', 'A computer screen showing a Google search'],
+  'missed-leads-after-hours-automation': ['1758520144743-49488c3ab529', 'A business owner replying to a customer on his phone late at night'],
+  'ads-clicks-but-no-sales': ['1551288049-bebda4e38f71', 'Ad performance graphs on a laptop screen'],
+  'lovable-bolt-app-production-problems': ['1489875347897-49f64b51c1f8', 'Application code open on a laptop'],
+  'leads-falling-through-the-cracks': ['1758611974917-f7f7a58b74b0', 'A business owner on the phone with a customer while working on her laptop'],
   'website-no-enquiries-fix': ['1526628953301-3e589a6a8b74', 'Website analytics on a screen showing visitors who never get in touch'],
   'why-is-my-website-slow': ['1607434472257-d9f8e57a643d', 'A loading bar, the wait visitors have on a slow website'],
   'google-maps-local-seo-checklist': ['1637504577505-f412b971d911', 'A customer searching for a local business on her phone in the city'],

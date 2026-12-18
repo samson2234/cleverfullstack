@@ -1,4 +1,4 @@
-// Source for blog/cost-to-hire-full-stack-developer.html — built by `npm run blog`
+// Source for blog/cost-to-hire-full-stack-developer.html, built by `npm run blog`
 module.exports = {
   id: 'cost-to-hire-full-stack-developer',
   title: 'How Much Does It Cost to Hire a Full-Stack Developer? Freelancer vs Agency vs In-House',
