@@ -123,5 +123,32 @@ module.exports = [
       ['Unreal Engine', 'High-end 3D visuals', 'Top-tier graphics and lighting for games and interactive 3D experiences where looks matter most.'],
       ['Phaser, Three.js and Babylon.js', 'Browser games and interactive campaigns', 'Play instantly from a link with nothing to install, which is ideal for marketing games, quizzes and TV-screen games. Our Killer Pool UK platform already runs a live pub game in the browser on venue TVs.']
     ]
+  },
+  {
+    id: 'cloud',
+    label: 'Cloud, code & deployment',
+    short: 'Cloud & DevOps',
+    icon: 'server',
+    intro: 'Where your code lives, how it reaches your customers, and the servers, domains and pipelines that keep it fast, safe and online.',
+    highlights: ['GitHub', 'Docker', 'Kubernetes', 'Vercel', 'AWS', 'Azure'],
+    groups: [
+      ['Code storage & collaboration', ['GitHub', 'GitLab', 'Git']],
+      ['Automated testing & release (CI/CD)', ['GitHub Actions', 'GitLab CI/CD']],
+      ['Containers & orchestration', ['Docker', 'Docker Compose', 'Kubernetes']],
+      ['Hosting & deployment platforms', ['Vercel', 'Netlify', 'Railway', 'Coolify', 'Cloudflare Pages', 'Cloudflare Workers']],
+      ['Cloud providers', ['Amazon Web Services (AWS)', 'Microsoft Azure', 'Oracle Cloud']],
+      ['Domains, DNS & email', ['Domain registration and transfers', 'DNS setup', 'Cloudflare DNS', 'SSL/TLS certificates', 'CDN and caching', 'Email records (SPF, DKIM, DMARC)', 'Redirects and subdomains']],
+      ['What we set up for you', ['Preview links for every change', 'Staging environments', 'Automatic backups', 'Uptime monitoring and alerts', 'Secrets and environment variables', 'One-click rollbacks', 'Zero-downtime releases', 'Access control for your team']]
+    ],
+    why: [
+      ['GitHub and GitLab', 'Keeping your code safe and owned by you', 'Every change is saved with a full history, so nothing is lost and any mistake can be undone. The repository sits in your account, so you own the code, not us.'],
+      ['GitHub Actions and GitLab CI/CD', 'Making sure broken code never goes live', 'Tests and checks run automatically on every change before it is released. This website is released the same way: nothing reaches the live site unless the checks pass.'],
+      ['Docker', 'Apps that run the same everywhere', 'Packages the app with everything it needs, so it behaves the same on a laptop, a test server and production. That removes a whole class of "it worked on my machine" problems and makes moving hosts easy.'],
+      ['Kubernetes', 'Large apps with heavy or changing traffic', 'Runs many containers, restarts anything that fails and adds capacity when traffic rises. It is powerful but complex, so we only recommend it when the scale truly needs it.'],
+      ['Vercel and Netlify', 'Fast websites and Next.js apps', 'Global hosting with a private preview link for every change, so you can review updates before they go live. This website runs on Vercel.'],
+      ['Railway and Coolify', 'Simple servers, databases and background jobs', 'Railway gets a backend and database online in minutes. Coolify does the same on a server you own, which can cut monthly hosting bills for growing apps.'],
+      ['AWS, Microsoft Azure and Oracle Cloud', 'Enterprise scale, compliance and data location', 'The widest choice of services and regions, with the security certifications larger clients ask for. Azure fits companies already on Microsoft 365; Oracle Cloud suits Oracle databases and cost-focused compute.'],
+      ['DNS, SSL and email setup', 'Keeping your site and email working', 'Small mistakes here take websites offline or send your emails to spam. We set up domains, certificates, redirects and email records properly and document them for you.']
+    ]
   }
 ];

@@ -53,7 +53,7 @@ const js = '<script>(function(){var tabs=document.querySelectorAll("[data-ts]"),
 
 const main = '<main id="main">' +
   `<section class="page-hero section-light"><div class="container"><div class="eyebrow">Tech stack</div><h1>The right technology for every kind of software.</h1>` +
-  `<p class="hero-sub">${total}+ languages, frameworks and tools across websites, mobile apps, desktop software, AI and games. We do not force one stack on every project: we choose what your software needs, and tell you why.</p>` +
+  `<p class="hero-sub">${total}+ languages, frameworks and tools across websites, mobile apps, desktop software, AI, games and the cloud. We do not force one stack on every project: we choose what your software needs, and tell you why.</p>` +
   `<div class="hero-ctas"><a href="${BOOK}" class="btn btn-primary" target="_blank" rel="noopener">Ask which stack fits my project</a> <a href="#stack" class="btn btn-ghost">Explore the stack</a></div></div></section>` +
   `<section class="section-pad section-dark" id="stack"><div class="container">${tabs}${panels}</div></section>` +
   `<section class="section-pad section-light" id="how-we-choose"><div class="container"><div class="section-head reveal"><div class="eyebrow">How we choose</div><h2>Not fashion. Fit.</h2><p>Every recommendation follows the same five rules.</p></div><div class="ts-how reveal">` +
@@ -65,7 +65,7 @@ const main = '<main id="main">' +
 
 const url = SITE + '/tech-stack';
 const title = 'Tech Stack: Web, Mobile, Desktop, AI & Game Development | CleverStack';
-const desc = 'The languages, frameworks and tools we build with for websites, mobile apps, desktop software, AI and games, and why we choose each one for a project.';
+const desc = 'The languages, frameworks, cloud and deployment tools we use for websites, apps, desktop software, AI and games, and why we choose each one.';
 const ld = [
   { '@context': 'https://schema.org', '@type': 'WebPage', '@id': url, url, name: title, description: desc, about: { '@id': SITE + '/#organization' } },
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: 'Tech stack', item: url }] },
