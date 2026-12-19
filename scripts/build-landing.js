@@ -32,6 +32,7 @@ const HREFLANG = [['en', 'usa'], ['en-us', 'usa'], ['en-gb', 'uk'], ['en-ca', 'c
 
 // Honest one-line descriptions of the projects we link to (what was built; no unverified results)
 const CASE_BLURB = {
+  'makers-multi-vendor-marketplace': 'Our own marketplace, live as a demo with sample shops and test payments: one cart across many shops, seller dashboards, and an admin ledger for every commission and refund.',
   'sonic-audio-shopify-store': 'A custom Shopify theme in Liquid for an audio equipment brand, with AJAX collection filtering, product videos, spec comparison tables and a streamlined checkout.',
   'bouhan-falligant-law-firm-website': 'A WordPress site for one of Georgia\'s oldest law firms: 20+ practice areas, a filterable attorney directory and clear contact paths.',
   'lumea-glow-skin-clinic-website': 'A WordPress site for a nurse-led skin clinic in Sydney: treatment pages, a Find My Treatment path and booking always within reach.',

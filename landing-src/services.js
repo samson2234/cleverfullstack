@@ -474,6 +474,7 @@ module.exports = [
         ]
       ]
     ],
+    cases: ['makers-multi-vendor-marketplace'],
     faqs: [
       [
         'How much does a multi-vendor marketplace cost?',
