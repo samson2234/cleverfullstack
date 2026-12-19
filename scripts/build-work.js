@@ -19,7 +19,7 @@ const url = (p) => SITE + '/work/' + p.slug;
 
 // meta description: the opening of the goal, cut on a word boundary (Google shows ~155 characters)
 function describe(p) {
-  let d = p.demo ? p.goal : p.title + ': ' + p.subtitle.split('•').pop().trim() + ' for a ' + p.industry + ' client. ' + p.goal;
+  let d = p.demo ? p.goal : p.title + ': ' + p.subtitle.split('•').pop().trim() + ' for ' + (/^[aeiou]/i.test(p.industry) ? 'an ' : 'a ') + p.industry + ' client. ' + p.goal;
   if (d.length <= 155) return d;
   d = d.slice(0, 152);
   return d.slice(0, d.lastIndexOf(' ')).replace(/[,;:—-]$/, '') + '…';

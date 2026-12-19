@@ -66,18 +66,13 @@
   },
   {
     "id": "makers",
+    "demo": true,
     "slug": "makers-multi-vendor-marketplace",
     "title": "Makers Multi-Vendor Marketplace",
-    "subtitle": "Marketplace • Full-Stack Platform",
+    "subtitle": "Marketplace • Demo Web App",
     "img": "/images/portfolio/makers-1200.webp",
     "imgAlt": "Makers multi-vendor marketplace home page with categories, a featured shop and search",
     "liveUrl": "https://clever-multimarket.vercel.app/",
-    "client": {
-      "name": "CleverStack",
-      "title": "Our own marketplace product",
-      "country": "Worldwide"
-    },
-    "rated": false,
     "goal": "Makers is our own multi-vendor marketplace, built to show what a full marketplace needs. Independent sellers open their own shops, buyers fill one cart from many shops and pay once, and the platform takes a commission on each sale. It is a live demo you can click through, with sample shops and test payments.",
     "challenges": "A marketplace is three products in one: a store for buyers, a back office for sellers and a control room for the owner. One payment has to split into a separate order for every shop, each with its own shipping, commission and payout. Stock must not be sold twice, refunds have to take the right share back from the right seller, and shops need checking before buyers can see them.",
     "solutions": "We built all three sides on one platform. Buyers search, filter, save favourites, check out across shops, track orders and review only what they bought. Sellers get a dashboard for products, orders, packing slips, earnings and their team, with access limited by role. The admin side approves or suspends shops, manages categories and orders, and keeps a ledger of every commission, payout and refund, with a reconciliation page to check that it all adds up. Accounts have two-step sign-in, email and in-app notifications, and an activity log.",

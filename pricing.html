@@ -11,5 +11,6 @@ try{var u=JSON.parse(localStorage.getItem('cleverstack_utm')||'{}');['utm_source
 b.disabled=true;b.textContent=t('sending','Sending...');
 fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){if(!r.ok)throw new Error(r.status);f.hidden=true;document.getElementById('budgetDone').hidden=false}).catch(function(){m.textContent=t('error','Something went wrong. Please try again, or message us on WhatsApp.');m.className='budget-msg err';b.disabled=false;b.textContent=t('submit','Plan my project')})})})();</script>
 
+
 <script src="chat-widget.js?v=bbde7569" defer data-ui-src="chat-ui.js?v=79ac6803" data-ui-href="chat-ui.css?v=8af708c7" data-css-href="chat-widget.css?v=f50fe4fa" data-push-src="push-client.js?v=7b0bcee3"></script>
 </body></html>
