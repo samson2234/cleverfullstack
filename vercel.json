@@ -29,6 +29,7 @@
     { "source": "/how-much-does-business-website-cost", "destination": "/blog/how-much-does-business-website-cost", "permanent": true },
     { "source": "/best-web-development-company-usa", "destination": "/blog/best-web-development-company-usa", "permanent": true },
     { "source": "/why-small-business-needs-website", "destination": "/blog/why-small-business-needs-website", "permanent": true },
+    { "source": "/work/bouhan-falligant-law-firm-website", "destination": "/portfolio", "statusCode": 301 },
     { "source": "/portfolio-detail", "has": [{ "type": "query", "key": "id", "value": "fytrhub" }], "destination": "/work/fytr-hub-fight-night-platform", "statusCode": 301 },
     { "source": "/portfolio-detail", "has": [{ "type": "query", "key": "id", "value": "killerpool" }], "destination": "/work/killer-pool-uk-pub-game-platform", "statusCode": 301 },
     { "source": "/portfolio-detail", "has": [{ "type": "query", "key": "id", "value": "makers" }], "destination": "/work/makers-multi-vendor-marketplace", "statusCode": 301 },
@@ -49,7 +50,6 @@
     { "source": "/portfolio-detail", "has": [{ "type": "query", "key": "id", "value": "researchhub" }], "destination": "/work/researchhub-academic-web-app", "statusCode": 301 },
     { "source": "/portfolio-detail", "has": [{ "type": "query", "key": "id", "value": "abclean" }], "destination": "/work/ab-cleaning-solution-website", "statusCode": 301 },
     { "source": "/portfolio-detail", "has": [{ "type": "query", "key": "id", "value": "lumeaglow" }], "destination": "/work/lumea-glow-skin-clinic-website", "statusCode": 301 },
-    { "source": "/portfolio-detail", "has": [{ "type": "query", "key": "id", "value": "bouhan" }], "destination": "/work/bouhan-falligant-law-firm-website", "statusCode": 301 },
     { "source": "/portfolio-detail", "has": [{ "type": "query", "key": "id", "value": "dccarpet" }], "destination": "/work/dc-carpet-cleaning-website", "statusCode": 301 },
     { "source": "/portfolio-detail.html", "has": [{ "type": "query", "key": "id", "value": "fytrhub" }], "destination": "/work/fytr-hub-fight-night-platform", "statusCode": 301 },
     { "source": "/portfolio-detail.html", "has": [{ "type": "query", "key": "id", "value": "killerpool" }], "destination": "/work/killer-pool-uk-pub-game-platform", "statusCode": 301 },
@@ -71,7 +71,6 @@
     { "source": "/portfolio-detail.html", "has": [{ "type": "query", "key": "id", "value": "researchhub" }], "destination": "/work/researchhub-academic-web-app", "statusCode": 301 },
     { "source": "/portfolio-detail.html", "has": [{ "type": "query", "key": "id", "value": "abclean" }], "destination": "/work/ab-cleaning-solution-website", "statusCode": 301 },
     { "source": "/portfolio-detail.html", "has": [{ "type": "query", "key": "id", "value": "lumeaglow" }], "destination": "/work/lumea-glow-skin-clinic-website", "statusCode": 301 },
-    { "source": "/portfolio-detail.html", "has": [{ "type": "query", "key": "id", "value": "bouhan" }], "destination": "/work/bouhan-falligant-law-firm-website", "statusCode": 301 },
     { "source": "/portfolio-detail.html", "has": [{ "type": "query", "key": "id", "value": "dccarpet" }], "destination": "/work/dc-carpet-cleaning-website", "statusCode": 301 },
     { "source": "/portfolio-detail", "destination": "/portfolio", "statusCode": 301 },
     { "source": "/portfolio-detail.html", "destination": "/portfolio", "statusCode": 301 }

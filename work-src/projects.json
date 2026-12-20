@@ -541,33 +541,6 @@
     "industry": "Skin Clinic & Aesthetics"
   },
   {
-    "id": "bouhan",
-    "slug": "bouhan-falligant-law-firm-website",
-    "title": "Bouhan Falligant",
-    "subtitle": "Legal • Law Firm Website",
-    "img": "/images/portfolio/bouhan-800.webp",
-    "imgAlt": "Bouhan Falligant law firm website screenshot",
-    "liveUrl": "https://www.bouhan.com/",
-    "client": {
-      "name": "Bouhan Falligant",
-      "title": "Full-Service Law Firm",
-      "country": "United States"
-    },
-    "goal": "Bouhan Falligant is one of Georgia's oldest full-service law firms, serving clients throughout the Southeast for over 130 years. The firm needed a digital presence that conveys that heritage and authority while making more than 20 practice areas - from maritime and admiralty to estate planning and commercial litigation - easy for prospective clients to navigate.",
-    "challenges": "Organizing an unusually broad range of practice areas without overwhelming visitors, presenting dozens of attorney profiles consistently and professionally, and competing for visibility in one of the most competitive local search markets - legal services in Georgia.",
-    "solutions": "Built on WordPress with a clear practice-area architecture, a filterable attorney directory with individual profile pages, and prominent click-to-call contact paths. A heritage timeline tells the firm's 130-year story, while structured SEO foundations help the firm rank for competitive Georgia legal searches.",
-    "outcome": "A polished, authoritative web presence that reflects the firm's standing in the Southeast. Potential clients can identify the right practice area and attorney within seconds and reach the firm directly by phone, strengthening the pipeline of new matters.",
-    "skills": [
-      "WordPress",
-      "Local SEO",
-      "Content Architecture",
-      "Responsive Design"
-    ],
-    "price": "$1,200 - $2,500",
-    "duration": "3-6 weeks",
-    "industry": "Legal Services"
-  },
-  {
     "id": "dccarpet",
     "slug": "dc-carpet-cleaning-website",
     "title": "DC Carpet Cleaning",

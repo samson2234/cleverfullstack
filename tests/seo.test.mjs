@@ -311,7 +311,7 @@ test('homepage Recent Work shows the six projects the owner chose', () => {
 
 test('the company LinkedIn page is in the footer and the organization schema', () => {
   const co = 'https://www.linkedin.com/company/cleverstack-dev';
-  for (const f of ['index.html', 'about.html', 'contact.html', 'web-development-usa.html', 'cleaning-company-websites.html', 'blog/custom-vs-nocode.html', 'work/bouhan-falligant-law-firm-website.html']) {
+  for (const f of ['index.html', 'about.html', 'contact.html', 'web-development-usa.html', 'cleaning-company-websites.html', 'blog/custom-vs-nocode.html', 'work/lumea-glow-skin-clinic-website.html']) {
     assert.ok(read(f).includes('<a href="' + co + '"'), f + ': footer link');
     assert.ok(!read(f).includes('<a href="https://www.linkedin.com/in/henrygeorge01" target="_blank" rel="noopener" aria-label="LinkedIn"'), f);
   }
@@ -322,7 +322,7 @@ test('the company LinkedIn page is in the footer and the organization schema', (
 });
 
 test('the footer links the real X account and not the dead Twitter profile', () => {
-  for (const f of ['index.html', 'about.html', 'contact.html', 'web-development-usa.html', 'blog/custom-vs-nocode.html', 'work/bouhan-falligant-law-firm-website.html']) {
+  for (const f of ['index.html', 'about.html', 'contact.html', 'web-development-usa.html', 'blog/custom-vs-nocode.html', 'work/lumea-glow-skin-clinic-website.html']) {
     assert.ok(read(f).includes('<a href="https://x.com/Cleverstackdev"'), f);
     assert.ok(!read(f).includes('twitter.com/henrygeorge01'), f);
   }

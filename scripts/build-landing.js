@@ -34,7 +34,7 @@ const HREFLANG = [['en', 'usa'], ['en-us', 'usa'], ['en-gb', 'uk'], ['en-ca', 'c
 const CASE_BLURB = {
   'makers-multi-vendor-marketplace': 'Our own marketplace, live as a demo with sample shops and test payments: one cart across many shops, seller dashboards, and an admin ledger for every commission and refund.',
   'sonic-audio-shopify-store': 'A custom Shopify theme in Liquid for an audio equipment brand, with AJAX collection filtering, product videos, spec comparison tables and a streamlined checkout.',
-  'bouhan-falligant-law-firm-website': 'A WordPress site for one of Georgia\'s oldest law firms: 20+ practice areas, a filterable attorney directory and clear contact paths.',
+  'killer-pool-uk-pub-game-platform': 'A live platform for UK pubs: staff run the game from a phone while the TV shows the draw, the lives and the prize pot.',
   'lumea-glow-skin-clinic-website': 'A WordPress site for a nurse-led skin clinic in Sydney: treatment pages, a Find My Treatment path and booking always within reach.',
   'researchhub-academic-web-app': 'A real-time collaborative web app for research teams, built with Next.js, Express and WebSockets, with live document sync and per-project permissions.',
   'meloforge-ai-music-web3-app': 'An AI music platform built with Next.js, Google Gemini recommendations and Solana minting.',
@@ -237,9 +237,9 @@ function linkHub() {
 
 // The hand-built USA, UK and Europe pages: shared hreflang set, plus a block with real projects and service links
 const COUNTRY_EXTRA = {
-  'web-development-usa': { h: 'Work for US clients', cases: ['bouhan-falligant-law-firm-website', 'ab-cleaning-solution-website'], note: 'Our team works in UTC+1. Calls are arranged in your morning, and written updates arrive before your day starts.' },
-  'web-development-uk': { h: 'Work you can check', cases: ['bouhan-falligant-law-firm-website', 'lumea-glow-skin-clinic-website'], note: 'Our team works in UTC+1: the same time as the UK in summer and one hour ahead in winter, so we work your hours.' },
-  'web-development-europe': { h: 'Work you can check', cases: ['bouhan-falligant-law-firm-website', 'researchhub-academic-web-app'], note: 'Our team works in UTC+1, the same as Central European Time for most of the year. Running a business in Germany? See our page for German businesses.', link: ['/web-development-germany', 'Web development for German businesses'] }
+  'web-development-usa': { h: 'Recent work', cases: ['fytr-hub-fight-night-platform', 'ab-cleaning-solution-website'], note: 'Our team works in UTC+1. Calls are arranged in your morning, and written updates arrive before your day starts.' },
+  'web-development-uk': { h: 'Work you can check', cases: ['fytr-hub-fight-night-platform', 'killer-pool-uk-pub-game-platform'], note: 'Our team works in UTC+1: the same time as the UK in summer and one hour ahead in winter, so we work your hours.' },
+  'web-development-europe': { h: 'Work you can check', cases: ['fytr-hub-fight-night-platform', 'researchhub-academic-web-app'], note: 'Our team works in UTC+1, the same as Central European Time for most of the year. Running a business in Germany? See our page for German businesses.', link: ['/web-development-germany', 'Web development for German businesses'] }
 };
 function handCountryPages() {
   for (const [slug, x] of Object.entries(COUNTRY_EXTRA)) {

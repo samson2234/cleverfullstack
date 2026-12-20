@@ -49,8 +49,8 @@ module.exports = [
         'German shoppers expect clear prices including VAT, shipping costs before checkout, a right-of-withdrawal notice and the payment methods they trust. We set up Shopify or WooCommerce with these in place, and connect shipping and tax for Germany, Austria and the rest of the EU.'
       ]]
     ],
-    cases: ['bouhan-falligant-law-firm-website', 'researchhub-academic-web-app'],
-    caseNote: 'We have not yet published a project for a German client. These projects show the kind of work we would do for you: a large professional-services site and a real-time web app.',
+    cases: ['fytr-hub-fight-night-platform', 'researchhub-academic-web-app'],
+    caseNote: 'We have not yet published a project for a German client. These projects show the kind of work we would do for you: a live event platform and a real-time web app.',
     faqs: [
       ['How much does a website cost in Germany?', 'Our starter websites begin at €449 and business websites with a CMS are €899. Online shops start at €1,599 and custom web apps at €2,799. Every project gets a fixed quote in euros before work starts.'],
       ['Are your websites GDPR compliant?', 'We build the technical side for GDPR: consent before any tracking, privacy-friendly embeds, self-hosted fonts, minimal data collection and a record of the services used. The legal texts, such as the privacy policy and Impressum, should come from your legal adviser, and we make sure the site matches them.'],
@@ -106,8 +106,8 @@ module.exports = [
         'Our team works in UTC+1, so our afternoon overlaps with Eastern Time mornings. We arrange calls at times that suit you, including for teams in Mountain and Pacific time.'
       ]]
     ],
-    cases: ['bouhan-falligant-law-firm-website', 'ab-cleaning-solution-website'],
-    caseNote: 'We have not yet published a project for a Canadian client. These North American projects show the kind of work we do: a large law firm site and a local service business site built to win enquiries.',
+    cases: ['lumea-glow-skin-clinic-website', 'ab-cleaning-solution-website'],
+    caseNote: 'We have not yet published a project for a Canadian client. These projects show the kind of work we do: a skin clinic site with booking and a local service business site built to win enquiries.',
     faqs: [
       ['How much does a website cost in Canada?', 'Our Starter Website package is $499 USD and a business website with a CMS is $999 USD. E-commerce stores start at $1,749 and custom web apps at $3,000. Every project gets a fixed quote before work starts.'],
       ['Do you build French websites for Quebec?', 'Yes. We build English and French sites with separate pages for each language. French copy comes from your team or a professional translator, and we handle the structure and search setup.'],

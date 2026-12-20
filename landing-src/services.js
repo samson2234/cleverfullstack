@@ -90,7 +90,7 @@ module.exports = [
         'If your site is slow, throwing errors or was hacked, we start with an audit: plugins, theme, hosting, database and security. Often the fastest fix is removing what is not needed and updating what is out of date. When the theme itself is the problem, we rebuild only what is holding you back.'
       ]]
     ],
-    cases: ['bouhan-falligant-law-firm-website', 'lumea-glow-skin-clinic-website'],
+    cases: ['lumea-glow-skin-clinic-website'],
     faqs: [
       ['How much does a WordPress website cost?', 'Our Business Website package is $999 for up to 10 pages with a CMS, custom theme, blog, advanced SEO, analytics and editor training. A WooCommerce store starts at $1,749. Larger sites are quoted after a free call, and the quote is fixed before work starts.'],
       ['Do you use Elementor?', 'Yes, when it suits your team. Elementor makes visual editing easy, and we build with it carefully so pages stay fast. For sites where speed matters most, we often use a custom theme with the block editor instead.'],
@@ -288,7 +288,7 @@ module.exports = [
         'Redesigns lose rankings when URLs change without redirects, when content that ranked is removed, or when the new site is slower. We list every page that gets search traffic before we start, keep or improve that content, redirect every old URL, and check Search Console after launch.'
       ]]
     ],
-    cases: ['bouhan-falligant-law-firm-website', 'ab-cleaning-solution-website'],
+    cases: ['lumea-glow-skin-clinic-website', 'ab-cleaning-solution-website'],
     faqs: [
       ['How much does a website redesign cost?', 'Our Fix & Redesign package is $799 and covers an audit and a redesign of up to 5 pages, with speed, mobile, form and security fixes. Larger sites are quoted after a free call, with a fixed quote before work starts.'],
       ['Will I lose my Google rankings?', 'Not if the redesign is done carefully. We redirect every old URL, keep the content that ranks, and make the new site faster, which usually helps rankings.'],

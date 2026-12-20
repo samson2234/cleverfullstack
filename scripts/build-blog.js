@@ -201,14 +201,15 @@ function main() {
     'custom-vs-nocode': 'enterprise-analytics-dashboard', 'businesses-refuse-to-scale': 'enterprise-analytics-dashboard',
     'why-is-my-website-slow': 'lumea-glow-skin-clinic-website', 'optimized-website-advantages': 'lumea-glow-skin-clinic-website', 'should-i-fix-or-rebuild-my-website': 'lumea-glow-skin-clinic-website',
     'google-maps-local-seo-checklist': 'dc-carpet-cleaning-website', 'seo-tips-2026': 'dc-carpet-cleaning-website', 'how-to-get-more-client-reviews': 'dc-carpet-cleaning-website',
-    'website-no-enquiries-fix': 'ab-cleaning-solution-website', 'website-mistakes-conversions': 'ab-cleaning-solution-website', 'why-small-business-needs-website': 'ab-cleaning-solution-website', 'poor-website-killing-business': 'ab-cleaning-solution-website'
-  }; // anything else: the law-firm site (cost, security, choosing a developer, web development)
+    'website-no-enquiries-fix': 'ab-cleaning-solution-website', 'website-mistakes-conversions': 'ab-cleaning-solution-website', 'why-small-business-needs-website': 'ab-cleaning-solution-website', 'poor-website-killing-business': 'ab-cleaning-solution-website',
+    'wordpress-vs-custom-website-law-firm': 'lumea-glow-skin-clinic-website',
+  }; // anything else: FYTR HUB (cost, security, choosing a developer, web development)
   const projects = JSON.parse(read('work-src/projects.json'));
   let linked = 0;
   for (const p of posts) {
     const f = 'blog/' + p.id + '.html';
     let s = read(f);
-    const w = projects.find((q) => q.slug === (WORK[p.id] || 'bouhan-falligant-law-firm-website'));
+    const w = projects.find((q) => q.slug === (WORK[p.id] || 'fytr-hub-fight-night-platform'));
     if (!w) throw new Error(p.id + ': mapped case study not found');
     const box = '<div class="work-links" style="display:flex;flex-wrap:wrap;gap:8px 20px;margin:14px 0 0;font-size:14px;color:var(--text-muted)"><span style="font-weight:600;color:var(--text-dark)">See it in practice:</span>' +
       '<a href="/work/' + w.slug + '" style="color:var(--indigo);font-weight:600">Case study: ' + esc(w.title) + ' (' + esc(w.subtitle.split('•').pop().trim()) + ')</a>' +

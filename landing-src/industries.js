@@ -89,8 +89,8 @@ module.exports = [
         'Bar and law society rules govern how firms advertise, including claims about results and specialisms. We keep copy factual and ask the firm to approve all claims before launch.'
       ]]
     ],
-    cases: ['bouhan-falligant-law-firm-website'],
-    caseNote: 'Bouhan Falligant is one of Georgia\'s oldest full-service law firms. We built a WordPress site with a clear architecture for more than 20 practice areas, a filterable attorney directory with individual profile pages, prominent click-to-call contact paths and a heritage timeline.',
+    cases: ['lumea-glow-skin-clinic-website', 'fytr-hub-fight-night-platform'],
+    caseNote: 'We have not yet published a project for a law firm. These projects show the same building blocks: clear service pages with easy booking, and a searchable directory with profile pages.',
     faqs: [
       ['How much does a law firm website cost?', 'A smaller firm site starts with our Business Website package at $999. Firms with many practice areas and attorney profiles are quoted after a free call, with a fixed price before work starts.'],
       ['Can we update attorney profiles ourselves?', 'Yes. Profiles, practice areas and news are managed in WordPress, and your team gets a walkthrough at handover.'],
