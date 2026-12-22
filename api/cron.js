@@ -3,7 +3,7 @@ export const config = { runtime: 'nodejs' };
 // api/cron.js — the scheduled jobs (Vercel Cron, see "crons" in vercel.json). One function for both jobs because
 // Vercel's Hobby plan allows 12 functions; the old addresses /api/cron-daily and /api/cron-weekly are rewrites to here.
 //
-//   /api/cron?job=daily   every day 00:15 UTC: analytics rollups, due email campaigns, and on the 3rd of the month
+//   /api/cron?job=daily   every day 00:15 UTC: analytics rollups, due email campaigns, auto-completing delivered orders, and on the 3rd of the month
 //                         the SEO and leads report for last month (Search Console data is final ~2 days after month end)
 //   /api/cron?job=weekly  every Monday 07:00 UTC (08:00 Lagos): the weekly analytics report email
 //
@@ -15,6 +15,7 @@ import { buildPendingRollups } from '../lib/analytics.js';
 import { sendWeeklyReport, sendMonthlyLeadsReport } from '../lib/analytics-report.js';
 import { withMonitor, reportError } from '../lib/monitor.js';
 import { runDue } from '../lib/campaigns.js';
+import { autoCompleteOrders } from '../lib/accounts.js';
 
 function authorised(req) {
   const secret = process.env.CRON_SECRET;
@@ -43,7 +44,9 @@ async function daily(res) {
     }
     let campaigns;
     try { campaigns = await runDue(30000); } catch (err) { await reportError(err, { where: 'cron: email campaigns' }); campaigns = { ok: false }; }
-    return res.status(200).json({ ok: true, checkedDays, monthly, campaigns });
+    let orders;
+    try { orders = { completed: await autoCompleteOrders() }; } catch (err) { await reportError(err, { where: 'cron: auto-complete orders' }); orders = { ok: false }; }
+    return res.status(200).json({ ok: true, checkedDays, monthly, campaigns, orders });
   } catch (err) {
     await reportError(err, { where: 'cron: daily job' });
     return res.status(500).json({ error: 'Rollup failed' });
