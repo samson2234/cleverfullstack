@@ -82,6 +82,8 @@ import { can, login as staffLogin, ownerLogin, userForToken, logout as staffLogo
 import { sendWeeklyReport, sendMonthlyLeadsReport } from '../lib/analytics-report.js';
 import crypto from 'node:crypto';
 import { withMonitor, reportError } from '../lib/monitor.js';
+import { listOrders, getOrder, orderEvents, createOffer, transition as orderTransition, addStaffNote, STATUSES as ORDER_STATUSES } from '../lib/accounts.js';
+import { esc as escHtml, emailShell } from '../lib/email.js';
 
 // Failed-login lockout: after MAX_FAILS wrong passwords from an IP, the IP is
 // blocked for LOCKOUT_MS. Stored in-memory (per instance) — same threat model
@@ -198,6 +200,24 @@ async function verifyAuth(req) {
 }
 
 // Email the client that the team replied (with their private conversation link). Best effort.
+// order emails to the client (best effort: a mail failure never fails the action)
+async function orderMail(to, subject, inner) {
+  if (!process.env.RESEND_API_KEY) return { sent: false, error: 'RESEND_API_KEY not set' };
+  try { const r = await sendResendEmail({ to, subject, html: emailShell(inner) }); return { sent: !!r.ok, error: r.ok ? undefined : r.error }; }
+  catch (e) { return { sent: false, error: e.message }; }
+}
+const orderButton = (href, text) => '<p style="margin:22px 0"><a href="' + href + '" style="background:#4F46E5;color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:600">' + text + '</a></p>';
+function emailOffer(o, staffName) {
+  const link = siteUrl() + '/signup?email=' + encodeURIComponent(o.email) + '&next=' + encodeURIComponent('/order?id=' + o.id);
+  return orderMail(o.email, 'Your custom offer from CleverStack: ' + o.title, '<h2 style="margin:0 0 12px">You have a custom offer</h2><p>' + escHtml(staffName) + ' sent you an offer for <b>' + escHtml(o.title) + '</b>: ' +
+    escHtml(o.currency + ' ' + (o.amount_minor / 100).toLocaleString('en-US', { minimumFractionDigits: 2 })) + ', ' + o.revisions_allowed + ' revisions, delivery in about ' + o.delivery_days + ' days.</p>' +
+    orderButton(link, 'View and accept the offer') + '<p style="color:#6b7280;font-size:13px">Already have an account? <a href="' + siteUrl() + '/login?next=' + encodeURIComponent('/order?id=' + o.id) + '">Log in</a> with this email address.</p>');
+}
+function emailOrderUpdate(o, headline, note) {
+  return orderMail(o.email, o.number + ': ' + headline, '<h2 style="margin:0 0 12px">' + escHtml(headline) + '</h2><p>' + escHtml(o.title) + ' (' + escHtml(o.number) + ')</p>' +
+    (note ? '<p style="white-space:pre-wrap">' + escHtml(String(note).slice(0, 4000)) + '</p>' : '') + orderButton(siteUrl() + '/order?id=' + o.id, 'Open your order'));
+}
+
 async function notifyClient(conv, staffName, body) {
   if (!process.env.RESEND_API_KEY || !conv) return { sent: false };
   try {
@@ -426,6 +446,13 @@ async function handler(req, res) {
         return res.status(200).json({ reviews: rows, total, pending, invites });
       }
 
+      // client-account orders (lib/accounts.js): list and one order with its timeline
+      if (view === 'orders') return res.status(200).json({ orders: await listOrders({ status: params.get('status') || '', q: params.get('q') || '' }), statuses: ORDER_STATUSES });
+      if (view === 'order') {
+        const o = await getOrder(parseInt(params.get('id')));
+        if (!o) return res.status(404).json({ error: 'Order not found' });
+        return res.status(200).json({ order: o, events: await orderEvents(o.id) });
+      }
       if (view === 'inbox') {
         return res.status(200).json(await listConversations({ status: params.get('status') || '', q: params.get('q') || '', limit: parseInt(params.get('limit')) || 50, offset: parseInt(params.get('offset')) || 0 }));
       }
@@ -549,6 +576,25 @@ async function handler(req, res) {
         if (action === 'team_update') { await updateStaff(parseInt(body.id), { role: body.role, active: body.active, name: body.name }); return res.status(200).json({ success: true }); }
         if (action === 'team_reset_password') { const r = await resetStaffPassword(parseInt(body.id)); const mail = r.user ? await emailTeamMember({ ...r.user, password: r.password, reset: true }) : { sent: false }; return res.status(200).json({ success: true, password: r.password, emailed: mail.sent, emailError: mail.error }); }
         if (action === 'team_delete') { await deleteStaff(parseInt(body.id)); return res.status(200).json({ success: true }); }
+        // ---- client-account orders ----
+        if (action === 'offer_create') {
+          const r = await createOffer({ email: body.email, title: body.title, description: body.description, amount: body.amount, currency: body.currency, revisions: body.revisions, days: body.days, staffName: me.name || 'CleverStack' });
+          if (r.error) return res.status(400).json({ error: r.error });
+          const mail = await emailOffer(r.order, me.name || 'The CleverStack team');
+          return res.status(200).json({ order: r.order, emailed: mail.sent, emailError: mail.error });
+        }
+        if (['order_deliver', 'order_start', 'order_cancel'].includes(action)) {
+          const r = await orderTransition(parseInt(body.id), action.slice(6), { who: 'staff', staffName: me.name || 'CleverStack', note: body.note });
+          if (r.error) return res.status(400).json({ error: r.error });
+          const mail = await emailOrderUpdate(r.order, { deliver: 'Your delivery is ready', start: 'Work on your order has started', cancel: 'Your order was cancelled' }[action.slice(6)], body.note);
+          return res.status(200).json({ order: r.order, emailed: mail.sent });
+        }
+        if (action === 'order_update') {
+          const r = await addStaffNote(parseInt(body.id), me.name || 'CleverStack', body.note);
+          if (r.error) return res.status(400).json({ error: r.error });
+          const mail = await emailOrderUpdate(r.order, 'An update on your order', body.note);
+          return res.status(200).json({ order: r.order, emailed: mail.sent });
+        }
         if (action === 'msg_send') {
           const id = parseInt(body.id);
           await addMessage(id, { sender: 'staff', body: body.body, staffName: me.name || 'CleverStack' });

@@ -204,3 +204,25 @@ test('the site stays within Vercel Hobby\'s 12 functions; old cron and health ad
   const rw = v.rewrites.map((r) => r.source + ' -> ' + r.destination);
   for (const s of ['/api/health -> /api/pulse?health=1', '/api/cron-daily -> /api/cron?job=daily', '/api/cron-weekly -> /api/cron?job=weekly']) assert.ok(rw.includes(s), s);
 });
+
+test('team (CRM): send an offer, deliver, post updates; viewers cannot change orders', async () => {
+  const admin = (await import('../api/admin.js')).default;
+  const { ADMIN } = await import('./helpers.mjs');
+  const adm = (body) => call(admin, { method: 'POST', url: '/api/admin', body, headers: ADMIN });
+  const bad = await adm({ action: 'offer_create', email: 'nope', title: 'X', amount: 10 });
+  assert.equal(bad.code, 400);
+  const email = fresh();
+  const r = await adm({ action: 'offer_create', email, title: 'Landing page', description: 'One page', amount: '650', currency: 'GBP', revisions: 1, days: 7 });
+  assert.equal(r.code, 200); assert.equal(r.body.order.status, 'offer'); assert.equal(r.body.order.currency, 'GBP'); assert.equal(r.body.emailed, false);
+  const list = await call(admin, { url: '/api/admin?view=orders&q=' + encodeURIComponent(email), headers: ADMIN });
+  assert.equal(list.body.orders.length, 1);
+  const id = r.body.order.id;
+  assert.equal((await adm({ action: 'order_deliver', id })).code, 400, 'cannot deliver an offer');
+  assert.equal((await adm({ action: 'order_update', id, note: 'Draft ready for review' })).code, 200);
+  const one = await call(admin, { url: '/api/admin?view=order&id=' + id, headers: ADMIN });
+  assert.deepEqual(one.body.events.map((e) => e.kind), ['offer_sent', 'update']);
+  assert.equal((await adm({ action: 'order_cancel', id, note: 'Client chose another option' })).body.order.status, 'cancelled');
+  const { can } = await import('../lib/staff.js');
+  assert.equal(can('viewer', { kind: 'action', action: 'offer_create' }), false);
+  assert.equal(can('sales', { kind: 'action', action: 'offer_create' }), true);
+});

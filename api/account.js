@@ -225,7 +225,7 @@ async function handler(req, res) {
     if (!A.canSee(user, o)) return res.status(404).json({ error: 'Order not found.' });
     if (o.status !== 'awaiting_payment') return res.status(400).json({ error: 'This order does not need a payment now.' });
     try {
-      const p = await createPayment({ email: user.email, name: user.name, company: user.company, invoice: o.number, amount: (o.amount_minor / 100).toFixed(2), currency: o.currency });
+      const p = await createPayment({ email: user.email, name: user.name, company: user.company, invoice: o.number, amount: (o.amount_minor / 100).toFixed(2), currency: o.currency, back: '/order?id=' + o.id });
       if (p.error) return res.status(p.unavailable ? 503 : 400).json({ error: p.error });
       await A.setOrderPayment(o.id, p.reference);
       return res.status(200).json({ url: p.url });
