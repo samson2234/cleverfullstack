@@ -116,24 +116,70 @@ const googleBlock = (label) => `<div id="gWrap" hidden><a class="ax-google" id="
 const googleJs = `api('config').then(function(c){if(c&&c.google){$('gWrap').hidden=false;$('gBtn').href='/api/account?op=google&next='+encodeURIComponent(nextUrl())}});`;
 const trust = `<div class="ax-trust">${SHIELD}<span><b>Protected by our buyer protection.</b> Pay securely, cancel before work starts for a full refund, and get help if something goes wrong. <a href="/buyer-protection">How it works</a></span></div>`;
 const page = (inner, js) => `<main id="main"><div class="ax">${CSS}${inner}</div><script>(function(){${LIB}${js}})();</script></main>`;
+// ---------------------------------------------------------------- the past-work slideshow beside sign-in and sign-up
+// (the FYTR HUB / Killer Pool pattern). Real client work only, captions from the case studies; demos and concepts are left out.
+const WORK = [
+  ['fytrhub', 'FYTR HUB', 'Full-stack platform \u00b7 Sports & events, UK', 'Fans find boxing, MMA and Muay Thai nights across the UK.', 'fytr-hub-fight-night-platform'],
+  ['killerpool', 'Killer Pool UK', 'Full-stack platform \u00b7 Pubs & entertainment, UK', 'Pubs and clubs run killer pool nights on their own TV.', 'killer-pool-uk-pub-game-platform'],
+  ['killerpool-dashboard', 'Killer Pool UK', 'Staff dashboard', 'The control panel behind every Killer Pool night.', 'killer-pool-uk-pub-game-platform'],
+  ['lumea-glow', 'Lumea Glow', 'Business website \u00b7 Skin clinic, Sydney', 'A website for a nurse-led skin clinic.', 'lumea-glow-skin-clinic-website'],
+  ['fv-8fa46884', 'Helen May Coaching', 'Coaching platform', 'A premium platform for a personal-development coach.', 'helen-may-coaching-platform'],
+  ['fv-15fd9a83', 'Enterprise Dashboard', 'Analytics web app \u00b7 SaaS', 'A high-performance analytics dashboard for an enterprise team.', 'enterprise-analytics-dashboard']
+];
+const SHOW_CSS = `<style>
+.ax-split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;max-width:1280px;margin:0 auto;padding:104px 20px 48px;min-height:100vh;box-sizing:border-box;align-items:stretch}
+.ax-split .ax-auth{padding:24px 0;margin:auto;width:100%}
+.ax-show{position:sticky;top:104px;align-self:start;height:calc(100vh - 140px);min-height:540px;max-height:860px;overflow:hidden;border-radius:20px;background:radial-gradient(120% 90% at 20% 0%,#2a2470 0%,#0d0d1a 55%,#07070c 100%);color:#fff;isolation:isolate}
+.ax-show:before{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 85% 85%,rgba(42,167,159,.28),transparent 70%);z-index:-1}
+.ax-slide{position:absolute;inset:0;display:flex;flex-direction:column;gap:26px;padding:40px 40px 64px;opacity:0;transition:opacity .9s ease;pointer-events:none}
+.ax-slide.on{opacity:1;pointer-events:auto}
+.ax-frame{position:relative;flex:none;border-radius:12px;overflow:hidden;background:#111;box-shadow:0 40px 80px -30px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.08);transform:translateY(14px) scale(.98);transition:transform 6s ease}
+.ax-slide.on .ax-frame{transform:translateY(0) scale(1)}
+.ax-frame i{display:flex;gap:6px;padding:10px 12px;background:#1b1b22}.ax-frame i b{width:9px;height:9px;border-radius:50%;background:#3a3a44}.ax-frame i b:first-child{background:#ff5f57}.ax-frame i b:nth-child(2){background:#febc2e}.ax-frame i b:nth-child(3){background:#28c840}
+.ax-frame img{display:block;width:100%;height:auto;max-height:40vh;object-fit:cover;object-position:top}
+.ax-cap{position:relative;margin-top:auto;max-width:460px;text-shadow:0 2px 20px rgba(0,0,0,.6)}
+.ax-cap small{display:block;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#a5b4fc;margin-bottom:10px}
+.ax-cap strong{display:block;font-size:clamp(28px,3.2vw,42px);line-height:1.05;font-weight:800;letter-spacing:-.02em}
+.ax-cap p{margin:10px 0 0;color:#d4d4dc;font-size:15.5px}.ax-cap a{display:inline-block;margin-top:12px;color:#fff!important;font-weight:600;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+.ax-bars{position:absolute;left:40px;right:40px;bottom:30px;display:flex;gap:8px}
+.ax-bars button{flex:1;height:4px;border:0;padding:0;border-radius:4px;background:rgba(255,255,255,.22);cursor:pointer;overflow:hidden;position:relative}
+.ax-bars button span{position:absolute;inset:0;width:0;background:#818cf8}
+.ax-bars button.done span{width:100%}.ax-bars button.on span{animation:axfill var(--d,6s) linear forwards}
+.ax-show:hover .ax-bars button.on span,.ax-show.paused .ax-bars button.on span{animation-play-state:paused}
+@keyframes axfill{to{width:100%}}
+.ax-brand{position:absolute;top:18px;right:22px;z-index:2;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+@media(max-width:900px){.ax-split{grid-template-columns:1fr;padding-top:90px;min-height:0}.ax-show{order:2;position:relative;top:0;height:auto;min-height:470px}.ax-slide{padding:24px 24px 70px;gap:20px}.ax-frame img{max-height:30vh}.ax-bars{left:24px;right:24px}}
+@media(prefers-reduced-motion:reduce){.ax-slide,.ax-frame{transition:none}.ax-bars button.on span{animation:none;width:100%}}
+</style>`;
+const showcase = '<aside class="ax-show" aria-label="Recent work by CleverStack" aria-roledescription="carousel"><span class="ax-brand">Our work</span>' +
+  WORK.map(([img, name, kind, line, page], i) => `<div class="ax-slide${i ? '' : ' on'}" aria-hidden="${i ? 'true' : 'false'}"><div class="ax-frame"><i><b></b><b></b><b></b></i><img src="/images/portfolio/${img}-1200.webp" alt="${esc(name)}: ${esc(kind)}" width="1200" height="800"${i ? ' loading="lazy"' : ' fetchpriority="high"'}></div><div class="ax-cap"><small>${esc(kind)}</small><strong>${esc(name)}</strong><p>${esc(line)}</p><a href="/work/${page}"${i ? ' tabindex="-1"' : ''}>See the case study</a></div></div>`).join('') +
+  '<div class="ax-bars">' + WORK.map((w, i) => `<button type="button" aria-label="Show ${esc(w[1])}"${i ? '' : ' class="on"'}><span></span></button>`).join('') + '</div></aside>';
+// slideshow: 6 s a slide, pauses on hover and when the tab is hidden, the bars jump to a slide; no autoplay for reduced motion
+const showJs = `(function(){var box=document.querySelector('.ax-show');if(!box)return;var sl=box.querySelectorAll('.ax-slide'),bars=box.querySelectorAll('.ax-bars button'),i=0,t=null,still=matchMedia('(prefers-reduced-motion: reduce)').matches,D=6000;
+function go(n){sl[i].classList.remove('on');sl[i].setAttribute('aria-hidden','true');sl[i].querySelector('a').tabIndex=-1;i=(n+sl.length)%sl.length;sl[i].classList.add('on');sl[i].setAttribute('aria-hidden','false');sl[i].querySelector('a').tabIndex=0;
+bars.forEach(function(b,k){b.classList.remove('on');b.classList.toggle('done',k<i);void b.offsetWidth});bars[i].classList.add('on');plan()}
+function plan(){clearTimeout(t);if(!still&&!box.matches(':hover')&&!document.hidden)t=setTimeout(function(){go(i+1)},D)}
+bars.forEach(function(b,k){b.addEventListener('click',function(){go(k)})});box.addEventListener('mouseleave',plan);box.addEventListener('mouseenter',function(){clearTimeout(t)});
+document.addEventListener('visibilitychange',plan);plan()})();`;
+const split = (form) => `${SHOW_CSS}<div class="ax-split">${showcase}${form}</div>`;
 const authErr = `function fail(b,r){busy(b,false);msg($('m'),(r&&r.error)||'Something went wrong. Please try again.')}`;
 
 // ---------------------------------------------------------------- /login
 build('login.html', { title: 'Sign in | CleverStack', crumb: 'Sign in', desc: 'Sign in to your CleverStack account to follow your orders, messages, payments and project history.',
-  main: page(`<div class="ax-auth"><div class="ax-card"><h1>Welcome back</h1><p class="sub">Sign in to follow your orders, messages and payments.</p>
+  main: page(split(`<div class="ax-auth"><div class="ax-card"><h1>Welcome back</h1><p class="sub">Sign in to follow your orders, messages and payments.</p>
 ${googleBlock('Continue with Google')}
 <form class="ax-form" id="f" novalidate><label for="email">Email</label><input id="email" type="email" autocomplete="email" required>
 <label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required>
 <div id="m" class="ax-msg" hidden role="alert"></div><button type="submit" class="ax-btn block">Sign in</button></form>
-<p class="ax-links"><a href="/forgot-password">Forgot your password?</a></p><p class="ax-links">New to CleverStack? <a href="/signup" id="toSignup">Join for free</a></p></div></div>`,
-  `${authErr}${googleJs}if(qs.get('error'))msg($('m'),qs.get('error'));$('toSignup').href='/signup'+(qs.get('next')?'?next='+encodeURIComponent(nextUrl()):'');
+<p class="ax-links"><a href="/forgot-password">Forgot your password?</a></p><p class="ax-links">New to CleverStack? <a href="/signup" id="toSignup">Join for free</a></p></div></div>`),
+  `${showJs}${authErr}${googleJs}if(qs.get('error'))msg($('m'),qs.get('error'));$('toSignup').href='/signup'+(qs.get('next')?'?next='+encodeURIComponent(nextUrl()):'');
 api('me').then(function(r){if(r._status===200)location.replace(nextUrl())});
 $('f').addEventListener('submit',function(e){e.preventDefault();var b=e.target.querySelector('button');msg($('m'),'');busy(b,true,'Signing in...');
 api('login',{email:$('email').value,password:$('password').value}).then(function(r){if(r._status===200)location.href=nextUrl();else fail(b,r)}).catch(function(){fail(b,{error:'Check your connection and try again.'})})});`) });
 
 // ---------------------------------------------------------------- /signup
 build('signup.html', { title: 'Join CleverStack | Create your free account', crumb: 'Join', desc: 'Create a free CleverStack account to order a package, accept custom offers and track your project from start to finish.',
-  main: page(`<div class="ax-auth"><div class="ax-card"><h1>Join CleverStack</h1><p class="sub">Free account. Order a package or accept a custom offer, then follow every step of your project in one place.</p>
+  main: page(split(`<div class="ax-auth"><div class="ax-card"><h1>Join CleverStack</h1><p class="sub">Free account. Order a package or accept a custom offer, then follow every step of your project in one place.</p>
 ${googleBlock('Sign up with Google')}
 <form class="ax-form" id="f" novalidate><label for="name">Your name</label><input id="name" type="text" autocomplete="name" required>
 <label for="email">Email</label><input id="email" type="email" autocomplete="email" required>
@@ -142,8 +188,8 @@ ${googleBlock('Sign up with Google')}
 <label for="country">Country <span class="muted" style="font-weight:400">(optional)</span></label><input id="country" type="text" autocomplete="country-name">
 <div id="m" class="ax-msg" hidden role="alert"></div><button type="submit" class="ax-btn block">Create my account</button>
 <p class="hint" style="margin-top:12px">By joining you agree to our <a href="/terms">terms</a>, <a href="/privacy">privacy policy</a> and <a href="/buyer-protection">buyer protection</a>.</p></form>
-${trust}<p class="ax-links">Already have an account? <a href="/login" id="toLogin">Sign in</a></p></div></div>`,
-  `${authErr}${googleJs}$('toLogin').href='/login'+(qs.get('next')?'?next='+encodeURIComponent(nextUrl()):'');if(qs.get('email'))$('email').value=qs.get('email');
+${trust}<p class="ax-links">Already have an account? <a href="/login" id="toLogin">Sign in</a></p></div></div>`),
+  `${showJs}${authErr}${googleJs}$('toLogin').href='/login'+(qs.get('next')?'?next='+encodeURIComponent(nextUrl()):'');if(qs.get('email'))$('email').value=qs.get('email');
 $('f').addEventListener('submit',function(e){e.preventDefault();var b=e.target.querySelector('button');msg($('m'),'');busy(b,true,'Creating your account...');
 api('signup',{name:$('name').value,email:$('email').value,password:$('password').value,company:$('company').value,country:$('country').value}).then(function(r){if(r._status===200)location.href=nextUrl();else fail(b,r)}).catch(function(){fail(b,{error:'Check your connection and try again.'})})});`) });
 

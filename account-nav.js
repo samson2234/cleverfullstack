@@ -47,6 +47,10 @@
       '<a href="/account#payments">Payments</a><a href="/account#settings">Settings</a><a href="#" data-logout>Sign out</a></div>';
     var mj = document.querySelector('[data-acct-mjoin]');
     if (mj) { mj.removeAttribute('data-i18n'); mj.href = '/account'; mj.textContent = 'Your account'; }
+    // homepage hero: signed-in clients get their account instead of Join / Sign in
+    var hj = document.querySelector('[data-i18n="hero.cta_join"]'), hs = document.querySelector('[data-i18n="hero.cta_signin"]');
+    if (hj) { hj.removeAttribute('data-i18n'); hj.href = '/account'; hj.innerHTML = 'Your account <span class="btn-arrow">\u2192</span>'; }
+    if (hs) { hs.removeAttribute('data-i18n'); hs.href = '/account#new'; hs.textContent = 'Start a new order'; }
     var toggle = actions.querySelector('.nav-toggle');
     actions.insertBefore(wrap, toggle || null);
     mobileLinks('<a href="/account" class="btn btn-primary">Your account</a><a href="/account#notifications" class="btn btn-ghost">Notifications' + (d.unread ? ' (' + d.unread + ')' : '') + '</a>');
