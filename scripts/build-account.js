@@ -150,13 +150,13 @@ build('account.html', { title: 'Your account | CleverStack', crumb: 'Your accoun
 <div class="acct-tabs" role="tablist">
 <button role="tab" data-tab="orders" aria-selected="true">Orders</button><button role="tab" data-tab="new">New order</button><button role="tab" data-tab="messages">Messages</button>
 <button role="tab" data-tab="payments">Payments</button><button role="tab" data-tab="activity">Activity</button><button role="tab" data-tab="settings">Settings</button></div>
-<section data-panel="orders"><div class="acct-list" id="orders"></div></section>
+<section data-panel="orders"><div class="acct-list" id="orderList"></div></section>
 <section data-panel="new" hidden><p style="color:var(--text-muted);margin-top:0">Choose a fixed-price package and pay securely, or <a href="/contact">tell us about something custom</a> and we will send you an offer here.</p>
 <form class="acct-form" id="pkgForm" style="margin-bottom:18px"><label for="notes">Anything we should know? <span style="font-weight:400;color:var(--text-muted)">(optional)</span></label><textarea id="notes" maxlength="2000" placeholder="Your business, your website address, deadlines..." style="min-height:80px"></textarea></form>
 <div class="acct-pkgs" id="pkgs"></div><div id="pkgMsg" class="acct-msg" hidden role="alert"></div></section>
-<section data-panel="messages" hidden><div class="acct-list" id="chats"></div></section>
-<section data-panel="payments" hidden><div class="acct-list" id="pays"></div></section>
-<section data-panel="activity" hidden><ul class="ord-time" id="acts"></ul></section>
+<section data-panel="messages" hidden><div class="acct-list" id="chatList"></div></section>
+<section data-panel="payments" hidden><div class="acct-list" id="payList"></div></section>
+<section data-panel="activity" hidden><ul class="ord-time" id="actList"></ul></section>
 <section data-panel="settings" hidden><div class="acct-two">
 <form class="acct-card acct-form" id="pf"><h3 style="margin:0 0 4px">Your details</h3><label for="pName">Name</label><input id="pName" required><label for="pCompany">Company</label><input id="pCompany"><label for="pCountry">Country</label><input id="pCountry">
 <div id="pm" class="acct-msg" hidden></div><button class="btn btn-primary" type="submit">Save details</button></form>
@@ -171,10 +171,10 @@ document.querySelectorAll('[data-tab]').forEach(function(b){b.addEventListener('
 $('newBtn').addEventListener('click',function(e){e.preventDefault();tab('new');history.replaceState(null,'','#new')});
 function row(href,title,sub,right){return(href?'<a class="acct-row" href="'+esc(href)+'"':'<div class="acct-row"')+'><div><b>'+esc(title)+'</b><small>'+esc(sub)+'</small></div><div>'+right+'</div>'+(href?'</a>':'</div>')}
 function render(){var u=data.user;$('hello').textContent='Hello, '+(u.name||'there').split(' ')[0];$('verify').hidden=u.email_verified;$('vEmail').textContent=u.email;
-var o=data.orders;$('orders').innerHTML=o.length?o.map(function(x){return row('/order?id='+x.id,x.title,x.number+' \\u00b7 '+x.amount+' \\u00b7 '+when(x.created_at),'<span class="acct-pill '+esc(x.status)+'">'+esc(x.status_label)+'</span>')}).join(''):'<p class="acct-empty">No orders yet. <a href="#new" data-go="new">Start your first order</a>.</p>';
-$('chats').innerHTML=data.chats.length?data.chats.map(function(c){return row(c.link,c.subject,'Last message '+when(c.last_message_at),c.unread?'<span class="acct-pill">'+c.unread+' new</span>':'')}).join(''):'<p class="acct-empty">'+(u.email_verified?'No conversations yet.':'Confirm your email to see your conversations with us.')+'</p>';
-$('pays').innerHTML=data.payments.length?data.payments.map(function(p){return row('',p.amount,(p.invoice?p.invoice+' \\u00b7 ':'')+'Ref '+p.reference+' \\u00b7 '+when(p.at),'<span class="acct-pill '+(p.status==='paid'?'completed':'delivered')+'">'+(p.status==='paid'?'Paid':'Being checked')+'</span>')}).join(''):'<p class="acct-empty">'+(u.email_verified?'No payments yet.':'Confirm your email to see your payments.')+'</p>';
-$('acts').innerHTML=data.activity.length?data.activity.map(function(a){return'<li class="'+esc(a.actor)+'"><time>'+esc(when(a.at))+(a.order?' \\u00b7 '+esc(a.order):'')+'</time><p>'+esc(a.body)+'</p></li>'}).join(''):'<p class="acct-empty">Nothing yet.</p>';
+var o=data.orders;$('orderList').innerHTML=o.length?o.map(function(x){return row('/order?id='+x.id,x.title,x.number+' \\u00b7 '+x.amount+' \\u00b7 '+when(x.created_at),'<span class="acct-pill '+esc(x.status)+'">'+esc(x.status_label)+'</span>')}).join(''):'<p class="acct-empty">No orders yet. <a href="#new" data-go="new">Start your first order</a>.</p>';
+$('chatList').innerHTML=data.chats.length?data.chats.map(function(c){return row(c.link,c.subject,'Last message '+when(c.last_message_at),c.unread?'<span class="acct-pill">'+c.unread+' new</span>':'')}).join(''):'<p class="acct-empty">'+(u.email_verified?'No conversations yet.':'Confirm your email to see your conversations with us.')+'</p>';
+$('payList').innerHTML=data.payments.length?data.payments.map(function(p){return row('',p.amount,(p.invoice?p.invoice+' \\u00b7 ':'')+'Ref '+p.reference+' \\u00b7 '+when(p.at),'<span class="acct-pill '+(p.status==='paid'?'completed':'delivered')+'">'+(p.status==='paid'?'Paid':'Being checked')+'</span>')}).join(''):'<p class="acct-empty">'+(u.email_verified?'No payments yet.':'Confirm your email to see your payments.')+'</p>';
+$('actList').innerHTML=data.activity.length?data.activity.map(function(a){return'<li class="'+esc(a.actor)+'"><time>'+esc(when(a.at))+(a.order?' \\u00b7 '+esc(a.order):'')+'</time><p>'+esc(a.body)+'</p></li>'}).join(''):'<p class="acct-empty">Nothing yet.</p>';
 $('pName').value=u.name||'';$('pCompany').value=u.company||'';$('pCountry').value=u.country||'';$('curWrap').hidden=!u.has_password;$('pwTitle').textContent=u.has_password?'Change password':'Add a password';
 document.querySelectorAll('[data-go]').forEach(function(a){a.onclick=function(e){e.preventDefault();tab(a.dataset.go)}})}
 function load(){return api('me').then(function(r){if(r._status===401){location.replace('/login?next='+encodeURIComponent(location.pathname+location.search+location.hash));return}if(r._status!==200){$('loading').textContent=r.error||'Your account could not be loaded. Please refresh.';return}data=r;$('loading').hidden=true;$('app').hidden=false;render()})}
