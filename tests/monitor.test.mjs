@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { call, cleanup, mockFetch } from './helpers.mjs';
 import { reportError, withMonitor, parseStack } from '../lib/monitor.js';
 import pulse from '../api/pulse.js';
-import health from '../api/health.js';
+import health from '../api/pulse.js';
 
 after(cleanup);
 const DSN = 'https://abc123def456@o42.ingest.us.sentry.io/777';

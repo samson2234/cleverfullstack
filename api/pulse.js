@@ -12,6 +12,7 @@ import { rateLimit, clientIp } from '../lib/rate-limit.js';
 import { siteUrl } from '../lib/email.js';
 import { activeTests } from '../lib/ab.js';
 import { withMonitor, reportError } from '../lib/monitor.js';
+import { getClient } from '../lib/db.js';
 import { PIXEL, recordOpen, resolveClick } from '../lib/campaigns.js';
 
 function ownHosts() {
@@ -39,7 +40,35 @@ function reportBrowserError(ev, req, ua) {
   });
 }
 
+// Uptime check (UptimeRobot, the GitHub Actions check). It lives here because Vercel's Hobby plan allows 12 functions;
+// /api/health is a rewrite to /api/pulse?health=1 (vercel.json).
+//   GET /api/health          -> 200 when the serverless runtime is alive (fast, no database)
+//   GET /api/health?deep=1   -> also checks the database and that email is configured; 503 when the database is down
+// Answers contain no secrets or data, only "ok"/"down"/"not configured".
+const withTimeout = (p, ms) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error('timed out after ' + ms + ' ms')), ms))]);
+export function isHealthCheck(url) {
+  const u = new URL(String(url || '/'), 'http://x');
+  return u.searchParams.get('health') === '1' || /\/api\/health\/?$/.test(u.pathname);
+}
+async function healthCheck(req, res) {
+  res.setHeader('Cache-Control', 'no-store');
+  const deep = new URL(String(req.url || '/'), 'http://x').searchParams.get('deep') === '1';
+  const out = { ok: true, status: 'ok', time: new Date().toISOString() };
+  if (deep) {
+    if (!process.env.TURSO_DATABASE_URL) out.database = 'not configured';
+    else {
+      const t0 = Date.now();
+      try { await withTimeout(getClient().execute('SELECT 1'), 5000); out.database = 'ok'; out.database_ms = Date.now() - t0; }
+      catch (e) { out.database = 'down'; out.ok = false; out.status = 'degraded'; console.error('health: database check failed:', e.message); }
+    }
+    out.email = process.env.RESEND_API_KEY ? 'configured' : 'not configured';
+    out.error_alerts = process.env.SENTRY_DSN ? 'configured' : 'not configured';
+  }
+  return res.status(out.ok ? 200 : 503).json(out);
+}
+
 async function handler(req, res) {
+  if (req.method === 'GET' && isHealthCheck(req.url)) return healthCheck(req, res);
   // email campaigns: open pixel (?o=token) and link clicks (?c=token&l=link). Always answers, even if the DB is down.
   if (req.method === 'GET' && /[?&]o=/.test(req.url || '')) {
     const q = new URL(req.url, 'http://x').searchParams;

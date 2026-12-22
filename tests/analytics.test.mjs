@@ -3,7 +3,8 @@ import { test, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { call, cleanup, ADMIN, mockFetch } from './helpers.mjs';
 import pulse from '../api/pulse.js';
-import cron from '../api/cron-weekly.js';
+import cronFn from '../api/cron.js';
+const cron = (req, res) => cronFn(Object.assign(req, { url: '/api/cron?job=weekly' }), res);
 import admin from '../api/admin.js';
 import { recordEvents, getAnalytics, getRecentJourneys, rangeBounds, localParts, normPath, isBot, parseUA, TZ } from '../lib/analytics.js';
 import { analyticsReportTemplate } from '../lib/analytics-report.js';
@@ -164,7 +165,7 @@ test('weekly report: cron refuses without CRON_SECRET, then emails the owner wit
 });
 
 test('nightly job: refuses without the secret, then summarises finished days', async () => {
-  const daily = (await import('../api/cron-daily.js')).default;
+  const daily = ((req, res) => cronFn(Object.assign(req, { url: '/api/cron?job=daily' }), res));
   process.env.CRON_SECRET = 'cron-test-secret';
   assert.equal((await call(daily, { headers: { authorization: 'Bearer nope' } })).code, 401);
   const r = await call(daily, { headers: { authorization: 'Bearer cron-test-secret' } });
