@@ -31,8 +31,12 @@ const COOKIE = 'cs_client';
 const STATE_COOKIE = 'cs_gstate';
 const clip = (v, n) => String(v == null ? '' : v).trim().slice(0, n);
 const cookieOf = (req, name) => { const m = String(req.headers.cookie || '').match(new RegExp('(?:^|;\\s*)' + name + '=([^;]+)')); return m ? decodeURIComponent(m[1]) : ''; };
-const setSession = (res, s) => res.setHeader('Set-Cookie', COOKIE + '=' + encodeURIComponent(s.token) + '; Path=/; Max-Age=' + s.maxAge + '; HttpOnly; Secure; SameSite=Lax');
-const clearSession = (res) => res.setHeader('Set-Cookie', COOKIE + '=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax');
+// cs_in=1 is only a hint for the header script (account-nav.js) that a session may exist, so visitors who never signed in
+// cost no request. It carries nothing secret; the real session is the HttpOnly cs_client cookie.
+const HINT = 'cs_in';
+const sessionCookies = (s) => [COOKIE + '=' + encodeURIComponent(s.token) + '; Path=/; Max-Age=' + s.maxAge + '; HttpOnly; Secure; SameSite=Lax', HINT + '=1; Path=/; Max-Age=' + s.maxAge + '; Secure; SameSite=Lax'];
+const setSession = (res, s) => res.setHeader('Set-Cookie', sessionCookies(s));
+const clearSession = (res) => res.setHeader('Set-Cookie', [COOKIE + '=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax', HINT + '=; Path=/; Max-Age=0; Secure; SameSite=Lax']);
 const googleOn = () => !!(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET);
 const safeNext = (n) => (/^\/[A-Za-z0-9/_\-?=&.#]*$/.test(String(n || '')) && !String(n).startsWith('//') ? String(n) : '/account');
 
@@ -88,7 +92,8 @@ async function history(user) {
   } catch (e) { if (!/no such table/i.test(e.message)) throw e; }
   return { chats, payments };
 }
-const publicOrder = (o) => ({ ...o, amount: money(o.amount_minor, o.currency), email: undefined, created_by: undefined });
+const publicOrder = (o) => ({ ...o, amount: money(o.amount_minor, o.currency), email: undefined, created_by: undefined, review_token: undefined,
+  review_link: o.review_token ? siteUrl() + '/review?t=' + encodeURIComponent(o.review_token) : null });
 
 // ---------- Google sign-in (OAuth 2.0 authorization code flow) ----------
 const redirectUri = () => siteUrl() + '/api/account?op=google_cb';
@@ -119,8 +124,7 @@ async function googleCallback(req, res, q) {
     const user = await A.googleSignIn({ sub: info.sub, email: info.email, name: info.name });
     if (!user) return back('This account cannot sign in. Please contact us.');
     const s = await A.newSession(user.id, req.headers['user-agent']);
-    res.setHeader('Set-Cookie', [COOKIE + '=' + encodeURIComponent(s.token) + '; Path=/; Max-Age=' + s.maxAge + '; HttpOnly; Secure; SameSite=Lax',
-      STATE_COOKIE + '=; Path=/api/account; Max-Age=0; HttpOnly; Secure; SameSite=Lax']);
+    res.setHeader('Set-Cookie', [...sessionCookies(s), STATE_COOKIE + '=; Path=/api/account; Max-Age=0; HttpOnly; Secure; SameSite=Lax']);
     res.setHeader('Location', safeNext(next));
     return res.status(302).end();
   } catch (err) {
@@ -142,10 +146,15 @@ async function handler(req, res) {
     if (op === 'google') return googleStart(req, res, q);
     if (op === 'google_cb') return googleCallback(req, res, q);
     const user = await A.sessionUser(token);
-    if (!user) return res.status(401).json({ error: 'Please log in.' });
+    if (!user) { if (op === 'nav') clearSession(res); return res.status(401).json({ error: 'Please log in.' }); }
+    // the header (account-nav.js): who is signed in and how many unread notifications
+    if (op === 'nav') return res.status(200).json({ user: { name: user.name, email: user.email }, unread: await A.unreadCount(user.id) });
+    if (op === 'notifications') return res.status(200).json({ notifications: await A.notifications(user.id, q.get('limit')), unread: await A.unreadCount(user.id) });
     if (op === 'me') {
-      const [orders, activity, h] = await Promise.all([A.ordersFor(user), A.activityFor(user.id), history(user)]);
-      return res.status(200).json({ user, orders: orders.map(publicOrder), activity, ...h });
+      const [orders, activity, h, notes, unread] = await Promise.all([A.ordersFor(user), A.activityFor(user.id), history(user), A.notifications(user.id), A.unreadCount(user.id)]);
+      // sessions from before the header hint existed get it here, so the bell shows on every page
+      if (!/(?:^|;\s*)cs_in=1/.test(String(req.headers.cookie || ''))) res.setHeader('Set-Cookie', HINT + '=1; Path=/; Max-Age=2592000; Secure; SameSite=Lax');
+      return res.status(200).json({ user, orders: orders.map(publicOrder), activity, notifications: notes, unread, ...h });
     }
     if (op === 'order') {
       const o = await A.getOrder(q.get('id'));
@@ -206,6 +215,14 @@ async function handler(req, res) {
     if (!user.email_verified) await verifyMail(user, await A.newVerifyToken(user.id));
     return res.status(200).json({ ok: true });
   }
+  if (op === 'notifications_read') { await A.markNotificationsRead(user.id, b.ids === 'all' ? null : b.ids); return res.status(200).json({ unread: await A.unreadCount(user.id) }); }
+  if (op === 'cancel_request') {
+    if (await limited(req, res, 'acct-cancel', 5, 3600000)) return;
+    const r = await A.requestCancellation(user, b.id, b.reason);
+    if (r.error) return res.status(400).json(r);
+    await notifyOwner(r.order, 'cancellation requested');
+    return res.status(200).json({ order: publicOrder(r.order) });
+  }
   if (op === 'profile') { const r = await A.updateProfile(user.id, b); return r.error ? res.status(400).json(r) : res.status(200).json(r); }
   if (op === 'password') {
     if (await limited(req, res, 'acct-password', 10, 900000)) return;
@@ -236,7 +253,7 @@ async function handler(req, res) {
   }
   if (op === 'order_action') {
     const action = clip(b.action, 20);
-    if (!['accept', 'decline', 'requirements', 'approve', 'revision'].includes(action)) return res.status(400).json({ error: 'Unknown action.' });
+    if (!['accept', 'decline', 'requirements', 'approve', 'revision', 'withdraw'].includes(action)) return res.status(400).json({ error: 'Unknown action.' });
     const r = await A.transition(b.id, action, { who: 'client', user, note: b.note });
     if (r.error) return res.status(400).json(r);
     const o = r.order;
@@ -245,7 +262,7 @@ async function handler(req, res) {
       try { const c = await createConversation({ name: user.name, email: user.email, subject: o.number + ': ' + o.title }); await A.setConversation(o.id, c.conversation.id); }
       catch (e) { console.error('order chat not created:', e.message); }
     }
-    const what = { accept: 'offer accepted', decline: 'offer declined', requirements: 'requirements received', approve: 'delivery approved', revision: 'revision requested' }[action];
+    const what = { accept: 'offer accepted', decline: 'offer declined', requirements: 'requirements received', approve: 'delivery approved', revision: 'revision requested', withdraw: 'cancelled before payment' }[action];
     await notifyOwner(o, what);
     return res.status(200).json({ order: publicOrder(await A.getOrder(o.id)) });
   }

@@ -79,6 +79,17 @@ so UptimeRobot and the GitHub uptime check need no change. The site now uses 11 
 Apple requires a paid **Apple Developer Program** membership (USD 99 a year) and a few extra keys.
 Not built yet. When you are ready, sign up at https://developer.apple.com/programs and I will add it the same way.
 
+## Across the website (added 22 Dec)
+
+- **Header:** "Book a Call" is now "Sign in" and "Join" on every page (`scripts/apply-account-nav.js`, run after apply-redesign.js). Signed-in clients see a notification bell and an account menu instead (`account-nav.js`). The phone sticky bar says "Join free", or "Your account" when signed in. Calls can still be booked from the page sections.
+- **Homepage hero:** "Join CleverStack" and "Sign in".
+- **Pricing and services cards:** "Get Started" opens `/account?order=<package>`; visitors who are not signed in are sent to sign up first and brought back to the order.
+- **Notifications:** the bell, the Notifications tab and email. Clients hear about every team or system event on their orders, new offers, and team chat messages (verified accounts only). A phone app is "coming soon".
+- **Buyer protection:** clients cancel unpaid orders themselves; paid orders have a Resolution Centre (ask to cancel, with a reason). The team approves (cancels the order, client told a refund is coming; issue the refund in the payment provider) or declines with an answer on /admin-orders. Approving refunds: owner and admin accounts only.
+- **Late badge** when the expected date passes before delivery; **review link** (the existing /review form) once an order completes.
+- **/buyer-protection:** DRAFT policy. It must be approved and checked against the Terms (50% non-refundable deposit) before going live.
+- **How the header knows:** a `cs_in=1` cookie (readable, holds nothing secret) is set at sign-in and cleared at sign-out, so visitors who never sign in cost no request. The real session stays in the HttpOnly `cs_client` cookie.
+
 ## Before going live
 
 - [ ] Look through every page on the preview link.

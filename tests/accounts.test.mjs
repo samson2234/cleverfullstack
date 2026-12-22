@@ -226,3 +226,87 @@ test('team (CRM): send an offer, deliver, post updates; viewers cannot change or
   assert.equal(can('viewer', { kind: 'action', action: 'offer_create' }), false);
   assert.equal(can('sales', { kind: 'action', action: 'offer_create' }), true);
 });
+
+test('notifications: team and system events reach the client; the header gets a hint cookie and unread count', async () => {
+  const email = fresh();
+  const s = await post({ op: 'signup', email, password: 'Correct-horse-1', name: 'Jo Bell' });
+  const sc = [].concat(s.headers['set-cookie']).join(';');
+  assert.match(sc, /cs_in=1/, 'hint cookie for account-nav.js');
+  assert.doesNotMatch([].concat(s.headers['set-cookie']).find((x) => /^cs_in=/.test(x)), /HttpOnly/, 'the hint is readable by the page (it holds nothing secret)');
+  const c = cookieFrom(s);
+  assert.equal((await get('/api/account?op=nav', c)).body.unread, 0);
+  const o = (await post({ op: 'order_package', package: 'starter' }, c)).body.order;
+  await A.markOrderPaid({ invoice: o.number, amount_minor: 49900, currency: 'USD', reference: 'CS-N' + n });
+  await post({ op: 'order_action', id: o.id, action: 'requirements', note: 'A simple site for my studio' }, c);
+  await A.transition(o.id, 'deliver', { who: 'staff', staffName: 'Henry' });
+  const nav = await get('/api/account?op=nav', c);
+  assert.equal(nav.body.user.name, 'Jo Bell');
+  assert.equal(nav.body.unread, 2, 'paid + delivered; the client\'s own actions do not notify them');
+  const list = (await get('/api/account?op=notifications', c)).body.notifications;
+  assert.match(list[0].title, /delivery is ready/); assert.equal(list[0].link, '/order?id=' + o.id);
+  assert.equal((await post({ op: 'notifications_read', ids: [list[0].id] }, c)).body.unread, 1);
+  assert.equal((await post({ op: 'notifications_read', ids: 'all' }, c)).body.unread, 0);
+  // a team chat message notifies a verified account with that email, and nobody else
+  await A.notifyEmail(email, { kind: 'message', title: 'New message', link: '/account#messages' });
+  assert.equal(await A.unreadCount(s.body.user.id), 0, 'not verified yet');
+  const out = await post({ op: 'logout' }, c);
+  assert.match([].concat(out.headers['set-cookie']).join(';'), /cs_in=;/);
+  assert.equal((await get('/api/account?op=nav')).code, 401);
+});
+
+test('buyer protection: cancel before paying, ask to cancel after, the team approves or declines', async () => {
+  const c = cookieFrom(await post({ op: 'signup', email: fresh(), password: 'Correct-horse-1', name: 'Kai' }));
+  const a = (await post({ op: 'order_package', package: 'starter' }, c)).body.order;
+  const w = await post({ op: 'order_action', id: a.id, action: 'withdraw' }, c);
+  assert.equal(w.body.order.status, 'cancelled', 'unpaid orders can be cancelled freely');
+  const o = (await post({ op: 'order_package', package: 'business' }, c)).body.order;
+  assert.equal((await post({ op: 'cancel_request', id: o.id, reason: 'Changed my mind' }, c)).code, 400, 'nothing to refund before payment');
+  await A.markOrderPaid({ invoice: o.number, amount_minor: 99900, currency: 'USD', reference: 'CS-R' + n });
+  assert.equal((await post({ op: 'order_action', id: o.id, action: 'withdraw' }, c)).code, 400, 'paid orders go through the Resolution Centre');
+  assert.equal((await post({ op: 'cancel_request', id: o.id, reason: 'no' }, c)).code, 400, 'needs a reason');
+  const r = await post({ op: 'cancel_request', id: o.id, reason: 'My plans changed and I no longer need the site.' }, c);
+  assert.equal(r.code, 200); assert.equal(r.body.order.refund_status, 'requested'); assert.equal(r.body.order.status, 'requirements');
+  assert.equal((await post({ op: 'cancel_request', id: o.id, reason: 'Asking again for the same order.' }, c)).code, 400, 'one open request at a time');
+  const admin = (await import('../api/admin.js')).default;
+  const { ADMIN } = await import('./helpers.mjs');
+  const adm = (body) => call(admin, { method: 'POST', url: '/api/admin', body, headers: ADMIN });
+  assert.equal((await adm({ action: 'refund_decline', id: o.id, note: '' })).code, 400, 'the client gets an explanation');
+  const d = await adm({ action: 'refund_decline', id: o.id, note: 'We have already started; let us talk first.' });
+  assert.equal(d.body.order.refund_status, 'declined'); assert.equal(d.body.order.status, 'requirements');
+  await post({ op: 'cancel_request', id: o.id, reason: 'Still want to cancel, sorry.' }, c);
+  const ok = await adm({ action: 'refund_approve', id: o.id, note: 'Refunded in full.' });
+  assert.equal(ok.body.order.status, 'cancelled'); assert.equal(ok.body.order.refund_status, 'approved');
+  const kinds = (await get('/api/account?op=order&id=' + o.id, c)).body.events.map((e) => e.kind);
+  assert.deepEqual(kinds, ['ordered', 'paid', 'cancel_request', 'refund_declined', 'cancel_request', 'refund_approved']);
+  const { can } = await import('../lib/staff.js');
+  assert.equal(can('sales', { kind: 'action', action: 'refund_approve' }), false, 'refunds: owner and admins only');
+  assert.equal(can('sales', { kind: 'action', action: 'refund_decline' }), true);
+  assert.equal(can('admin', { kind: 'action', action: 'refund_approve' }), true);
+});
+
+test('late orders are flagged; completed orders get a one-time review link', async () => {
+  const c = cookieFrom(await post({ op: 'signup', email: fresh(), password: 'Correct-horse-1', name: 'Lee' }));
+  const o = (await post({ op: 'order_package', package: 'seo' }, c)).body.order;
+  await A.markOrderPaid({ invoice: o.number, amount_minor: 54900, currency: 'USD', reference: 'CS-L' + n });
+  assert.equal((await A.getOrder(o.id)).late, false);
+  await getClient().execute({ sql: "UPDATE orders SET due_at = datetime('now', '-1 day') WHERE id = ?", args: [o.id] });
+  assert.equal((await A.getOrder(o.id)).late, true);
+  await post({ op: 'order_action', id: o.id, action: 'requirements', note: 'Audit my site please' }, c);
+  await A.transition(o.id, 'deliver', { who: 'staff' });
+  assert.equal((await A.getOrder(o.id)).late, false, 'delivered is not late');
+  const done = (await post({ op: 'order_action', id: o.id, action: 'approve' }, c)).body.order;
+  assert.match(done.review_link, /\/review\?t=/);
+  assert.equal(done.review_token, undefined, 'the raw token stays inside the link');
+});
+
+test('pricing cards and the header lead to accounts, not the calendar', () => {
+  const pricing = fs.readFileSync(new URL('../pricing.html', import.meta.url), 'utf8');
+  assert.deepEqual(pricing.match(/account\?order=[a-z]+/g), ['account?order=starter', 'account?order=business', 'account?order=ecommerce', 'account?order=webapp', 'account?order=seo', 'account?order=redesign']);
+  for (const p of ['../index.html', '../about.html', '../blog/seo-tips-2026.html']) {
+    const h = fs.readFileSync(new URL(p, import.meta.url), 'utf8');
+    const header = h.slice(h.indexOf('<header class="site-header"'), h.indexOf('</header>'));
+    assert.match(header, /href="\/signup"[^>]*data-acct-join/); assert.match(header, /href="\/login"/);
+    assert.doesNotMatch(header, /calendly/); assert.match(h, /account-nav\.js\?v=[0-9a-f]{8}/);
+  }
+  assert.match(fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8'), /data-i18n="hero\.cta_join"/);
+});
