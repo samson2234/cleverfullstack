@@ -82,7 +82,7 @@ import { can, login as staffLogin, ownerLogin, userForToken, logout as staffLogo
 import { sendWeeklyReport, sendMonthlyLeadsReport } from '../lib/analytics-report.js';
 import crypto from 'node:crypto';
 import { withMonitor, reportError } from '../lib/monitor.js';
-import { listOrders, getOrder, orderEvents, createOffer, transition as orderTransition, addStaffNote, declineCancellation, notifyEmail, markPaidManually, STATUSES as ORDER_STATUSES } from '../lib/accounts.js';
+import { listAccounts, listOrders, getOrder, orderEvents, createOffer, transition as orderTransition, addStaffNote, declineCancellation, notifyEmail, markPaidManually, STATUSES as ORDER_STATUSES } from '../lib/accounts.js';
 import { esc as escHtml, emailShell } from '../lib/email.js';
 
 // Failed-login lockout: after MAX_FAILS wrong passwords from an IP, the IP is
@@ -447,6 +447,7 @@ async function handler(req, res) {
       }
 
       // client-account orders (lib/accounts.js): list and one order with its timeline
+      if (view === 'accounts') return res.status(200).json({ accounts: await listAccounts({ q: params.get('q') || '' }) });
       if (view === 'orders') return res.status(200).json({ orders: await listOrders({ status: params.get('status') || '', q: params.get('q') || '' }), statuses: ORDER_STATUSES });
       if (view === 'order') {
         const o = await getOrder(parseInt(params.get('id')));

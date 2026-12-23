@@ -33,7 +33,8 @@
   mobileLinks('<a href="/login" class="btn btn-ghost">Sign in</a><a href="/signup" class="btn btn-primary">Join</a>');
   if (!hinted) return;
 
-  get('nav').then(function (d) {
+  // shared with chat-widget.js, so a page asks once
+  (window.__csNav = window.__csNav || get('nav')).then(function (d) {
     if (!d || !d.user) return;
     var initials = (d.user.name || d.user.email || '?').trim().split(/\s+/).map(function (w) { return w[0]; }).slice(0, 2).join('').toUpperCase();
     actions.querySelectorAll('[data-acct-login],[data-acct-join]').forEach(function (el) { el.remove(); });

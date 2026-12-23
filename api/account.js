@@ -19,7 +19,8 @@ export const config = { runtime: 'nodejs' };
 // The session lives in an HttpOnly, Secure, SameSite=Lax cookie (cs_client). POSTs must be JSON from this website.
 
 import crypto from 'node:crypto';
-import { getClient } from '../lib/db.js';
+import { getClient, saveSubmission } from '../lib/db.js';
+import { linkSubmissionToContact } from '../lib/contacts.js';
 import * as A from '../lib/accounts.js';
 import { createPayment, money, options as payOptions } from '../lib/payments.js';
 import { createConversation, linkFor } from '../lib/messages.js';
@@ -73,6 +74,17 @@ const resetMail = (u, token) => mail(u.email, 'Reset your CleverStack password',
   '<h2 style="margin:0 0 12px">Reset your password</h2><p>Hi ' + esc(u.name || 'there') + ', use the button below to choose a new password.</p>' +
   button(siteUrl() + '/reset-password?t=' + encodeURIComponent(token), 'Choose a new password') + '<p style="color:#6b7280;font-size:13px">The link works for 1 hour and only once. If you did not ask for this, ignore this email; your password stays the same.</p>');
 const orderLink = (o) => siteUrl() + '/order?id=' + o.id;
+// every new account is a lead in the CRM (Leads and Clients & Contacts) and an email to the owner
+async function newLead(u, how) {
+  try {
+    const id = await saveSubmission({ name: u.name || u.email, email: u.email, company: u.company || '', country: u.country || '', message: 'Created a CleverStack account (' + how + ').', source: 'account sign-up' });
+    await linkSubmissionToContact(id, { name: u.name || u.email, email: u.email, company: u.company || '', country: u.country || '', source: 'account sign-up' });
+  } catch (e) { console.error('sign-up lead not saved:', e.message); }
+  await mail(ownerEmail(), 'New account: ' + (u.name || u.email), '<h2 style="margin:0 0 12px">New CleverStack account</h2><p><b>' + esc(u.name || '') + '</b> (' + esc(u.email) + ')' +
+    (u.company ? ', ' + esc(u.company) : '') + (u.country ? ', ' + esc(u.country) : '') + ' signed up with ' + esc(how) + '.</p><p>They are in the CRM under Leads. Their orders and messages appear there as they start.</p>' +
+    button(siteUrl() + '/admin-orders', 'Open the team Orders page'));
+}
+
 async function notifyOwner(o, what) {
   await mail(ownerEmail(), o.number + ': ' + what, '<h2 style="margin:0 0 12px">' + esc(o.number + ': ' + what) + '</h2><p>' + esc(o.title) + ' for ' + esc(o.email) + ' (' + esc(money(o.amount_minor, o.currency)) + ').</p><p>Open the CRM to reply.</p>');
 }
@@ -123,6 +135,7 @@ async function googleCallback(req, res, q) {
     if (String(info.email_verified) !== 'true') return back('Your Google email is not verified.');
     const user = await A.googleSignIn({ sub: info.sub, email: info.email, name: info.name });
     if (!user) return back('This account cannot sign in. Please contact us.');
+    if (user.created) await newLead(user, 'Google');
     const s = await A.newSession(user.id, req.headers['user-agent']);
     res.setHeader('Set-Cookie', [...sessionCookies(s), STATE_COOKIE + '=; Path=/api/account; Max-Age=0; HttpOnly; Secure; SameSite=Lax']);
     res.setHeader('Location', safeNext(next));
@@ -174,7 +187,9 @@ async function handler(req, res) {
     if (await limited(req, res, 'acct-signup', 5, 3600000)) return;
     const r = await A.signup(b);
     if (r.error) return res.status(r.exists ? 409 : 400).json({ error: r.error });
+    if (b.no_marketing) r.user = (await A.setMarketing(r.user.id, false)).user;
     await verifyMail(r.user, r.verifyToken);
+    await newLead(r.user, 'email and password');
     setSession(res, await A.newSession(r.user.id, req.headers['user-agent']));
     return res.status(200).json({ user: r.user });
   }
@@ -222,6 +237,11 @@ async function handler(req, res) {
     if (r.error) return res.status(400).json(r);
     await notifyOwner(r.order, 'cancellation requested');
     return res.status(200).json({ order: publicOrder(r.order) });
+  }
+  if (op === 'prefs') {
+    const r = await A.setMarketing(user.id, !!b.marketing);
+    if (b.marketing) { try { await getClient().execute({ sql: 'UPDATE contacts SET unsubscribed_at = NULL WHERE lower(email) = ?', args: [user.email] }); } catch (e) { /* no CRM table yet */ } }
+    return res.status(200).json({ user: r.user });
   }
   if (op === 'profile') { const r = await A.updateProfile(user.id, b); return r.error ? res.status(400).json(r) : res.status(200).json(r); }
   if (op === 'password') {

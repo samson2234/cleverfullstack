@@ -11,6 +11,15 @@
   var KEY = 'cleverstack_chat', AGENT = 'Falope Henry Sam', FIRST = 'Henry';
   var store = { get: function () { try { return JSON.parse(localStorage.getItem(KEY) || 'null') || {}; } catch (e) { return {}; } },
     set: function (o) { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} } };
+  // Client accounts: signed-in clients chat without retyping their details; everyone else joins first (free), and the
+  // message they typed is kept and sent the moment they are in. The cs_in hint cookie means a session may exist.
+  var PENDING = 'cleverstack_chat_pending', account = null;
+  var pending = { get: function () { try { return JSON.parse(localStorage.getItem(PENDING) || 'null'); } catch (e) { return null; } },
+    set: function (o) { try { if (o) localStorage.setItem(PENDING, JSON.stringify(o)); else localStorage.removeItem(PENDING); } catch (e) {} } };
+  var accountReady = /(?:^|;\s*)cs_in=1/.test(document.cookie)
+    ? (window.__csNav = window.__csNav || fetch('/api/account?op=nav', { credentials: 'same-origin' }).then(function (r) { return r.status === 200 ? r.json() : null; }).catch(function () { return null; }))
+        .then(function (d) { account = d && d.user ? d.user : null; return account; })
+    : Promise.resolve(null);
   var state = store.get(), panel = null, thread = null, since = '', busy = false, timer = null, peekTimer = null, isOpen = false, editMinutes = 15, lastSeen = state.seen || 0;
 
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
@@ -59,6 +68,17 @@
     CHIPS.forEach(function (c) { var b = el('button', 'cw-chip', c); b.type = 'button'; b.addEventListener('click', function () { form.message.value = c + (c.slice(-1) === '?' ? ' ' : '. '); form.message.focus(); }); chips.appendChild(b); });
     if (state.name) form.name.value = state.name;
     if (state.email) form.email.value = state.email;
+    if (account) {
+      form.name.value = account.name || account.email.split('@')[0]; form.email.value = account.email;
+      form.name.closest('label').style.display = form.email.closest('label').style.display = 'none';
+      var who = el('p', 'cw-note', 'Chatting as ' + (account.name || account.email) + '.'); form.insertBefore(who, form.firstChild);
+    } else {
+      form.name.closest('label').style.display = form.email.closest('label').style.display = 'none';
+      form.querySelector('.cw-go').firstChild.textContent = 'Join free and send ';
+      var back = encodeURIComponent(location.pathname + location.search + (location.search ? '&' : '?') + 'chat=1');
+      form.querySelector('.cw-note').innerHTML = 'A free account keeps your chats, offers and orders in one place. Already have one? <a href="/login?next=' + back + '">Sign in</a>. ' +
+        'Prefer email? Use our <a href="/contact">contact form</a>.';
+    }
     form.addEventListener('submit', function (e) { e.preventDefault(); start(form); });
     var avImg = panel.querySelector('.cw-av img'); avImg.addEventListener('error', function () { avImg.remove(); }); // initials stay if the photo fails
     panel.querySelector('.cw-x').addEventListener('click', close);
@@ -67,6 +87,14 @@
 
   function start(form) {
     var err = form.querySelector('.cw-err'), go = form.querySelector('.cw-go');
+    if (!account) {
+      var msg = form.message.value.trim();
+      if (!msg) { err.textContent = 'Please type a message.'; form.message.focus(); return; }
+      pending.set({ message: msg.slice(0, 5000), page: location.pathname, at: Date.now() });
+      var back = location.pathname + location.search + (location.search ? '&' : '?') + 'chat=1';
+      location.href = '/signup?next=' + encodeURIComponent(back);
+      return;
+    }
     var name = form.name.value.trim(), email = form.email.value.trim(), message = form.message.value.trim();
     err.textContent = '';
     if (!name) { err.textContent = 'Please tell us your name.'; form.name.focus(); return; }
@@ -260,12 +288,31 @@
   document.addEventListener('click', function (e) {
     var a = e.target && e.target.closest ? e.target.closest('[data-chat-open]') : null;
     if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button > 0) return;
-    e.preventDefault(); open();
+    e.preventDefault();
+    var pre = a.getAttribute('data-chat-msg'); // e.g. "Ask for a quote" starts the message for them
+    if (pre) loadUi().then(function () { if (!panel) build(); var t = state.token ? panel.querySelector('.cw-composer textarea') : panel.querySelector('.cw-form textarea'); open(); if (t && !t.value) { t.value = pre; setTimeout(function () { t.focus(); t.setSelectionRange(t.value.length, t.value.length); }, 60); } });
+    else open();
   });
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') { if (isOpen && thread) load(false); else peek(); } });
   window.CSWidget = { open: open, close: close };
-  if (/[?&]chat=1\b/.test(location.search)) {
-    try { var u = new URL(location.href); u.searchParams.delete('chat'); history.replaceState(null, '', u.pathname + u.search + u.hash); } catch (e) {}
-    open();
-  } else startPeek();
+  var wantOpen = /[?&]chat=1\b/.test(location.search);
+  if (wantOpen) { try { var u = new URL(location.href); u.searchParams.delete('chat'); history.replaceState(null, '', u.pathname + u.search + u.hash); } catch (e) {} }
+  accountReady.then(function () {
+    var p = pending.get();
+    if (p && (Date.now() - (p.at || 0) > 86400000)) { pending.set(null); p = null; } // kept for a day at most
+    if (p && account) {
+      pending.set(null);
+      if (state.token) { // an earlier chat on this device: continue it, with the message ready to send
+        loadUi().then(function () { open(); var t = panel && panel.querySelector('.cw-composer textarea'); if (t) { t.value = p.message; t.focus(); } });
+        return;
+      }
+      loadUi().then(function () {
+        if (!panel) build();
+        var f = panel.querySelector('.cw-form'); f.message.value = p.message;
+        open(); start(f);
+      });
+      return;
+    }
+    if (wantOpen) open(); else startPeek();
+  });
 })();

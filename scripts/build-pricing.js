@@ -6,6 +6,7 @@
 // Layout (head, header, footer, scripts) comes from services.html. Run before apply-redesign.js.
 const fs = require('fs');
 const path = require('path');
+const { transform: accountNav } = require('./apply-account-nav.js'); // account header, Order now and custom offer buttons
 
 const ROOT = path.resolve(__dirname, '..');
 const SITE = 'https://cleverstack.dev';
@@ -91,5 +92,5 @@ h = h.replace(/<a href="services\.html" class="active" data-i18n="nav\.services"
 h = h.replace(/<a href="pricing\.html" data-i18n="nav\.pricing">/, '<a href="pricing.html" class="active" data-i18n="nav.pricing">');
 set(/<main id="main">[\s\S]*<\/main>/, main, 'main');
 h = h.replace(/<body([^>]*)class="([^"]*)"/, (m, a, c) => `<body${a}class="${c.replace(/\bservices-page\b/, 'pricing-page')}"`);
-fs.writeFileSync(path.join(ROOT, 'pricing.html'), h);
+fs.writeFileSync(path.join(ROOT, 'pricing.html'), accountNav('pricing.html', h));
 console.log('pricing.html:', offers.length, 'packages,', start.split('class="sp-row"').length - 1, 'starting prices');

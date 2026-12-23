@@ -90,6 +90,14 @@ Not built yet. When you are ready, sign up at https://developer.apple.com/progra
 - **/buyer-protection:** DRAFT policy. It must be approved and checked against the Terms (50% non-refundable deposit) before going live.
 - **How the header knows:** a `cs_in=1` cookie (readable, holds nothing secret) is set at sign-in and cleared at sign-out, so visitors who never sign in cost no request. The real session stays in the HttpOnly `cs_client` cookie.
 
+## Chat, leads and client emails (added 23 Dec)
+
+- **Chat needs an account.** Signed-in clients chat straight away (no name or email to type). Visitors type their message, join (or sign in), and the message is sent the moment they are in. The contact form stays for anyone who cannot use chat.
+- **Order now / Get a custom offer:** "Get a fixed quote" buttons on service pages order the matching package (by the "From $..." price), open the package picker (pricing and country pages), or, for services priced per project, open the chat with "I would like a custom offer for ..." started.
+- **Every sign-up is a lead:** saved in CRM Leads and Clients & Contacts (source "account sign-up") and emailed to the owner. The CRM has an Orders tab (the team Orders page), which now also lists client accounts with an "Offer" shortcut.
+- **Lifecycle emails** (`lib/lifecycle.js`, daily job): order reminders (offer waiting, unpaid when card payments are on, requirements, delivery to review, review request) and tips (welcome tips, two no-order nudges, a 30-day check-in). Each goes once; at most 40 a day (Resend free plan is 100 a day). Tips respect the sign-up opt-out, the Settings switch, unsubscribes and bounces. Every email is in the CRM Email Log as `client_...`.
+- **Platform updates:** send them as a CRM email campaign; account holders are CRM contacts.
+
 ## Before going live
 
 - [ ] Look through every page on the preview link.

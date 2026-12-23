@@ -13,6 +13,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const { transform: accountNav } = require('./apply-account-nav.js'); // account header, Order now and custom offer buttons
 
 const ROOT = path.resolve(__dirname, '..');
 const SITE = 'https://cleverstack.dev';
@@ -350,7 +351,7 @@ validate();
 const tpl = fs.readFileSync(path.join(ROOT, 'web-development-usa.html'), 'utf8');
 for (const p of PAGES) {
   const html = render(tpl, p);
-  fs.writeFileSync(path.join(ROOT, p.slug + '.html'), html);
+  fs.writeFileSync(path.join(ROOT, p.slug + '.html'), accountNav(p.slug + '.html', html));
   const m = html.match(/<main[\s\S]*<\/main>/)[0];
   console.log(p.slug + '.html', words(m), 'words');
 }

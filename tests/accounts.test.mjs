@@ -334,3 +334,60 @@ test('buyer protection is published: no draft note, linked from the Terms and ev
   assert.match(read('terms.html'), /href="\/buyer-protection"/);
   for (const p of ['index.html', 'about.html', 'blog/seo-tips-2026.html']) assert.match(read(p), /<a href="\/buyer-protection" data-i18n="footer\.link_buyer">Buyer Protection<\/a>/, p);
 });
+
+test('every sign-up is a CRM lead; tips can be switched off at sign-up or in Settings', async () => {
+  const email = fresh();
+  const r = await post({ op: 'signup', email, password: 'Correct-horse-1', name: 'Nia Lead', company: 'Nia Co', country: 'Canada', no_marketing: true });
+  assert.equal(r.code, 200); assert.equal(r.body.user.marketing, false);
+  const db = getClient();
+  const sub = (await db.execute({ sql: "SELECT source, company FROM submissions WHERE email = ? ORDER BY id DESC LIMIT 1", args: [email] })).rows[0];
+  assert.equal(sub.source, 'account sign-up'); assert.equal(sub.company, 'Nia Co');
+  assert.ok((await db.execute({ sql: 'SELECT id FROM contacts WHERE lower(email) = ?', args: [email] })).rows.length, 'in Clients & Contacts');
+  const c = cookieFrom(r);
+  assert.equal((await post({ op: 'prefs', marketing: true }, c)).body.user.marketing, true);
+  const admin = (await import('../api/admin.js')).default;
+  const { ADMIN } = await import('./helpers.mjs');
+  const list = await call(admin, { url: '/api/admin?view=accounts&q=' + encodeURIComponent(email), headers: ADMIN });
+  assert.equal(list.body.accounts.length, 1); assert.equal(list.body.accounts[0].company, 'Nia Co');
+});
+
+test('lifecycle emails: order reminders once each, tips only when allowed, never to unsubscribed people', async () => {
+  const { runLifecycle } = await import('../lib/lifecycle.js');
+  const db = getClient();
+  const sentTo = [];
+  const send = async (m) => { sentTo.push([m.to, m.subject]); return { ok: true }; };
+  await runLifecycle({ send, max: 500 }); sentTo.length = 0; // clear what earlier tests left due
+  const email = fresh();
+  const c = cookieFrom(await post({ op: 'signup', email, password: 'Correct-horse-1', name: 'Oli' }));
+  const o = (await post({ op: 'order_package', package: 'starter' }, c)).body.order;
+  await A.markOrderPaid({ invoice: o.number, amount_minor: 49900, currency: 'USD', reference: 'CS-LC' + n });
+  await db.execute({ sql: "UPDATE orders SET paid_at = datetime('now', '-2 days') WHERE id = ?", args: [o.id] });
+  await db.execute({ sql: "UPDATE client_users SET created_at = datetime('now', '-2 days') WHERE email = ?", args: [email] });
+  await runLifecycle({ send });
+  const mine = sentTo.filter(([to]) => to === email).map(([, s]) => s);
+  assert.ok(mine.some((s) => /requirements/.test(s)), 'requirements reminder');
+  assert.ok(mine.some((s) => /get the best/.test(s)), 'welcome tips');
+  assert.ok(!mine.some((s) => /packages|Fixed-price/.test(s)), 'no "pick a package" for someone who ordered');
+  sentTo.length = 0; await runLifecycle({ send });
+  assert.equal(sentTo.filter(([to]) => to === email).length, 0, 'each email once');
+  // tips off, or unsubscribed: no marketing
+  const e2 = fresh(), e3 = fresh();
+  await post({ op: 'signup', email: e2, password: 'Correct-horse-1', name: 'Pat', no_marketing: true });
+  await post({ op: 'signup', email: e3, password: 'Correct-horse-1', name: 'Quin' });
+  await db.execute({ sql: "UPDATE client_users SET created_at = datetime('now', '-4 days') WHERE email IN (?, ?)", args: [e2, e3] });
+  await db.execute({ sql: "UPDATE contacts SET unsubscribed_at = datetime('now') WHERE lower(email) = ?", args: [e3] });
+  sentTo.length = 0; await runLifecycle({ send });
+  assert.equal(sentTo.filter(([to]) => to === e2 || to === e3).length, 0);
+  const log = (await db.execute({ sql: "SELECT type FROM email_log WHERE to_email = ? AND type LIKE 'client_%'", args: [email] })).rows.map((r) => r.type);
+  assert.ok(log.includes('client_req_1'), 'shown in the CRM Email Log');
+});
+
+test('service pages lead to ordering or a custom offer instead of the calendar', () => {
+  const read = (p) => fs.readFileSync(new URL('../' + p, import.meta.url), 'utf8');
+  assert.match(read('hire-frontend-developers.html'), /<a href="\/account\?order=starter" class="btn btn-primary" data-i18n="cta\.order_now">Order now/);
+  assert.match(read('n8n-automation.html'), /data-chat-open data-chat-msg="Hi, I would like a custom offer for n8n automation\. " data-i18n="cta\.custom_offer">Get a custom offer/);
+  assert.match(read('pricing.html'), /<a href="\/account#new" class="btn btn-primary" data-i18n="cta\.order_now">Order now/);
+  for (const p of ['index.html', 'hire-frontend-developers.html', 'shopify-development.html', 'web-development-uk.html']) assert.doesNotMatch(read(p), />Get a fixed quote</, p);
+  assert.match(read('account.html'), /data-chat-open>tell us about something custom/);
+  assert.match(read('account.html'), /data-chat-msg="Hi, I would like a quote for ">Ask for a quote/);
+});

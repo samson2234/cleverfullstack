@@ -29,12 +29,17 @@ const PLAN_KEYS = [['Starter Website', 'starter'], ['Business Website', 'busines
 const MOBILE = /<a href="https:\/\/calendly\.com\/henryygeorge25\/30min" target="_blank" rel="noopener" class="cta-book" data-i18n="mobile\.book">Book a Free Call<\/a>/;
 const MOBILE_NEW = '<a href="/signup" class="cta-book" data-acct-mjoin data-i18n="mobile.join">Join free</a>';
 
-let n = 0;
-for (const file of walk(ROOT, [])) {
-  const rel = path.relative(ROOT, file).replace(/\\/g, '/');
-  if (SKIP.has(rel)) continue;
-  let h = fs.readFileSync(file, 'utf8');
-  const before = h;
+const QUOTE = /<a href="https:\/\/calendly\.com\/henryygeorge25\/30min" class="btn (btn-primary|btn-ghost)" target="_blank" rel="noopener">Get a fixed quote(?: <span class="btn-arrow">(&#8594;|&rarr;)<\/span>)?<\/a>/g;
+const PRICE_KEYS = [['$499', 'starter'], ['$999', 'business'], ['$1,749', 'ecommerce'], ['$3,000', 'webapp'], ['$549', 'seo'], ['$799', 'redesign']];
+const QUOTE_LOG = [], QUOTE_CTX = [];
+const CUSTOM = { 'ai-seo-aeo-geo-services.html': 'AI search optimisation (AEO and GEO)', 'desktop-app-development.html': 'a desktop app', 'lovable-bolt-app-fixes.html': 'fixing my Lovable or Bolt app',
+  'multi-vendor-marketplace-development.html': 'a multi-vendor marketplace', 'n8n-automation.html': 'n8n automation', 'plugin-extension-development.html': 'a plugin or browser extension', 'zoho-crm-automation.html': 'Zoho CRM automation' };
+const PICKER = /^(pricing|web-development-[a-z]+)\.html$/;
+
+// one page's account changes (header, buttons, hero). build-landing.js and build-pricing.js use it too, so their output
+// already matches and "npm run landing" on its own changes nothing.
+function transform(rel, h) {
+  if (SKIP.has(rel)) return h;
   const hs = h.indexOf('<header class="site-header"'), he = h.indexOf('</header>', hs);
   if (hs >= 0 && he > hs) {
     let head = h.slice(hs, he);
@@ -55,7 +60,45 @@ for (const file of walk(ROOT, [])) {
   }
   // the phone sticky bar does the header's job on small screens: Join instead of the calendar
   h = h.replace(MOBILE, MOBILE_NEW);
+  // "Get a fixed quote" (to the calendar) becomes "Order now": the package whose price appears just before the button,
+  // or the package picker when the page shows none. Calls can still be booked from the page's other sections.
+  h = h.replace(QUOTE, (m, cls, arrow, at) => {
+    const after = (arrow ? ' <span class="btn-arrow">' + arrow + '</span>' : '') + '</a>';
+    // services priced per project: the chat opens with the request started, and the team sends an offer to accept and pay
+    if (CUSTOM[rel]) { QUOTE_LOG.push(rel + ' -> custom offer'); QUOTE_CTX.push(CUSTOM[rel]);
+      return '<a href="/contact?chat=1" class="btn ' + cls + '" data-chat-open data-chat-msg="Hi, I would like a custom offer for ' + CUSTOM[rel] + '. " data-i18n="cta.custom_offer">Get a custom offer' + after; }
+    if (PICKER.test(rel)) { QUOTE_LOG.push(rel + ' -> picker'); QUOTE_CTX.push('several packages');
+      return '<a href="/account#new" class="btn ' + cls + '" data-i18n="cta.order_now">Order now' + after; }
+    const before = h.slice(Math.max(0, at - 2500), at);
+    // the headline price ("From $499") decides; a bare price only counts when there is no headline one
+    let key = '', pos = -1;
+    const froms = [...before.matchAll(/From (\$[\d,]+)/g)];
+    if (froms.length) key = (PRICE_KEYS.find(([p]) => p === froms[froms.length - 1][1]) || [])[1] || '';
+    else for (const [price, k] of PRICE_KEYS) { const i = before.lastIndexOf(price); if (i > pos) { pos = i; key = k; } }
+    QUOTE_CTX.push(rel + ' | ' + (froms.length ? froms[froms.length - 1][0] : 'no From') + ' | ' + before.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').slice(-140));
+    QUOTE_LOG.push(rel + ' -> ' + (key || 'picker'));
+    return '<a href="/account' + (key ? '?order=' + key : '#new') + '" class="btn ' + cls + '" data-i18n="cta.order_now">Order now' + (arrow ? ' <span class="btn-arrow">' + arrow + '</span>' : '') + '</a>';
+  });
+  // UK page cards (prices in pounds): websites (two packages) -> picker, stores, web apps, SEO
+  if (rel === 'web-development-uk.html') {
+    const UK = ['#new', '?order=ecommerce', '?order=webapp', '?order=seo'];
+    let k = 0;
+    h = h.replace(/<a href="https:\/\/calendly\.com\/henryygeorge25\/30min" class="card-link" target="_blank" rel="noopener">Get Started &#10132;<\/a>/g, () => '<a href="/account' + (UK[k++] || '#new') + '" class="card-link">Get Started &#10132;</a>');
+    if (k && k !== 4) throw new Error('web-development-uk.html: expected 4 package cards, found ' + k);
+  }
   if (rel === 'index.html' && HERO.test(h) && !h.includes('data-i18n="hero.cta_join"')) h = h.replace(HERO, HERO_NEW);
-  if (h !== before) { fs.writeFileSync(file, h); n++; }
+  return h;
 }
-console.log('apply-account-nav: updated ' + n + ' pages');
+module.exports = { transform };
+
+if (require.main === module) {
+  let n = 0;
+  for (const file of walk(ROOT, [])) {
+    const rel = path.relative(ROOT, file).replace(/\\/g, '/');
+    const before = fs.readFileSync(file, 'utf8');
+    const h = transform(rel, before);
+    if (h !== before) { fs.writeFileSync(file, h); n++; }
+  }
+if (process.argv.includes('--show')) console.log(QUOTE_LOG.map((l, i) => l + '\n    ' + QUOTE_CTX[i]).join('\n'));
+  console.log('apply-account-nav: updated ' + n + ' pages');
+}

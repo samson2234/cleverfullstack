@@ -16,6 +16,7 @@ import { sendWeeklyReport, sendMonthlyLeadsReport } from '../lib/analytics-repor
 import { withMonitor, reportError } from '../lib/monitor.js';
 import { runDue } from '../lib/campaigns.js';
 import { autoCompleteOrders } from '../lib/accounts.js';
+import { runLifecycle } from '../lib/lifecycle.js';
 
 function authorised(req) {
   const secret = process.env.CRON_SECRET;
@@ -46,6 +47,8 @@ async function daily(res) {
     try { campaigns = await runDue(30000); } catch (err) { await reportError(err, { where: 'cron: email campaigns' }); campaigns = { ok: false }; }
     let orders;
     try { orders = { completed: await autoCompleteOrders() }; } catch (err) { await reportError(err, { where: 'cron: auto-complete orders' }); orders = { ok: false }; }
+    // client reminders, tips and offers (lib/lifecycle.js), after the auto-complete so today's completions are included
+    try { orders.emails = await runLifecycle(); } catch (err) { await reportError(err, { where: 'cron: client lifecycle emails' }); orders.emails = { ok: false }; }
     return res.status(200).json({ ok: true, checkedDays, monthly, campaigns, orders });
   } catch (err) {
     await reportError(err, { where: 'cron: daily job' });
