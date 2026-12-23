@@ -22,6 +22,8 @@ const KEEP = [
   ['Buyer protection', 'You pay into your order. Cancel before work starts and you get a full refund, and if something goes wrong our Resolution Centre helps you fix it.']
 ];
 const MORE = [
+  ['A free 30-minute consultation first', 'Every package starts with a free call. Tell us about your project, ask anything, and only order when you are sure it is right for you.'],
+  ['More in every package', 'Free fixes after delivery (7, 14 or 30 days depending on the package), priority replies, a handover call and full ownership of the files, on top of what the package lists.'],
   ['One accountable team, not one freelancer', 'Design, frontend, backend and SEO under one roof. If one person is away, your project keeps moving, and you never have to hire and manage four different people.'],
   ['No service fee at checkout', 'The package price is the price you pay. Freelance marketplaces add a buyer service fee on top of the price when you check out.'],
   ['Talk to the people building it', 'Chat in your account, by email or on a video call. Share links, files and your own tools freely, with no platform rules about what you may send.'],
@@ -39,7 +41,7 @@ const ROWS = [
   ['Buyer protection', 'Yes', 'Yes']
 ];
 const STEPS = [
-  ['Pick a package', 'Choose Basic, Standard or Premium on any service page, or ask us for a custom offer.'],
+  ['Talk to us, then pick a package', 'Book your free 30-minute consultation, then choose Basic, Standard or Premium, or ask us for a custom offer.'],
   ['Pay into your order', 'Your money is protected. Cancel before work starts and you get it all back.'],
   ['Answer 3 quick questions', 'Your goal, the details of the job and your files. Then the work starts.'],
   ['Track it to the finish', 'See progress, get your delivery, ask for revisions, then approve.']

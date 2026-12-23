@@ -59,6 +59,20 @@ function transform(rel, h) {
       return '<a href="/account?order=' + best + '" class="btn btn-primary btn-block" data-i18n="services.pricing.cta">Get Started</a>';
     });
   }
+  // more value on every pricing card: the free consultation first, the extras last (same lists as lib/package-seed.js)
+  if (rel === 'pricing.html' || rel === 'services.html') {
+    const SPK = require('../lib/service-packages.cjs');
+    const seedText = fs.readFileSync(path.join(__dirname, '..', 'lib', 'package-seed.js'), 'utf8');
+    const SEED = JSON.parse(seedText.slice(seedText.indexOf('{', seedText.indexOf('export default'))).replace(/;\s*$/, ''));
+    h = h.replace(/(<div class="pricing-card[^"]*">[\s\S]*?<ul>)([\s\S]*?)(<\/ul><a href="\/account\?order=([a-z0-9-]+)")/g, (m, a, items, b, key) => {
+      const p = SEED[key];
+      if (!p || items.includes(SPK.CONSULT)) return m;
+      const known = new Set(Object.values(SPK.EXTRAS).flatMap((k) => Object.values(k).flat()));
+      const extras = p.features.filter((f) => known.has(f));
+      const li = (t) => '<li>' + t.replace(/&/g, '&amp;') + '</li>';
+      return a + li(SPK.CONSULT) + items + extras.map(li).join('') + b;
+    });
+  }
   // the phone sticky bar does the header's job on small screens: Join instead of the calendar
   h = h.replace(MOBILE, MOBILE_NEW);
   // "Get a fixed quote" (to the calendar) becomes "Order now": the package whose price appears just before the button,

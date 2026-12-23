@@ -21,7 +21,8 @@ const GROUP = {
   'shopify-development': 'web', 'wordpress-woocommerce-development': 'web', 'website-redesign': 'web', 'landing-page-design': 'web', 'seo-speed-optimization': 'web',
   'react-nextjs-development': 'apps', 'saas-mvp-development': 'apps', 'multi-vendor-marketplace-development': 'apps', 'mobile-app-development': 'apps',
   'desktop-app-development': 'apps', 'plugin-extension-development': 'apps', 'lovable-bolt-app-fixes': 'apps',
-  'zoho-crm-automation': 'auto', 'n8n-automation': 'auto', 'ai-seo-aeo-geo-services': 'web'
+  'zoho-crm-automation': 'auto', 'n8n-automation': 'auto', 'ai-seo-aeo-geo-services': 'web',
+  'ai-integration-developers': 'auto', 'chatbot-development': 'auto', 'machine-learning-engineers': 'auto', 'ai-developers': 'auto', 'ai-consulting': 'auto'
 };
 const ICON_OF = {
   'shopify-development': 'bag', 'wordpress-woocommerce-development': 'layout', 'website-redesign': 'brush', 'landing-page-design': 'cursor', 'seo-speed-optimization': 'gauge',
@@ -29,7 +30,8 @@ const ICON_OF = {
   'desktop-app-development': 'monitor', 'plugin-extension-development': 'plug', 'lovable-bolt-app-fixes': 'wrench', 'zoho-crm-automation': 'flow', 'n8n-automation': 'zap',
   'hire-full-stack-developers': 'layers', 'hire-frontend-developers': 'code', 'hire-backend-developers': 'server', 'hire-claude-code-developers': 'spark',
   'dental-clinic-websites': 'heart', 'law-firm-websites': 'scale', 'real-estate-websites': 'home', 'restaurant-websites': 'fork', 'saas-startup-websites': 'rocket',
-  'ecommerce-websites': 'cart', 'cleaning-company-websites': 'spark', 'coaching-websites': 'compass', 'translation-services': 'lang', 'ai-seo-aeo-geo-services': 'spark'
+  'ecommerce-websites': 'cart', 'cleaning-company-websites': 'spark', 'coaching-websites': 'compass', 'translation-services': 'lang', 'ai-seo-aeo-geo-services': 'spark',
+  'ai-integration-developers': 'plug', 'chatbot-development': 'chat', 'machine-learning-engineers': 'brain', 'ai-developers': 'spark', 'ai-consulting': 'bulb'
 };
 const ICONS = {
   bag: '<path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/>',
@@ -58,6 +60,10 @@ const ICONS = {
   compass: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
   lang: '<path d="M4 5h8M8 3v2M5 9c1.5 3 4 5 7 6M11 5c-1 4-4 8-7 10M13 21l4-9 4 9M14.5 18h5"/>',
   globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+  chat: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/>',
+  brain: '<path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 3 3h1V4z"/><path d="M15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-3 3h-1V4z"/>',
+  bulb: '<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/>',
+  heartok: '<path d="M20 6L9 17l-5-5"/>',
   chev: '<path d="M6 9l6 6 6-6"/>',
   lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'
 };
@@ -93,6 +99,14 @@ const MEGA = '<!--mega--><button type="button" class="mega-toggle" aria-expanded
   '<div class="where"><a href="/enterprise">Enterprise</a><a href="/tech-stack">Tech stack</a><a href="/pricing">See pricing</a><a class="all" href="/services">All services &#8594;</a></div></div></div><!--/mega-->';
 
 // ---------- homepage blocks ----------
+const WHY = [
+  ['One accountable team', 'Design, frontend, backend and SEO under one roof'],
+  ['Free 30-minute consultation', 'Talk to us before you pay anything'],
+  ['No fee at checkout', 'The package price is what you pay'],
+  ['Your money is protected', 'Cancel before work starts for a full refund'],
+  ['You own everything', 'Code, designs and files are yours once paid'],
+  ['Free fixes after delivery', 'Up to 30 days, depending on the package']
+];
 // Upwork style: a row of categories with round icons, then a card for every service in that category. Built from
 // landing-src, so a new service page appears here by itself as the team grows.
 function directory() {
@@ -105,14 +119,18 @@ function directory() {
     ['dir-hire', 'Hire Developers', 'code', 'A senior developer on your project, at a fixed price per sprint.', G.hire],
     ['dir-ind', 'By Industry', 'compass', 'Websites built around how your industry wins customers.', G.ind],
     ['dir-lang', 'Translation', 'lang', 'Game, software and subtitle translation.', G.lang],
-    ['dir-reg', 'Where We Work', 'globe', 'Wherever your business is, we work with you remotely, at times that suit your time zone.', REGIONS]
+    ['dir-reg', 'Where We Work', 'globe', 'Wherever your business is, we work with you remotely, at times that suit your time zone.',
+      [...REGIONS, { href: '/contact?chat=1', name: 'Every other country in the world', price: 'Remote, your time zone', icon: 'globe', chat: true }]],
+    // reasons to choose us, short; the full list is on /why-cleverstack
+    ['dir-why', 'Why Choose Us', 'heartok', 'The ease of a marketplace with the care of a real team. Read every reason on our Why CleverStack page.', WHY.map(([name, price]) => ({ href: '/why-cleverstack', name, price, icon: 'heartok', why: true }))]
   ].filter((t) => t[4].length);
-  const card = (e) => `<a class="dir-card" href="${e.href}">${icon(e.icon)}<b>${esc(e.name)}</b><span class="dir-foot"><small>${esc(e.price)}</small>${e.tiers ? '<small class="dir-n">3 packages</small>' : ''}</span></a>`;
+  const card = (e) => `<a class="dir-card${e.why ? ' why' : ''}" href="${e.href}"${e.chat ? ' data-chat-open data-chat-msg="Hi, we are based in " ' : ''}>${icon(e.icon)}<b>${esc(e.name)}</b>` +
+    `<span class="dir-foot"><small>${esc(e.price)}</small>${e.tiers ? '<small class="dir-n">3 packages</small>' : ''}</span></a>`;
   return '<!--svc-directory--><div class="dir dir2 reveal"><div class="dir-tabs" role="tablist" aria-label="Browse services by category">' +
     tabs.map(([id, label, ic, note], i) => `<button type="button" role="tab" id="${id}-tab" aria-controls="${id}" aria-selected="${i ? 'false' : 'true'}" tabindex="${i ? -1 : 0}" data-note="${esc(note)}">${icon(ic)}<span>${esc(label)}</span></button>`).join('') +
     `</div><p class="dir-note">${esc(tabs[0][3])}</p>` +
     tabs.map(([id, , , , list], i) => `<div class="dir-grid" id="${id}" role="tabpanel" aria-labelledby="${id}-tab"${i ? ' hidden' : ''}>${list.map(card).join('')}</div>`).join('') +
-    '<p class="dir-more"><a href="/services" class="card-link">See every service &#8594;</a> <a href="/why-cleverstack" class="card-link">Why clients choose CleverStack &#8594;</a></p></div><!--/svc-directory-->';
+    '<p class="dir-more"><a href="/services" class="card-link">See every service &#8594;</a> <a href="/why-cleverstack" class="card-link">Read every reason to choose CleverStack &#8594;</a> <a href="/contact?chat=1" class="card-link" data-chat-open data-chat-msg="Hi, I would like a custom package for ">Not listed? Chat with us for a custom package &#8594;</a></p></div><!--/svc-directory-->';
 }
 
 // three packages for the homepage, read from the cards on /services so prices never drift
@@ -227,6 +245,7 @@ for (const rel of files()) {
     if (!n.includes('data-i18n="nav.pricing"')) n = n.replace(/<!--\/mega--><\/div>/, `<!--/mega--></div> <a href="${up}pricing.html"${rel === 'pricing.html' ? ' class="active"' : ''} data-i18n="nav.pricing">Pricing</a>`);
     // Why CleverStack, right after Pricing: the page that explains why to stay with us rather than a marketplace
     if (!n.includes('data-i18n="nav.why"')) n = n.replace(/(<a [^>]*data-i18n="nav\.pricing">[^<]*<\/a>)/, `$1 <a href="${up}why-cleverstack.html"${rel === 'why-cleverstack.html' ? ' class="active"' : ''} data-i18n="nav.why">Why CleverStack</a>`);
+    if (rel === 'why-cleverstack.html') n = n.replace(/<a href="why-cleverstack\.html" data-i18n="nav\.why">/, '<a href="why-cleverstack.html" class="active" data-i18n="nav.why">');
     return n;
   });
   // in <head> (it is deferred): keeps clear of the tags other scripts manage before </body>

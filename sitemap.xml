@@ -26,6 +26,24 @@
     <image:image><image:loc>https://cleverstack.dev/images/about-us.webp</image:loc></image:image>
   </url>
   <url>
+    <loc>https://cleverstack.dev/ai-consulting</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://cleverstack.dev/images/portfolio-meloforge.webp</image:loc></image:image>
+    <image:image><image:loc>https://cleverstack.dev/images/portfolio/fv-4fbc79f2-1200.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://cleverstack.dev/ai-developers</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://cleverstack.dev/images/portfolio-meloforge.webp</image:loc></image:image>
+    <image:image><image:loc>https://cleverstack.dev/images/portfolio/fv-4fbc79f2-1200.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://cleverstack.dev/ai-integration-developers</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://cleverstack.dev/images/portfolio-meloforge.webp</image:loc></image:image>
+    <image:image><image:loc>https://cleverstack.dev/images/portfolio/fv-4fbc79f2-1200.webp</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://cleverstack.dev/ai-seo-aeo-geo-services</loc>
     <lastmod>2026-12-23</lastmod>
   </url>
@@ -35,6 +53,12 @@
     <image:image><image:loc>https://cleverstack.dev/images/portfolio/lumea-glow-800.webp</image:loc></image:image>
     <image:image><image:loc>https://cleverstack.dev/images/portfolio/ab-clean-800.webp</image:loc></image:image>
     <image:image><image:loc>https://cleverstack.dev/images/portfolio/fytrhub-800.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://cleverstack.dev/chatbot-development</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://cleverstack.dev/images/portfolio-meloforge.webp</image:loc></image:image>
+    <image:image><image:loc>https://cleverstack.dev/images/portfolio/fv-4fbc79f2-1200.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://cleverstack.dev/cleaning-company-websites</loc>
@@ -107,6 +131,12 @@
   <url>
     <loc>https://cleverstack.dev/lovable-bolt-app-fixes</loc>
     <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://cleverstack.dev/machine-learning-engineers</loc>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://cleverstack.dev/images/portfolio-meloforge.webp</image:loc></image:image>
+    <image:image><image:loc>https://cleverstack.dev/images/portfolio/fv-4fbc79f2-1200.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://cleverstack.dev/mobile-app-development</loc>

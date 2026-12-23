@@ -774,3 +774,6 @@ module.exports = [
     related: ['seo-speed-optimization', 'website-redesign', 'landing-page-design']
   }
 ];
+
+// AI services (24 Dec 2026), in their own file
+module.exports.push(...require('./ai.js'));
