@@ -310,3 +310,27 @@ test('pricing cards and the header lead to accounts, not the calendar', () => {
   }
   assert.match(fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8'), /data-i18n="hero\.cta_join"/);
 });
+
+test('while card payments are off: the order page knows, and the team can mark a bank transfer as paid', async () => {
+  assert.equal((await get('/api/account?op=config')).body.pay_ready, false, 'no gateway keys in tests');
+  const c = cookieFrom(await post({ op: 'signup', email: fresh(), password: 'Correct-horse-1', name: 'Max' }));
+  const o = (await post({ op: 'order_package', package: 'starter' }, c)).body.order;
+  assert.equal((await post({ op: 'order_pay', id: o.id }, c)).code, 503, 'Pay explains instead of failing');
+  const admin = (await import('../api/admin.js')).default;
+  const { ADMIN } = await import('./helpers.mjs');
+  const r = await call(admin, { method: 'POST', url: '/api/admin', body: { action: 'order_mark_paid', id: o.id, note: 'Bank transfer received' }, headers: ADMIN });
+  assert.equal(r.code, 200); assert.equal(r.body.order.status, 'requirements'); assert.ok(r.body.order.due_at);
+  assert.equal((await call(admin, { method: 'POST', url: '/api/admin', body: { action: 'order_mark_paid', id: o.id }, headers: ADMIN })).code, 400, 'once only');
+  const n = (await get('/api/account?op=notifications', c)).body.notifications;
+  assert.match(n[0].title, /Payment received/);
+  const { can } = await import('../lib/staff.js');
+  assert.equal(can('sales', { kind: 'action', action: 'order_mark_paid' }), false);
+});
+
+test('buyer protection is published: no draft note, linked from the Terms and every footer', () => {
+  const read = (p) => fs.readFileSync(new URL('../' + p, import.meta.url), 'utf8');
+  assert.doesNotMatch(read('buyer-protection.html'), /Draft for the owner/);
+  assert.doesNotMatch(read('terms.html'), /non-refundable deposit/);
+  assert.match(read('terms.html'), /href="\/buyer-protection"/);
+  for (const p of ['index.html', 'about.html', 'blog/seo-tips-2026.html']) assert.match(read(p), /<a href="\/buyer-protection" data-i18n="footer\.link_buyer">Buyer Protection<\/a>/, p);
+});

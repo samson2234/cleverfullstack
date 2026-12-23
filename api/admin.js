@@ -82,7 +82,7 @@ import { can, login as staffLogin, ownerLogin, userForToken, logout as staffLogo
 import { sendWeeklyReport, sendMonthlyLeadsReport } from '../lib/analytics-report.js';
 import crypto from 'node:crypto';
 import { withMonitor, reportError } from '../lib/monitor.js';
-import { listOrders, getOrder, orderEvents, createOffer, transition as orderTransition, addStaffNote, declineCancellation, notifyEmail, STATUSES as ORDER_STATUSES } from '../lib/accounts.js';
+import { listOrders, getOrder, orderEvents, createOffer, transition as orderTransition, addStaffNote, declineCancellation, notifyEmail, markPaidManually, STATUSES as ORDER_STATUSES } from '../lib/accounts.js';
 import { esc as escHtml, emailShell } from '../lib/email.js';
 
 // Failed-login lockout: after MAX_FAILS wrong passwords from an IP, the IP is
@@ -587,6 +587,12 @@ async function handler(req, res) {
           const r = await orderTransition(parseInt(body.id), action.slice(6), { who: 'staff', staffName: me.name || 'CleverStack', note: body.note });
           if (r.error) return res.status(400).json({ error: r.error });
           const mail = await emailOrderUpdate(r.order, { deliver: 'Your delivery is ready', start: 'Work on your order has started', cancel: 'Your order was cancelled' }[action.slice(6)], body.note);
+          return res.status(200).json({ order: r.order, emailed: mail.sent });
+        }
+        if (action === 'order_mark_paid') {
+          const r = await markPaidManually(parseInt(body.id), me.name || 'CleverStack', body.note);
+          if (r.error) return res.status(400).json({ error: r.error });
+          const mail = await emailOrderUpdate(r.order, 'Payment received, thank you', (body.note ? body.note + '\n\n' : '') + 'Next: open your order and tell us what you need, so we can start.');
           return res.status(200).json({ order: r.order, emailed: mail.sent });
         }
         if (action === 'refund_approve') {

@@ -21,7 +21,7 @@ export const config = { runtime: 'nodejs' };
 import crypto from 'node:crypto';
 import { getClient } from '../lib/db.js';
 import * as A from '../lib/accounts.js';
-import { createPayment, money } from '../lib/payments.js';
+import { createPayment, money, options as payOptions } from '../lib/payments.js';
 import { createConversation, linkFor } from '../lib/messages.js';
 import { sendResendEmail, ownerEmail, siteUrl, esc, emailShell } from '../lib/email.js';
 import { rateLimit } from '../lib/rate-limit.js';
@@ -142,7 +142,7 @@ async function handler(req, res) {
 
   if (req.method === 'GET') {
     const op = q.get('op');
-    if (op === 'config') return res.status(200).json({ google: googleOn(), packages: Object.entries(A.PACKAGES).map(([key, p]) => ({ key, name: p.name, amount: money(p.amount_minor, 'USD'), revisions: p.revisions, days: p.days })) });
+    if (op === 'config') return res.status(200).json({ google: googleOn(), pay_ready: payOptions().ready, packages: Object.entries(A.PACKAGES).map(([key, p]) => ({ key, name: p.name, amount: money(p.amount_minor, 'USD'), revisions: p.revisions, days: p.days })) });
     if (op === 'google') return googleStart(req, res, q);
     if (op === 'google_cb') return googleCallback(req, res, q);
     const user = await A.sessionUser(token);
