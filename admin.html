@@ -308,6 +308,7 @@
 <link rel="stylesheet" href="admin-inbox.css?v=d3c4e4e5">
 <link rel="stylesheet" href="admin-tools.css?v=b71a4fd5">
 <link rel="stylesheet" href="admin-campaigns.css?v=b13429ad">
+<link rel="stylesheet" href="admin-ax.css?v=cc4e841c">
 <link rel="stylesheet" href="admin-analytics.css?v=bd46682f">
 </head><body>
 <!-- LOGIN -->
@@ -348,7 +349,8 @@
       <div class="nav-group">Audience</div>
       <button class="tab" data-view="inbox" title="Inbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span class="tab-label">Inbox</span><span class="badge" id="inboxBadge" style="display:none;">0</span></button>
       <button class="tab" data-view="leads" title="Leads"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg><span class="tab-label">Leads</span><span class="badge" id="unreadBadge" style="display:none;">0</span></button>
-      <a class="tab" href="/admin-orders" title="Orders and client accounts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span class="tab-label">Orders</span></a>
+      <button class="tab" data-view="orders" title="Orders, calendar and client accounts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span class="tab-label">Orders</span></button>
+      <button class="tab" data-view="pricing" title="Pricing: packages and requirements"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><span class="tab-label">Pricing</span></button>
       <button class="tab" data-view="contacts" title="Clients & Contacts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span class="tab-label">Clients &amp; Contacts</span></button>
       <button class="tab" data-view="subscribers" title="Subscribers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span class="tab-label">Subscribers</span><span class="badge" id="subsBadge" style="display:none;">0</span></button>
       <div class="nav-group">Engagement</div>
@@ -382,6 +384,8 @@
     <div class="must-change" id="mustChange" style="display:none;">You are using a temporary password. <button class="btn-sm primary" type="button" onclick="document.querySelector('.tab[data-view=account]').click()">Choose your own</button></div>
     <div id="crmInstall" class="crm-install" hidden></div>
     <section class="view" id="view-inbox"></section>
+    <section class="view" id="view-orders"></section>
+    <section class="view" id="view-pricing"></section>
     <section class="view" id="view-campaigns"></section>
     <section class="view" id="view-utm"></section>
     <section class="view" id="view-abtests"></section>
@@ -771,7 +775,7 @@
   })();
 
   // ---------------- TABS ----------------
-  var tabs = document.querySelectorAll('.tab[data-view]'); // the Orders tab is a link to /admin-orders
+  var tabs = document.querySelectorAll('.tab[data-view]');
   tabs.forEach(function(tab){
     tab.addEventListener('click', function(){
       tabs.forEach(function(t){ t.classList.remove('active'); });
@@ -780,6 +784,11 @@
       document.querySelectorAll('.view').forEach(function(v){ v.classList.remove('active'); });
       $('view-' + name).classList.add('active');
       if (name === 'dashboard') loadDashboard();
+      // Orders and Pricing keep their place in the address, so a refresh or a link (/admin#orders-12) opens them
+      if (name === 'orders' || name === 'pricing') { if (location.hash.indexOf('#' + name) !== 0) history.replaceState(null, '', '#' + name); }
+      else if (/^#(orders|pricing)/.test(location.hash)) history.replaceState(null, '', location.pathname);
+      if (name === 'orders' && window.CSOrders) window.CSOrders.load();
+      if (name === 'pricing' && window.CSPricing) window.CSPricing.load();
       if (name === 'analytics' && window.CSAnalytics) {
         window.CSAnalytics.load();
         if (window.CSCampaigns) { var anEmail = document.createElement('div'); anEmail.id = 'anEmailPanel'; $('view-analytics').appendChild(anEmail); window.CSCampaigns.channelPanel(anEmail); }
@@ -1825,6 +1834,8 @@
     var campHash = /^#campaign-(\d+)$/.exec(location.hash);
     if (campHash && window.CSCampaigns) window.CSCampaigns.openReport(+campHash[1]);
     if (window.CSInbox) { window.CSInbox.pollBadge(); if (/^#inbox-\d+$/.test(location.hash)) { var it = document.querySelector('.tab[data-view="inbox"]'); if (it) it.click(); } }
+    var vh = /^#(orders|pricing)(-\d+)?$/.exec(location.hash);
+    if (vh) { var vt = document.querySelector('.tab[data-view="' + vh[1] + '"]'); if (vt) vt.click(); }
     loadDashboard();
   }
 
@@ -1841,6 +1852,8 @@
     var active = document.querySelector('.tab.active');
     var name = active ? active.getAttribute('data-view') : 'dashboard';
     if (name === 'dashboard') loadDashboard();
+      if (name === 'orders' && window.CSOrders) window.CSOrders.load();
+      if (name === 'pricing' && window.CSPricing) window.CSPricing.load();
       if (name === 'analytics' && window.CSAnalytics) window.CSAnalytics.load();
       if (window.CSTools) window.CSTools.load(name);
       if (name === 'inbox' && window.CSInbox) window.CSInbox.load();
@@ -1894,4 +1907,6 @@
 <script src="app-install.js?v=0aeda744" defer data-scope="/admin" data-app="the CRM app" data-slot="crmInstall" data-icon="/images/app/crm-192.png" data-pitch="Reply to website chats and leads from your phone."></script>
 <script src="admin-tools.js?v=77188b0b" defer></script>
 <script src="admin-campaigns.js?v=c2de671c" defer></script>
-<script src="admin-analytics.js?v=ccf5fe1b" defer></script></body></html>
+<script src="admin-analytics.js?v=ccf5fe1b" defer></script>
+<script src="admin-orders.js?v=3a7c1c60" defer></script>
+<script src="admin-pricing.js?v=5dc59e11" defer></script></body></html>

@@ -24,7 +24,7 @@ import { linkSubmissionToContact } from '../lib/contacts.js';
 import * as A from '../lib/accounts.js';
 import { createPayment, money, options as payOptions } from '../lib/payments.js';
 import { createConversation, linkFor, addMessage, getFile } from '../lib/messages.js';
-import { livePackages } from '../lib/packages.js';
+import { publicPackages } from '../lib/packages.js';
 import { sendResendEmail, ownerEmail, siteUrl, esc, emailShell } from '../lib/email.js';
 import { rateLimit } from '../lib/rate-limit.js';
 import { withMonitor, reportError } from '../lib/monitor.js';
@@ -83,7 +83,7 @@ async function newLead(u, how) {
   } catch (e) { console.error('sign-up lead not saved:', e.message); }
   await mail(ownerEmail(), 'New account: ' + (u.name || u.email), '<h2 style="margin:0 0 12px">New CleverStack account</h2><p><b>' + esc(u.name || '') + '</b> (' + esc(u.email) + ')' +
     (u.company ? ', ' + esc(u.company) : '') + (u.country ? ', ' + esc(u.country) : '') + ' signed up with ' + esc(how) + '.</p><p>They are in the CRM under Leads. Their orders and messages appear there as they start.</p>' +
-    button(siteUrl() + '/admin-orders', 'Open the team Orders page'));
+    button(siteUrl() + '/admin#orders', 'Open Orders in the CRM'));
 }
 
 // everything the order page shows, in one answer (actions return it too, so the page never waits for a second request)
@@ -120,7 +120,7 @@ async function history(user) {
   } catch (e) { if (!/no such table/i.test(e.message)) throw e; }
   return { chats, payments };
 }
-const publicOrder = (o) => ({ ...o, amount: money(o.amount_minor, o.currency), email: undefined, created_by: undefined, review_token: undefined,
+const publicOrder = (o) => ({ ...o, amount: money(o.amount_minor, o.currency), email: undefined, created_by: undefined, review_token: undefined, reminder_at: undefined, reminder_note: undefined,
   review_link: o.review_token ? siteUrl() + '/review?t=' + encodeURIComponent(o.review_token) : null });
 
 // ---------- Google sign-in (OAuth 2.0 authorization code flow) ----------
@@ -174,9 +174,11 @@ async function handler(req, res) {
     if (op === 'config') {
       // the same for everyone, so the CDN keeps it for 30 s: the pricing pages and the account page load it instantly
       res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=30, stale-while-revalidate=300');
-      const pk = await livePackages();
+      // ?svc=<page> gives that service page's three packages; ?pkg=<key> adds one package (the account page's "order=")
+      const clean = (v) => String(v || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 60);
+      const pk = await publicPackages({ svc: clean(q.get('svc')), pkg: clean(q.get('pkg')) });
       return res.status(200).json({ google: googleOn(), pay_ready: payOptions().ready, packages: pk.map((p) => ({ key: p.key, name: p.name, amount: money(p.amount_minor, p.currency), amount_minor: p.amount_minor,
-        currency: p.currency, revisions: p.revisions, days: p.days, description: p.description, features: p.features, edited: p.edited })) });
+        currency: p.currency, revisions: p.revisions, days: p.days, description: p.description, features: p.features, edited: p.edited, service: p.service || '', tier: p.tier || '' })) });
     }
     if (op === 'google') return googleStart(req, res, q);
     if (op === 'google_cb') return googleCallback(req, res, q);
@@ -284,7 +286,7 @@ async function handler(req, res) {
   }
   if (op === 'order_package') {
     if (await limited(req, res, 'acct-order', 10, 3600000)) return;
-    const r = await A.orderPackage(user, clip(b.package, 20), b.notes);
+    const r = await A.orderPackage(user, clip(b.package, 40), b.notes);
     if (r.error) return res.status(400).json(r);
     await orderChat(user, r.order, 'I ordered the ' + r.order.title + ' package (' + r.order.number + ', ' + money(r.order.amount_minor, r.order.currency) + ').' + (r.order.description ? '\n\n' + r.order.description : ''));
     await notifyOwner(r.order, 'new package order');

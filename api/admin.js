@@ -82,8 +82,8 @@ import { can, login as staffLogin, ownerLogin, userForToken, logout as staffLogo
 import { sendWeeklyReport, sendMonthlyLeadsReport } from '../lib/analytics-report.js';
 import crypto from 'node:crypto';
 import { withMonitor, reportError } from '../lib/monitor.js';
-import { adminPackages, saveDraft, createPackage, publishPackage, discardDraft, setPackageActive, movePackage } from '../lib/packages.js';
-import { accountDetail, listAccounts, listOrders, getOrder, orderEvents, createOffer, transition as orderTransition, addStaffNote, declineCancellation, notifyEmail, markPaidManually, STATUSES as ORDER_STATUSES } from '../lib/accounts.js';
+import { adminPackages, saveDraft, createPackage, publishPackage, discardDraft, setPackageActive, movePackage, SERVICE_SLUGS, SERVICE_NAMES } from '../lib/packages.js';
+import { accountDetail, listAccounts, listOrders, getOrder, orderEvents, createOffer, transition as orderTransition, addStaffNote, declineCancellation, notifyEmail, markPaidManually, scheduleOrder, calendarOrders, STATUSES as ORDER_STATUSES } from '../lib/accounts.js';
 import { esc as escHtml, emailShell } from '../lib/email.js';
 
 // the name clients see on messages, offers and updates: the owner login shows as Henry; team members use their own names
@@ -456,9 +456,11 @@ async function handler(req, res) {
         if (!d) return res.status(404).json({ error: 'Account not found' });
         return res.status(200).json(d);
       }
-      if (view === 'packages') return res.status(200).json({ packages: await adminPackages() });
+      if (view === 'packages') return res.status(200).json({ packages: await adminPackages(), services: SERVICE_SLUGS.map((slug) => ({ slug, name: SERVICE_NAMES[slug] || slug })) });
       if (view === 'accounts') return res.status(200).json({ accounts: await listAccounts({ q: params.get('q') || '' }) });
       if (view === 'orders') return res.status(200).json({ orders: await listOrders({ status: params.get('status') || '', q: params.get('q') || '' }), statuses: ORDER_STATUSES });
+      // the Orders calendar: due dates, deliveries and the team's reminders between two days
+      if (view === 'calendar') return res.status(200).json({ orders: await calendarOrders(params.get('from') || '', params.get('to') || '') });
       if (view === 'order') {
         const o = await getOrder(parseInt(params.get('id')));
         if (!o) return res.status(404).json({ error: 'Order not found' });
@@ -647,6 +649,12 @@ async function handler(req, res) {
           if (r.error) return res.status(400).json({ error: r.error });
           const mail = await emailOrderUpdate(r.order, 'An answer to your cancellation request', body.note);
           return res.status(200).json({ order: r.order, emailed: mail.sent });
+        }
+        // delivery date (the client sees it in the activity) and the team's private reminder
+        if (action === 'order_schedule') {
+          const r = await scheduleOrder(parseInt(body.id), { due: body.due, reminder: body.reminder === undefined ? undefined : String(body.reminder || ''), note: body.note, staffName: staffLabel(me) });
+          if (r.error) return res.status(400).json({ error: r.error });
+          return res.status(200).json({ order: r.order });
         }
         if (action === 'order_update') {
           const r = await addStaffNote(parseInt(body.id), staffLabel(me), body.note);

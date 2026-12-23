@@ -502,7 +502,7 @@ module.exports = [
       ],
       [
         'Can you add a mobile app?',
-        'Yes. We build iOS and Android apps with React Native that connect to the same marketplace. Mobile apps start from $3,000.'
+        'Yes. We build iOS and Android apps with React Native that connect to the same marketplace. Mobile apps start from $1,500.'
       ]
     ],
     related: ['ecommerce-websites', 'wordpress-woocommerce-development', 'saas-mvp-development']

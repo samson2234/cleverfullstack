@@ -18,7 +18,8 @@ const { transform: accountNav } = require('./apply-account-nav.js'); // account 
 const ROOT = path.resolve(__dirname, '..');
 const SITE = 'https://cleverstack.dev';
 const BOOK = 'https://calendly.com/henryygeorge25/30min';
-const PAGES = [...require('../landing-src/services.js'), ...require('../landing-src/apps.js'), ...require('../landing-src/hire.js'), ...require('../landing-src/industries.js'), ...require('../landing-src/locations.js'), ...require('../landing-src/translation.js')];
+const SPK = require('../lib/service-packages.cjs'); // Basic, Standard and Premium for each page (same data as the CRM seed)
+const PAGES = SPK.applyTiers([...require('../landing-src/services.js'), ...require('../landing-src/apps.js'), ...require('../landing-src/hire.js'), ...require('../landing-src/industries.js'), ...require('../landing-src/locations.js'), ...require('../landing-src/translation.js')]);
 const PROJECTS = Object.fromEntries(JSON.parse(fs.readFileSync(path.join(ROOT, 'work-src/projects.json'), 'utf8')).map((p) => [p.slug, p]));
 const BY_SLUG = Object.fromEntries(PAGES.map((p) => [p.slug, p]));
 
@@ -106,7 +107,22 @@ function caseCards(p) {
     `<p class="reveal" style="margin-top:24px;"><a href="/portfolio" class="card-link">See all projects &#8594;</a></p></div></section>`;
 }
 
+// Fiverr-style: three packages side by side, each with its own Order now (the CRM Pricing tab edits them; packages-live.js
+// updates the cards when the team publishes a change)
+function tierBlock(p) {
+  const card = (t, i) => `<div class="pk tier reveal${i === 1 ? ' pop' : ''}"><span class="tag">${SPK.TIER_LABEL[t.tier]}${i === 1 ? ' <b class="tier-pop">Most popular</b>' : ''}</span><h3>${esc(t.name)}</h3>` +
+    `<div class="amt">${money(t.price)}<small>fixed price</small></div><p>${esc(t.description)}</p>` +
+    `<div class="tier-meta"><span>${t.days}-day delivery</span><span>${t.revisions} revision${t.revisions === 1 ? '' : 's'}</span></div>` +
+    `<ul>${t.features.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>` +
+    `<a href="/account?order=${t.key}" class="btn ${i === 1 ? 'btn-primary' : 'btn-ghost'}" data-i18n="cta.order_now">Order now</a></div>`;
+  return `<section class="section-pad section-light" id="pricing"><div class="container">${head2('Packages', 'Choose your package', 'Fixed prices in US dollars. Pay into your order, send us 3 quick answers, and we start. Covered by our buyer protection.')}` +
+    `<div class="pk3 tiers" data-svc="${p.slug}">${p.tiers.map(card).join('')}</div>` +
+    `<div class="pk-more reveal"><p>Need something bigger or different? Tell us what you need and we send you a custom offer with a fixed price.</p>` +
+    `<a href="/contact?chat=1" class="card-link" data-chat-open data-chat-msg="Hi, I would like a custom offer for ${esc(p.name)}. " data-i18n="cta.custom_offer">Get a custom offer</a> <a href="/buyer-protection" class="card-link">How buyer protection works</a></div></div></section>`;
+}
+
 function priceBlock(p) {
+  if (p.tiers) return tierBlock(p);
   if (p.packages) {
     const cur = p.price.currency || 'USD';
     return `<section class="section-pad section-light" id="pricing"><div class="container">${head2('Pricing', 'Fixed prices in ' + (cur === 'EUR' ? 'euros' : 'US dollars'), 'Every project gets a fixed quote in writing before any work starts. No hourly billing, no hidden fees.')}` +
@@ -175,7 +191,9 @@ function schema(p) {
     '@context': 'https://schema.org', '@type': 'Service', '@id': url + '#service', name: p.name, serviceType: p.kind === 'location' ? 'Web development' : (p.serviceType || p.name), description: p.description, url,
     provider: { '@id': SITE + '/#organization' }, areaServed: area.map((n) => (n === 'Europe' ? { '@type': 'Place', name: n } : { '@type': 'Country', name: n }))
   };
-  if (p.packages) service.offers = { '@type': 'AggregateOffer', priceCurrency: p.price.currency || 'USD', lowPrice: Math.min(...p.packages.map((x) => x[1])), highPrice: Math.max(...p.packages.map((x) => x[1])), url: url + '#pricing' };
+  if (p.tiers) service.offers = { '@type': 'AggregateOffer', priceCurrency: 'USD', lowPrice: p.tiers[0].price, highPrice: Math.max(...p.tiers.map((t) => t.price)), offerCount: p.tiers.length, url: url + '#pricing',
+    offers: p.tiers.map((t) => ({ '@type': 'Offer', name: t.name, price: String(t.price), priceCurrency: 'USD', url: SITE + '/account?order=' + t.key })) };
+  else if (p.packages) service.offers = { '@type': 'AggregateOffer', priceCurrency: p.price.currency || 'USD', lowPrice: Math.min(...p.packages.map((x) => x[1])), highPrice: Math.max(...p.packages.map((x) => x[1])), url: url + '#pricing' };
   else if (p.price.from) service.offers = { '@type': 'Offer', price: String(p.price.from), priceCurrency: 'USD', description: p.price.label + ' (from)', url: url + '#pricing' };
   const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' },
@@ -299,8 +317,8 @@ function llmsTxt() {
     '- Custom Web App ($3,000): logins and roles, database, one API integration, admin panel, 14–28 days',
     '- SEO & Growth ($549): technical SEO audit, keyword research, on-page optimisation',
     '- Fix & Redesign ($799): site audit, redesign, speed optimisation',
-    '- Mobile apps from $3,000 (iOS + Android), desktop apps from $5,000, plugins and browser extensions from $1,000',
-    '- Multi-vendor marketplaces from $1,000, n8n and Make.com automation from $500, Lovable and Bolt app fixes from $300; the final price depends on the size of the job',
+    '- Every service page also has three fixed-price packages (Basic, Standard, Premium) that can be ordered online; the "from" prices below are the Basic package',
+    '- Bigger or different projects get a custom offer with a fixed price after a free call',
     '- Prices in pounds and euros: ' + SITE + '/web-development-uk, ' + SITE + '/web-development-europe',
     '',
     '## Services', ...svc.map(line),

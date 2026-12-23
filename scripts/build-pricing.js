@@ -14,7 +14,7 @@ const BOOK = 'https://calendly.com/henryygeorge25/30min';
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const money = (n, cur) => (cur === 'EUR' ? '€' : '$') + Number(n).toLocaleString('en-US');
 const donor = fs.readFileSync(path.join(ROOT, 'services.html'), 'utf8');
-const PAGES = ['services', 'apps', 'hire', 'industries', 'locations', 'translation'].flatMap((f) => require('../landing-src/' + f + '.js'));
+const PAGES = require('../lib/service-packages.cjs').applyTiers(['services', 'apps', 'hire', 'industries', 'locations', 'translation'].flatMap((f) => require('../landing-src/' + f + '.js'))); // prices from the packages
 
 function section(html, id) {
   const m = new RegExp('<section[^>]*\\sid="' + id + '"[^>]*>').exec(html);

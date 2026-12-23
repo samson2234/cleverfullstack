@@ -9,45 +9,45 @@
 - Custom Web App ($3,000): logins and roles, database, one API integration, admin panel, 14–28 days
 - SEO & Growth ($549): technical SEO audit, keyword research, on-page optimisation
 - Fix & Redesign ($799): site audit, redesign, speed optimisation
-- Mobile apps from $3,000 (iOS + Android), desktop apps from $5,000, plugins and browser extensions from $1,000
-- Multi-vendor marketplaces from $1,000, n8n and Make.com automation from $500, Lovable and Bolt app fixes from $300; the final price depends on the size of the job
+- Every service page also has three fixed-price packages (Basic, Standard, Premium) that can be ordered online; the "from" prices below are the Basic package
+- Bigger or different projects get a custom offer with a fixed price after a free call
 - Prices in pounds and euros: https://cleverstack.dev/web-development-uk, https://cleverstack.dev/web-development-europe
 
 ## Services
-- [Shopify Development](https://cleverstack.dev/shopify-development): from $1,749. Hire a Shopify developer for a store that loads fast and converts: theme build, product setup, payments, shipping and tracking. Fixed quote, from $1,749.
-- [WordPress & WooCommerce Development](https://cleverstack.dev/wordpress-woocommerce-development): from $999. WordPress and WooCommerce development for small businesses: custom themes, Elementor builds, online stores, speed and security. Fixed quote, from $999.
-- [React & Next.js Web App Development](https://cleverstack.dev/react-nextjs-development): from $3,000. React and Next.js developers for dashboards, portals and SaaS products: Node.js APIs, databases, logins and roles. Fixed quote, from $3,000.
-- [SaaS MVP Development](https://cleverstack.dev/saas-mvp-development): from $3,000. SaaS MVP development for founders: scope, design, build and launch a product real users can pay for. Next.js, Node.js, Stripe billing. From $3,000.
-- [Zoho CRM Implementation & Automation](https://cleverstack.dev/zoho-crm-automation). Zoho CRM implementation and automation: setup, data migration, workflows, Deluge scripts and integrations with your website, email and payments.
-- [Website Redesign](https://cleverstack.dev/website-redesign): from $799. Website redesign for businesses with an outdated or slow site: audit, redesign, speed fixes and content migration without losing rankings. From $799.
-- [Landing Page Design](https://cleverstack.dev/landing-page-design): from $499. Landing page design and build for ads, launches and lead generation: fast, mobile-first, tracked and ready to A/B test. Delivered in 5–7 days, from $499.
-- [SEO & Site Speed Optimization](https://cleverstack.dev/seo-speed-optimization): from $549. Technical SEO and site speed optimization: Core Web Vitals, audits, schema, on-page fixes and Search Console setup. Results in 3–5 days, from $549.
+- [Shopify Development](https://cleverstack.dev/shopify-development): from $599. Hire a Shopify developer for a store that loads fast and converts: theme build, product setup, payments, shipping and tracking. Fixed quote, from $599.
+- [WordPress & WooCommerce Development](https://cleverstack.dev/wordpress-woocommerce-development): from $449. WordPress and WooCommerce development for small businesses: custom themes, Elementor builds, online stores, speed and security. Fixed quote, from $449.
+- [React & Next.js Web App Development](https://cleverstack.dev/react-nextjs-development): from $799. React and Next.js developers for dashboards, portals and SaaS products: Node.js APIs, databases, logins and roles. Fixed quote, from $799.
+- [SaaS MVP Development](https://cleverstack.dev/saas-mvp-development): from $1,499. SaaS MVP development for founders: scope, design, build and launch a product real users can pay for. Next.js, Node.js, Stripe billing. From $1,499.
+- [Zoho CRM Implementation & Automation](https://cleverstack.dev/zoho-crm-automation): from $299. Zoho CRM implementation and automation: setup, data migration, workflows, Deluge scripts and integrations with your website, email and payments.
+- [Website Redesign](https://cleverstack.dev/website-redesign): from $399. Website redesign for businesses with an outdated or slow site: audit, redesign, speed fixes and content migration without losing rankings. From $399.
+- [Landing Page Design](https://cleverstack.dev/landing-page-design): from $249. Landing page design and build for ads, launches and lead generation: fast, mobile-first, tracked and ready to A/B test. Delivered in 5–7 days, from $249.
+- [SEO & Site Speed Optimization](https://cleverstack.dev/seo-speed-optimization): from $249. Technical SEO and site speed optimization: Core Web Vitals, audits, schema, on-page fixes and Search Console setup. Results in 3–5 days, from $249.
 - [Multi-Vendor Marketplace Development](https://cleverstack.dev/multi-vendor-marketplace-development): from $1,000. Multi-vendor marketplace development on WordPress or as a scalable custom build: seller accounts, listings, commissions and payouts, like Etsy, Amazon or eBay.
-- [Lovable & Bolt App Fixes](https://cleverstack.dev/lovable-bolt-app-fixes): from $300. Lovable or Bolt app that will not deploy or keeps breaking? Developers fix build errors, logins, databases and security, then get it live and ready for real users.
-- [n8n & Make.com Automation](https://cleverstack.dev/n8n-automation): from $500. n8n and Make.com automation for small businesses: lead follow-up, CRM updates, AI steps and connections between your tools, built and handed over by developers.
-- [AI SEO, AEO & GEO Services](https://cleverstack.dev/ai-seo-aeo-geo-services). Get your business found and recommended in AI answers: ChatGPT, Google AI Overviews, Perplexity, Gemini and Copilot. AI visibility audit, fixes and tracking. Fixed quote.
-- [Mobile App Development](https://cleverstack.dev/mobile-app-development): from $3,000. Mobile app development for iOS and Android with React Native: one codebase, native feel, backend and App Store launch included. Fixed quote after a free call.
-- [Desktop App Development](https://cleverstack.dev/desktop-app-development): from $5,000. Desktop app development for Windows, macOS and Linux with Electron or Tauri: offline-ready tools, auto-updates, installers and secure sync. Fixed quotes.
-- [Plugin & Extension Development](https://cleverstack.dev/plugin-extension-development): from $1,000. Custom plugin and extension development: WordPress and WooCommerce plugins, Shopify apps, and Chrome, Edge and Firefox browser extensions. Fixed quotes.
+- [Lovable & Bolt App Fixes](https://cleverstack.dev/lovable-bolt-app-fixes): from $199. Lovable or Bolt app that will not deploy or keeps breaking? Developers fix build errors, logins, databases and security, then get it live and ready for real users.
+- [n8n & Make.com Automation](https://cleverstack.dev/n8n-automation): from $249. n8n and Make.com automation for small businesses: lead follow-up, CRM updates, AI steps and connections between your tools, built and handed over by developers.
+- [AI SEO, AEO & GEO Services](https://cleverstack.dev/ai-seo-aeo-geo-services): from $299. Get your business found and recommended in AI answers: ChatGPT, Google AI Overviews, Perplexity, Gemini and Copilot. AI visibility audit, fixes and tracking. Fixed quote.
+- [Mobile App Development](https://cleverstack.dev/mobile-app-development): from $1,500. Mobile app development for iOS and Android with React Native: one codebase, native feel, backend and App Store launch included. Fixed quote after a free call.
+- [Desktop App Development](https://cleverstack.dev/desktop-app-development): from $1,500. Desktop app development for Windows, macOS and Linux with Electron or Tauri: offline-ready tools, auto-updates, installers and secure sync. Fixed quotes.
+- [Plugin & Extension Development](https://cleverstack.dev/plugin-extension-development): from $399. Custom plugin and extension development: WordPress and WooCommerce plugins, Shopify apps, and Chrome, Edge and Firefox browser extensions. Fixed quotes.
 
 ## Hire developers
-- [Hire Full-Stack Developers](https://cleverstack.dev/hire-full-stack-developers): from $3,000. Hire full-stack developers and software engineers for your website, SaaS or web app: React, Next.js, Node.js and databases. Fixed quotes or ongoing support.
-- [Hire Frontend Developers](https://cleverstack.dev/hire-frontend-developers): from $499. Hire frontend developers for fast, accessible React and Next.js interfaces: pixel-accurate builds from Figma, Core Web Vitals and design systems.
-- [Hire Backend Developers](https://cleverstack.dev/hire-backend-developers): from $3,000. Hire backend developers for secure Node.js APIs, databases, authentication, payments and integrations. Software engineers who build systems that scale.
-- [Hire Claude Code Developers](https://cleverstack.dev/hire-claude-code-developers): from $3,000. Hire developers who build with Claude Code: web apps and SaaS products shipped faster, with experienced people reviewing, testing and owning every change.
+- [Hire Full-Stack Developers](https://cleverstack.dev/hire-full-stack-developers): from $499. Hire full-stack developers and software engineers for your website, SaaS or web app: React, Next.js, Node.js and databases. Fixed quotes or ongoing support.
+- [Hire Frontend Developers](https://cleverstack.dev/hire-frontend-developers): from $199. Hire frontend developers for fast, accessible React and Next.js interfaces: pixel-accurate builds from Figma, Core Web Vitals and design systems.
+- [Hire Backend Developers](https://cleverstack.dev/hire-backend-developers): from $299. Hire backend developers for secure Node.js APIs, databases, authentication, payments and integrations. Software engineers who build systems that scale.
+- [Hire Claude Code Developers](https://cleverstack.dev/hire-claude-code-developers): from $199. Hire developers who build with Claude Code: web apps and SaaS products shipped faster, with experienced people reviewing, testing and owning every change.
 
 ## Industries
-- [Websites for Dentists & Clinics](https://cleverstack.dev/dental-clinic-websites): from $999. Dental and clinic website design: treatment pages, online booking, trust signals and local SEO, built for practices in the USA, UK, Canada and Europe.
-- [Law Firm Website Design](https://cleverstack.dev/law-firm-websites): from $999. Law firm website design with practice-area pages, attorney profiles, local SEO and clear contact paths. Built on WordPress for firms in the USA, UK and Europe.
-- [Real Estate Website Development](https://cleverstack.dev/real-estate-websites): from $999. Real estate website development for agents and agencies: property listings, search and filters, IDX or feed integration, valuation forms and local SEO.
-- [Restaurant & Hospitality Websites](https://cleverstack.dev/restaurant-websites): from $499. Restaurant and hospitality website design: mobile menus, table bookings, online ordering, events and local SEO. Built for restaurants, cafés, bars and hotels.
-- [SaaS & Startup Websites](https://cleverstack.dev/saas-startup-websites): from $999. SaaS website design and development for startups: marketing site, pricing, docs, sign-up flow and product analytics, built with Next.js. Also MVP builds.
-- [E-Commerce Websites for Brands](https://cleverstack.dev/ecommerce-websites): from $1,749. E-commerce website development for fashion, beauty and lifestyle brands: Shopify or WooCommerce, product pages that sell, fast checkout. From $1,749.
-- [Websites for Cleaning Companies](https://cleverstack.dev/cleaning-company-websites): from $499. Website design for cleaning companies: service pages, service areas, quote forms and local SEO, built for commercial, carpet and home cleaning businesses.
-- [Websites for Coaches & Consultants](https://cleverstack.dev/coaching-websites): from $499. Website design for coaches and consultants: clear offers, proof, online booking and email sign-up, built to turn visitors into discovery calls and paying clients.
+- [Websites for Dentists & Clinics](https://cleverstack.dev/dental-clinic-websites): from $499. Dental and clinic website design: treatment pages, online booking, trust signals and local SEO, built for practices in the USA, UK, Canada and Europe.
+- [Law Firm Website Design](https://cleverstack.dev/law-firm-websites): from $499. Law firm website design with practice-area pages, attorney profiles, local SEO and clear contact paths. Built on WordPress for firms in the USA, UK and Europe.
+- [Real Estate Website Development](https://cleverstack.dev/real-estate-websites): from $499. Real estate website development for agents and agencies: property listings, search and filters, IDX or feed integration, valuation forms and local SEO.
+- [Restaurant & Hospitality Websites](https://cleverstack.dev/restaurant-websites): from $349. Restaurant and hospitality website design: mobile menus, table bookings, online ordering, events and local SEO. Built for restaurants, cafés, bars and hotels.
+- [SaaS & Startup Websites](https://cleverstack.dev/saas-startup-websites): from $599. SaaS website design and development for startups: marketing site, pricing, docs, sign-up flow and product analytics, built with Next.js. Also MVP builds.
+- [E-Commerce Websites for Brands](https://cleverstack.dev/ecommerce-websites): from $599. E-commerce website development for fashion, beauty and lifestyle brands: Shopify or WooCommerce, product pages that sell, fast checkout. From $599.
+- [Websites for Cleaning Companies](https://cleverstack.dev/cleaning-company-websites): from $349. Website design for cleaning companies: service pages, service areas, quote forms and local SEO, built for commercial, carpet and home cleaning businesses.
+- [Websites for Coaches & Consultants](https://cleverstack.dev/coaching-websites): from $349. Website design for coaches and consultants: clear offers, proof, online booking and email sign-up, built to turn visitors into discovery calls and paying clients.
 
 ## Translation & localization
-- [Translation & Localization Services](https://cleverstack.dev/translation-services). Japanese, English and Thai translation for games, software, subtitles and manga. 450,000+ words of game text localized, in-build LQA, NDAs signed.
+- [Translation & Localization Services](https://cleverstack.dev/translation-services): from $99. Japanese, English and Thai translation for games, software, subtitles and manga. 450,000+ words of game text localized, in-build LQA, NDAs signed.
 - Japanese, English and Thai, including direct Japanese to Thai. Game localization, IT and software localization, subtitling, manga translation and in-build LQA. Quotes per word or per project; NDAs signed.
 
 ## Countries
@@ -60,19 +60,19 @@
 
 ## Common questions
 ### How much does a Shopify store cost?
-Our E-Commerce Store package starts at $1,749 and covers up to 20 products, cart and checkout, payments, shipping and tax, search and filtering, and order management. Larger catalogues, custom features or a migration from another platform are quoted after a free call. You get a fixed quote before any work starts.
+There are three fixed-price packages: Shopify Store Setup (Basic) at $599, delivered in about 7 days; Custom Shopify Store (Standard) at $1,199, delivered in about 12 days; Advanced Shopify Store (Premium) at $1,999, delivered in about 18 days. You see the full price before you order. If you need something bigger or different, ask for a custom offer and we send a fixed quote after a free call.
 ### How long does it take to build a Shopify store?
 Most stores are delivered in 10 to 18 days once we have your products, images and branding. A migration or a fully custom theme can take longer, and you will get a specific timeline in your proposal.
 ### How much does an MVP cost?
-Our Custom Web App package starts at $3,000. Most SaaS MVPs with billing and onboarding cost more, depending on the core workflow. After a free call we give you a fixed quote for an agreed scope, so the price does not creep.
+There are three fixed-price packages: SaaS Prototype (Basic) at $1,499, delivered in about 14 days; SaaS MVP (Standard) at $3,000, delivered in about 30 days; SaaS MVP Plus (Premium) at $5,500, delivered in about 50 days. You see the full price before you order. If you need something bigger or different, ask for a custom offer and we send a fixed quote after a free call.
 ### How long does it take to build an MVP?
 Most MVPs take 4 to 10 weeks from agreed scope to launch. A tighter scope launches sooner.
 ### How much does a mobile app cost?
-Mobile apps start from $3,000 for iOS and Android. The final price depends on the features, so we scope it on a free call and give you a fixed quote with milestones before any work starts.
+There are three fixed-price packages: Simple App (Basic) at $1,500, delivered in about 21 days; Business App (Standard) at $3,000, delivered in about 35 days; Advanced App (Premium) at $6,000, delivered in about 60 days. You see the full price before you order. If you need something bigger or different, ask for a custom offer and we send a fixed quote after a free call.
 ### Do you build for both iPhone and Android?
 Yes. We use React Native, so one codebase runs on both, which is faster and cheaper than two separate apps.
 ### How much does it cost to hire full-stack developers?
-Fixed-price projects start at $499 for a website and $3,000 for a custom web app. Ongoing development is quoted as a monthly plan after a free call, based on how much work you have each month.
+There are three fixed-price packages: Feature Sprint (Basic) at $499, delivered in about 7 days; Two-week Sprint (Standard) at $1,499, delivered in about 14 days; One-month Build (Premium) at $2,999, delivered in about 30 days. You see the full price before you order. If you need something bigger or different, ask for a custom offer and we send a fixed quote after a free call.
 ### Can I hire a full-stack developer for an existing codebase?
 Yes. We start with a short review of the code, infrastructure and open issues, then fix, extend or gradually improve it.
 

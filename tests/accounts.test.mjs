@@ -384,8 +384,10 @@ test('lifecycle emails: order reminders once each, tips only when allowed, never
 
 test('service pages lead to ordering or a custom offer instead of the calendar', () => {
   const read = (p) => fs.readFileSync(new URL('../' + p, import.meta.url), 'utf8');
-  assert.match(read('hire-frontend-developers.html'), /<a href="\/account\?order=starter" class="btn btn-primary" data-i18n="cta\.order_now">Order now/);
-  assert.match(read('n8n-automation.html'), /data-chat-open data-chat-msg="Hi, I would like a custom offer for n8n automation\. " data-i18n="cta\.custom_offer">Get a custom offer/);
+  // every service page: Basic, Standard and Premium, each with its own Order now, plus a custom offer in the chat
+  assert.match(read('hire-frontend-developers.html'), /<a href="\/account\?order=frontend-standard" class="btn btn-primary" data-i18n="cta\.order_now">Order now/);
+  assert.match(read('n8n-automation.html'), /<a href="\/account\?order=n8n-basic" class="btn btn-ghost" data-i18n="cta\.order_now">Order now/);
+  assert.match(read('n8n-automation.html'), /data-chat-open data-chat-msg="Hi, I would like a custom offer for n8n &amp; Make\.com Automation\. " data-i18n="cta\.custom_offer">Get a custom offer/);
   assert.match(read('pricing.html'), /<a href="\/account#new" class="btn btn-primary" data-i18n="cta\.order_now">Order now/);
   for (const p of ['index.html', 'hire-frontend-developers.html', 'shopify-development.html', 'web-development-uk.html']) assert.doesNotMatch(read(p), />Get a fixed quote</, p);
   assert.match(read('account.html'), /data-chat-open>tell us about something custom/);
@@ -469,4 +471,34 @@ test('team: message the client from the order (as Henry at CleverStack), deliver
   const panel = await call(admin, { url: '/api/admin?view=account&id=' + s.body.user.id, headers: ADMIN });
   assert.equal(panel.code, 200); assert.equal(panel.body.orders[0].number, o.number);
   assert.ok(panel.body.chats.length >= 1); assert.ok(panel.body.activity.some((a) => a.kind === 'deliver'));
+});
+
+test('service pages: three packages each, three questions each, ordered online; CRM calendar and private reminders', async () => {
+  const SPK = (await import('../lib/service-packages.cjs')).default;
+  assert.ok(SPK.SERVICES.length >= 28);
+  for (const s of SPK.SERVICES) assert.equal(s.tiers.length, 3, s.slug);
+  for (const p of Object.values(SPK.records())) assert.equal(p.questions.length, 3, p.name + ': 3 questions');
+  // the public config: a service page gets its own three, the pricing page keeps its six
+  const svc = (await get('/api/account?op=config&svc=n8n-automation')).body.packages;
+  assert.deepEqual(svc.map((p) => p.key), ['n8n-basic', 'n8n-standard', 'n8n-premium']);
+  const general = (await get('/api/account?op=config')).body.packages;
+  assert.ok(general.length >= 6 && general.every((p) => !p.service), 'pricing page: no service packages');
+  assert.ok((await get('/api/account?op=config&pkg=n8n-basic')).body.packages.some((p) => p.key === 'n8n-basic'), 'order= link finds its package');
+  // order a Standard package: its three questions come with it
+  const c = cookieFrom(await post({ op: 'signup', email: fresh(), password: 'Correct-horse-1', name: 'Tia' }));
+  const o = (await post({ op: 'order_package', package: 'marketplace-standard' }, c)).body.order;
+  assert.equal(o.amount_minor, 250000); assert.equal(o.questions.length, 3);
+  // the team sets a delivery date and a private reminder; both show on the calendar, the reminder never reaches the client
+  const admin = (await import('../api/admin.js')).default;
+  const { ADMIN } = await import('./helpers.mjs');
+  const day = new Date(Date.now() + 3 * 86400000).toISOString().slice(0, 10);
+  const r = await call(admin, { method: 'POST', url: '/api/admin', headers: ADMIN, body: { action: 'order_schedule', id: o.id, reminder: day, note: 'Chase the logo' } });
+  assert.equal(r.code, 200); assert.equal(r.body.order.reminder_note, 'Chase the logo');
+  assert.equal((await call(admin, { method: 'POST', url: '/api/admin', headers: ADMIN, body: { action: 'order_schedule', id: o.id, reminder: 'soon' } })).code, 400);
+  const cal = (await call(admin, { url: '/api/admin?view=calendar&from=' + day + '&to=' + day, headers: ADMIN })).body.orders;
+  assert.ok(cal.some((x) => x.id === o.id), 'reminder on the calendar');
+  const mine = (await get('/api/account?op=order&id=' + o.id, c)).body.order;
+  assert.equal(mine.reminder_note, undefined, 'reminders are for the team only');
+  const digest = await A.orderDigest(new Date(Date.now() + 3 * 86400000));
+  assert.ok(digest.reminders.some((x) => x.id === o.id), 'in the morning email on the day');
 });

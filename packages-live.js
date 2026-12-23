@@ -12,14 +12,18 @@
     if (kind === 'pk') { var amt = card.querySelector('.amt'); if (amt && amt.firstChild && amt.firstChild.nodeType === 3) amt.firstChild.nodeValue = price(p); }
     else text(card.querySelector('.new-price'), price(p));
     text(card.querySelector(kind === 'pk' ? 'p' : '.desc'), p.description);
+    var meta = card.querySelector('.tier-meta');
+    if (meta) meta.innerHTML = '<span>' + p.days + '-day delivery</span><span>' + p.revisions + ' revision' + (p.revisions === 1 ? '' : 's') + '</span>';
     var ul = card.querySelector('ul');
     if (ul && p.features && p.features.length) {
-      var list = kind === 'pk' ? p.features.slice(0, 5) : p.features;
+      var list = kind === 'pk' && !card.classList.contains('tier') ? p.features.slice(0, 5) : p.features;
       ul.textContent = '';
       list.forEach(function (f) { var li = document.createElement('li'); li.textContent = f; ul.appendChild(li); });
     }
   }
-  fetch('/api/account?op=config', { credentials: 'same-origin' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (c) {
+  // a service page asks for its own three packages (Basic, Standard, Premium); other pages get the pricing-page ones
+  var svc = document.querySelector('[data-svc]');
+  fetch('/api/account?op=config' + (svc ? '&svc=' + encodeURIComponent(svc.getAttribute('data-svc')) : ''), { credentials: 'same-origin' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (c) {
     if (!c || !c.packages) return;
     var byKey = {}; c.packages.forEach(function (p) { byKey[p.key] = p; });
     var seen = {}, template = null, grid = null;

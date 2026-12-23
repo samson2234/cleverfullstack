@@ -143,7 +143,8 @@ test('Core Web Vitals guards: no full-screen preloader, theme set before first p
 test('service and industry pages: substantial, honest prices, real case studies, linked from /services', async () => {
   const { createRequire } = await import('node:module');
   const req = createRequire(import.meta.url);
-  const src = [...req('../landing-src/services.js'), ...req('../landing-src/hire.js'), ...req('../landing-src/apps.js'), ...req('../landing-src/industries.js'), ...req('../landing-src/locations.js')];
+  const SPK = req('../lib/service-packages.cjs'); // the three packages per page (also the CRM seed)
+  const src = SPK.applyTiers([...req('../landing-src/services.js'), ...req('../landing-src/hire.js'), ...req('../landing-src/apps.js'), ...req('../landing-src/industries.js'), ...req('../landing-src/locations.js')]);
   assert.ok(src.filter((p) => p.kind === 'service').length >= 8 && src.filter((p) => p.kind === 'industry').length >= 6);
   assert.ok(src.filter((p) => p.kind === 'location').length >= 2, 'Germany and Canada pages');
   // only the package prices published on /services (USD) and /web-development-europe (EUR), plus starting prices the
@@ -160,13 +161,16 @@ test('service and industry pages: substantial, honest prices, real case studies,
     const words = main.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
     assert.ok(words >= 1000, p.slug + ': only ' + words + ' words');
     const cur = p.price.currency || 'USD';
-    for (const from of [p.price.from, ...(p.packages || []).map((x) => x[1])].filter(Boolean)) assert.ok(published[cur].has(from), p.slug + ': ' + cur + ' ' + from + ' is not a published package price');
+    // 24 Dec 2026: pages with packages show their own three prices (lib/service-packages.cjs), each with an Order now
+    if (p.tiers) for (const t of p.tiers) assert.ok(main.includes('href="/account?order=' + t.key + '"') && main.includes('$' + t.price.toLocaleString('en-US')), p.slug + ': package ' + t.key);
+    else for (const from of [p.price.from, ...(p.packages || []).map((x) => x[1])].filter(Boolean)) assert.ok(published[cur].has(from), p.slug + ': ' + cur + ' ' + from + ' is not a published package price');
     for (const c of p.cases || []) assert.ok(projects.has(c) && main.includes('href="/work/' + c + '"'), p.slug + ': case study ' + c);
     const j = ld(html);
     const svc = j.find((x) => x['@type'] === 'Service');
     assert.equal(svc.provider['@id'], SITE + '/#organization', p.slug + ': provider');
     assert.equal(svc.url, SITE + '/' + p.slug);
-    if (p.packages) assert.equal(svc.offers.lowPrice, p.price.from);
+    if (p.tiers) assert.equal(svc.offers.lowPrice, p.tiers[0].price);
+    else if (p.packages) assert.equal(svc.offers.lowPrice, p.price.from);
     else if (p.price.from) assert.equal(svc.offers.price, String(p.price.from));
     const faq = j.find((x) => x['@type'] === 'FAQPage');
     assert.equal(faq.mainEntity.length, p.faqs.length, p.slug + ': FAQ schema matches the visible FAQ');

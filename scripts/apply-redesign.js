@@ -16,7 +16,7 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 const FONTS = 'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&amp;family=Geist:wght@400..700&amp;family=Geist+Mono:wght@400..600&amp;family=Playfair+Display:wght@700&amp;family=Inter:wght@500;600;700&amp;display=swap';
 
 // ---------- catalogue ----------
-const PAGES = ['services', 'apps', 'hire', 'industries', 'locations', 'translation'].flatMap((f) => require('../landing-src/' + f + '.js'));
+const PAGES = require('../lib/service-packages.cjs').applyTiers(['services', 'apps', 'hire', 'industries', 'locations', 'translation'].flatMap((f) => require('../landing-src/' + f + '.js'))); // prices from the packages
 const GROUP = {
   'shopify-development': 'web', 'wordpress-woocommerce-development': 'web', 'website-redesign': 'web', 'landing-page-design': 'web', 'seo-speed-optimization': 'web',
   'react-nextjs-development': 'apps', 'saas-mvp-development': 'apps', 'multi-vendor-marketplace-development': 'apps', 'mobile-app-development': 'apps',
@@ -66,7 +66,7 @@ const sprite = '<svg width="0" height="0" style="position:absolute" aria-hidden=
 const icon = (k) => `<span class="mi-ic"><svg aria-hidden="true"><use href="#mi-${k}"/></svg></span>`;
 const money = (n, cur) => (cur === 'EUR' ? '€' : '$') + Number(n).toLocaleString('en-US');
 const priceOf = (p) => (p.kind === 'translation' ? p.price.label : p.price.from ? 'From ' + money(p.price.from, p.price.currency) : 'Fixed quote');
-const entry = (p) => ({ href: '/' + p.slug, name: p.name, price: priceOf(p), icon: ICON_OF[p.slug] || (p.kind === 'industry' ? 'spark' : 'layers') });
+const entry = (p) => ({ href: '/' + p.slug, name: p.name, price: priceOf(p), icon: ICON_OF[p.slug] || (p.kind === 'industry' ? 'spark' : 'layers'), tiers: !!p.tiers });
 
 const svc = PAGES.filter((p) => p.kind === 'service');
 for (const p of svc) if (!p.slug.startsWith('hire-') && !GROUP[p.slug]) console.warn('apply-redesign: ' + p.slug + ' has no menu group yet; shown under Apps & Products');
@@ -93,17 +93,26 @@ const MEGA = '<!--mega--><button type="button" class="mega-toggle" aria-expanded
   '<div class="where"><a href="/enterprise">Enterprise</a><a href="/tech-stack">Tech stack</a><a href="/pricing">See pricing</a><a class="all" href="/services">All services &#8594;</a></div></div></div><!--/mega-->';
 
 // ---------- homepage blocks ----------
+// Upwork style: a row of categories with round icons, then a card for every service in that category. Built from
+// landing-src, so a new service page appears here by itself as the team grows.
 function directory() {
+  const isSeo = (e) => /seo/.test(e.href);
   const tabs = [
-    ['dir-svc', 'Services', 'Detailed pages with what is included, pricing, timelines and related projects.', [...G.web, ...G.apps, ...G.auto, ...G.hire, ...G.lang]],
-    ['dir-ind', 'Industries', 'Websites built around how your industry wins customers.', G.ind],
-    ['dir-reg', 'Where we work', 'Wherever your business is, we work with you remotely, at times that suit your time zone.', REGIONS]
-  ];
-  return '<!--svc-directory--><div class="dir reveal"><div class="dir-top"><div class="dir-tabs" role="tablist" aria-label="Browse services">' +
-    tabs.map(([id, label, note], i) => `<button type="button" role="tab" id="${id}-tab" aria-controls="${id}" aria-selected="${i ? 'false' : 'true'}" tabindex="${i ? -1 : 0}" data-note="${esc(note)}">${esc(label)}</button>`).join('') +
-    `</div><p class="dir-note">${esc(tabs[0][2])}</p></div>` +
-    tabs.map(([id, , , list], i) => `<div class="dir-list" id="${id}" role="tabpanel" aria-labelledby="${id}-tab"${i ? ' hidden' : ''}>${list.map((e) => `<a href="${e.href}">${icon(e.icon)}<span><b>${esc(e.name)}</b><small>${esc(e.price)}</small></span></a>`).join('')}</div>`).join('') +
-    '</div><!--/svc-directory-->';
+    ['dir-web', 'Websites & Stores', 'layout', 'Shopify, WordPress, landing pages and redesigns, each with three fixed-price packages.', G.web.filter((e) => !isSeo(e))],
+    ['dir-apps', 'Apps & Software', 'window', 'Web apps, SaaS, mobile, desktop and marketplaces, built to grow with you.', G.apps],
+    ['dir-auto', 'AI & Automation', 'zap', 'Workflows and CRMs that take the busywork off your team.', G.auto],
+    ['dir-mkt', 'SEO & AI Search', 'gauge', 'Be found on Google and in AI answers.', G.web.filter(isSeo)],
+    ['dir-hire', 'Hire Developers', 'code', 'A senior developer on your project, at a fixed price per sprint.', G.hire],
+    ['dir-ind', 'By Industry', 'compass', 'Websites built around how your industry wins customers.', G.ind],
+    ['dir-lang', 'Translation', 'lang', 'Game, software and subtitle translation.', G.lang],
+    ['dir-reg', 'Where We Work', 'globe', 'Wherever your business is, we work with you remotely, at times that suit your time zone.', REGIONS]
+  ].filter((t) => t[4].length);
+  const card = (e) => `<a class="dir-card" href="${e.href}">${icon(e.icon)}<b>${esc(e.name)}</b><span class="dir-foot"><small>${esc(e.price)}</small>${e.tiers ? '<small class="dir-n">3 packages</small>' : ''}</span></a>`;
+  return '<!--svc-directory--><div class="dir dir2 reveal"><div class="dir-tabs" role="tablist" aria-label="Browse services by category">' +
+    tabs.map(([id, label, ic, note], i) => `<button type="button" role="tab" id="${id}-tab" aria-controls="${id}" aria-selected="${i ? 'false' : 'true'}" tabindex="${i ? -1 : 0}" data-note="${esc(note)}">${icon(ic)}<span>${esc(label)}</span></button>`).join('') +
+    `</div><p class="dir-note">${esc(tabs[0][3])}</p>` +
+    tabs.map(([id, , , , list], i) => `<div class="dir-grid" id="${id}" role="tabpanel" aria-labelledby="${id}-tab"${i ? ' hidden' : ''}>${list.map(card).join('')}</div>`).join('') +
+    '<p class="dir-more"><a href="/services" class="card-link">See every service &#8594;</a> <a href="/why-cleverstack" class="card-link">Why clients choose CleverStack &#8594;</a></p></div><!--/svc-directory-->';
 }
 
 // three packages for the homepage, read from the cards on /services so prices never drift
@@ -216,6 +225,8 @@ for (const rel of files()) {
     let n = nav.replace(/<div class="nav-svc">(<a [^>]*data-i18n="nav\.services">[^<]*<\/a>)<!--mega-->[\s\S]*?<!--\/mega--><\/div>/, '$1');
     n = n.replace(/<a href="[^"]*services\.html"[^>]*data-i18n="nav\.services">[^<]*<\/a>/, (a) => `<div class="nav-svc">${a}${MEGA}</div>`);
     if (!n.includes('data-i18n="nav.pricing"')) n = n.replace(/<!--\/mega--><\/div>/, `<!--/mega--></div> <a href="${up}pricing.html"${rel === 'pricing.html' ? ' class="active"' : ''} data-i18n="nav.pricing">Pricing</a>`);
+    // Why CleverStack, right after Pricing: the page that explains why to stay with us rather than a marketplace
+    if (!n.includes('data-i18n="nav.why"')) n = n.replace(/(<a [^>]*data-i18n="nav\.pricing">[^<]*<\/a>)/, `$1 <a href="${up}why-cleverstack.html"${rel === 'why-cleverstack.html' ? ' class="active"' : ''} data-i18n="nav.why">Why CleverStack</a>`);
     return n;
   });
   // in <head> (it is deferred): keeps clear of the tags other scripts manage before </body>

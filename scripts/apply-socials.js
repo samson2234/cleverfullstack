@@ -22,6 +22,8 @@ for (const file of walk(ROOT, [])) {
   const before = h;
   h = h.replace(/<div class="social-row">([\s\S]*?)<\/div>/g, (m, inner) => inner.includes(YT) ? m : '<div class="social-row">' + inner.replace(FB, FB + ' ' + YT_LINK) + '</div>');
   h = h.replace(/"sameAs": ?\[([^\]]*"https:\/\/www\.facebook\.com\/profile\.php\?id=61593363610983")\]/g, (m, list) => list.includes(YT) ? m : '"sameAs":[' + list + ',"' + YT + '"]');
+  // Why CleverStack after About in the footer's company links
+  h = h.replace(/(<li><a href="(?:\.\.\/)?about\.html" data-i18n="footer\.link_about">About<\/a><\/li>)(?!<li><a href="\/why-cleverstack")/g, '$1<li><a href="/why-cleverstack" data-i18n="footer.link_why">Why CleverStack</a></li>');
   // Buyer Protection next to Terms in the footer's company links (absolute path works at any depth)
   h = h.replace(/(<li><a href="(?:\.\.\/)?terms\.html" data-i18n="footer\.link_terms">Terms of Service<\/a><\/li>)(?!<li><a href="\/buyer-protection")/g, '$1<li><a href="/buyer-protection" data-i18n="footer.link_buyer">Buyer Protection</a></li>');
   if (h !== before) { fs.writeFileSync(file, h); n++; }
