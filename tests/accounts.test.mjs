@@ -391,3 +391,82 @@ test('service pages lead to ordering or a custom offer instead of the calendar',
   assert.match(read('account.html'), /data-chat-open>tell us about something custom/);
   assert.match(read('account.html'), /data-chat-msg="Hi, I would like a quote for ">Ask for a quote/);
 });
+
+test('packages: edited as drafts in the CRM, live only after publishing; removed ones cannot be ordered; sales cannot edit', async () => {
+  const admin = (await import('../api/admin.js')).default;
+  const { ADMIN } = await import('./helpers.mjs');
+  const adm = (body) => call(admin, { method: 'POST', url: '/api/admin', body, headers: ADMIN });
+  const list = (await call(admin, { url: '/api/admin?view=packages', headers: ADMIN })).body.packages;
+  assert.ok(list.length >= 6); const starter = list.find((p) => p.key === 'starter');
+  assert.ok(starter.live.questions.length >= 3, 'starter has requirement questions');
+  const edit = { ...starter.live, price: '549', features: ['Up to 5 pages', 'Contact form'], questions: [...starter.live.questions, { text: 'Preferred colours?', type: 'text' }] };
+  assert.equal((await adm({ action: 'pkg_save', key: 'starter', package: edit })).code, 200);
+  const { clearPackageCache } = await import('../lib/packages.js'); clearPackageCache();
+  assert.equal((await get('/api/account?op=config')).body.packages.find((p) => p.key === 'starter').amount_minor, 49900, 'drafts are not live');
+  assert.equal((await adm({ action: 'pkg_publish', key: 'starter' })).code, 200);
+  const live = (await get('/api/account?op=config')).body.packages.find((p) => p.key === 'starter');
+  assert.equal(live.amount_minor, 54900); assert.equal(live.edited, true); assert.deepEqual(live.features, ['Up to 5 pages', 'Contact form']);
+  const c = cookieFrom(await post({ op: 'signup', email: fresh(), password: 'Correct-horse-1', name: 'Pia' }));
+  const o = (await post({ op: 'order_package', package: 'starter' }, c)).body.order;
+  assert.equal(o.amount, 'USD 549.00', 'new orders use the published price');
+  assert.ok(o.questions.some((q) => q.text === 'Preferred colours?'), 'the order keeps its own questions');
+  // a new package, then removing it
+  assert.equal((await adm({ action: 'pkg_create', key: 'Landing Page!', package: { name: 'Landing Page', price: 299, currency: 'USD', revisions: 1, days: 5, features: 'One page', questions: [] } })).code, 200);
+  assert.equal((await adm({ action: 'pkg_publish', key: 'landingpage' })).code, 200);
+  assert.ok((await get('/api/account?op=config')).body.packages.some((p) => p.key === 'landingpage'));
+  assert.equal((await adm({ action: 'pkg_hide', key: 'landingpage' })).code, 200);
+  assert.ok(!(await get('/api/account?op=config')).body.packages.some((p) => p.key === 'landingpage'));
+  assert.equal((await post({ op: 'order_package', package: 'landingpage' }, c)).code, 400);
+  assert.equal((await adm({ action: 'pkg_save', key: 'starter', package: { ...edit, questions: [{ text: 'Pick', type: 'choice', options: 'only one' }] } })).code, 400, 'choice questions need 2 answers');
+  const { can } = await import('../lib/staff.js');
+  assert.equal(can('sales', { kind: 'action', action: 'pkg_publish' }), false);
+  // put the starter price back for the other tests
+  await adm({ action: 'pkg_save', key: 'starter', package: { ...starter.live, price: 499 } }); await adm({ action: 'pkg_publish', key: 'starter' });
+});
+
+test('requirements: answered question by question, required ones enforced; the work starts and the order chat gets them', async () => {
+  const c = cookieFrom(await post({ op: 'signup', email: fresh(), password: 'Correct-horse-1', name: 'Rae' }));
+  const o = (await post({ op: 'order_package', package: 'starter' }, c)).body.order;
+  assert.ok(o.conversation_id, 'the order chat exists from the start (for payment links)');
+  await A.markOrderPaid({ invoice: o.number, amount_minor: o.amount_minor, currency: 'USD', reference: 'CS-RQ' + n });
+  const qs = (await get('/api/account?op=order&id=' + o.id, c)).body.order.questions;
+  const answers = {};
+  for (const q of qs) answers[q.id] = q.type === 'text' ? 'Answer for ' + q.id : q.type === 'multi' ? [q.options[0], q.options[1]] : q.options[0];
+  const missing = { ...answers }; delete missing[qs.find((q) => q.required).id];
+  assert.equal((await post({ op: 'order_action', id: o.id, action: 'requirements', answers: missing }, c)).code, 400);
+  const r = await post({ op: 'order_action', id: o.id, action: 'requirements', answers }, c);
+  assert.equal(r.code, 200); assert.equal(r.body.order.status, 'in_progress');
+  assert.ok(Array.isArray(r.body.events) && r.body.events.length >= 3, 'actions answer with the whole order view (no second request)');
+  assert.match(r.body.order.requirements, new RegExp(qs[0].text.slice(0, 20).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+  const { getMessages } = await import('../lib/messages.js');
+  const msgs = await getMessages(r.body.order.conversation_id);
+  assert.ok((msgs.messages || msgs).some((m) => /My requirements/.test(m.body)), 'requirements land in the order chat');
+});
+
+test('team: message the client from the order (as Henry at CleverStack), deliver with files the client can download, client panel', async () => {
+  const admin = (await import('../api/admin.js')).default;
+  const { ADMIN } = await import('./helpers.mjs');
+  const adm = (body) => call(admin, { method: 'POST', url: '/api/admin', body, headers: ADMIN });
+  const email = fresh();
+  const s = await post({ op: 'signup', email, password: 'Correct-horse-1', name: 'Sol' });
+  const c = cookieFrom(s);
+  await getClient().execute({ sql: 'UPDATE client_users SET email_verified = 1 WHERE email = ?', args: [email] });
+  const o = (await post({ op: 'order_package', package: 'seo' }, c)).body.order;
+  const m = await adm({ action: 'order_message', id: o.id, body: 'Here is your payment link: https://pay.example/123' });
+  assert.equal(m.code, 200);
+  const notes = (await get('/api/account?op=notifications', c)).body.notifications;
+  assert.equal(notes[0].title, 'New message from Henry at CleverStack');
+  assert.equal((await adm({ action: 'order_mark_paid', id: o.id })).code, 200);
+  assert.equal((await adm({ action: 'order_start', id: o.id, note: 'Requirements received in the chat' })).body.order.status, 'in_progress', 'skip requirements');
+  const { saveFile } = await import('../lib/messages.js');
+  const f = await saveFile(o.conversation_id, { name: 'audit-report.txt', data: Buffer.from('SEO audit for example.com') });
+  const d = await adm({ action: 'order_deliver', id: o.id, note: 'Your audit is attached', files: [f] });
+  assert.equal(d.body.order.status, 'delivered'); assert.equal(d.body.order.delivery[0].name, 'audit-report.txt');
+  const dl = await get('/api/account?op=order_file&id=' + o.id + '&file=' + f.id, c);
+  assert.equal(dl.code, 200); assert.equal(String(dl.body), 'SEO audit for example.com');
+  const other = cookieFrom(await post({ op: 'signup', email: fresh(), password: 'Correct-horse-1', name: 'Tam' }));
+  assert.equal((await get('/api/account?op=order_file&id=' + o.id + '&file=' + f.id, other)).code, 404, 'only the order\'s client');
+  const panel = await call(admin, { url: '/api/admin?view=account&id=' + s.body.user.id, headers: ADMIN });
+  assert.equal(panel.code, 200); assert.equal(panel.body.orders[0].number, o.number);
+  assert.ok(panel.body.chats.length >= 1); assert.ok(panel.body.activity.some((a) => a.kind === 'deliver'));
+});

@@ -32,6 +32,7 @@ const MOBILE_NEW = '<a href="/signup" class="cta-book" data-acct-mjoin data-i18n
 const QUOTE = /<a href="https:\/\/calendly\.com\/henryygeorge25\/30min" class="btn (btn-primary|btn-ghost)" target="_blank" rel="noopener">Get a fixed quote(?: <span class="btn-arrow">(&#8594;|&rarr;)<\/span>)?<\/a>/g;
 const PRICE_KEYS = [['$499', 'starter'], ['$999', 'business'], ['$1,749', 'ecommerce'], ['$3,000', 'webapp'], ['$549', 'seo'], ['$799', 'redesign']];
 const QUOTE_LOG = [], QUOTE_CTX = [];
+const SPEC = '<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/api/*"}},{"not":{"href_matches":"/admin*"}},{"not":{"selector_matches":"[target=_blank],[href*=\'chat=1\']"}}]},"eagerness":"moderate"}]}</script>';
 const CUSTOM = { 'ai-seo-aeo-geo-services.html': 'AI search optimisation (AEO and GEO)', 'desktop-app-development.html': 'a desktop app', 'lovable-bolt-app-fixes.html': 'fixing my Lovable or Bolt app',
   'multi-vendor-marketplace-development.html': 'a multi-vendor marketplace', 'n8n-automation.html': 'n8n automation', 'plugin-extension-development.html': 'a plugin or browser extension', 'zoho-crm-automation.html': 'Zoho CRM automation' };
 const PICKER = /^(pricing|web-development-[a-z]+)\.html$/;
@@ -87,6 +88,14 @@ function transform(rel, h) {
     if (k && k !== 4) throw new Error('web-development-uk.html: expected 4 package cards, found ' + k);
   }
   if (rel === 'index.html' && HERO.test(h) && !h.includes('data-i18n="hero.cta_join"')) h = h.replace(HERO, HERO_NEW);
+  // speed: the browser fetches a page as soon as the pointer rests on its link, so the click opens it at once
+  // (prefetch only: nothing runs early, so analytics and chats are not touched). Not on the CRM pages.
+  if (!/^admin/.test(rel) && h.includes('</head>')) h = h.includes('type="speculationrules"') ? h.replace(/<script type="speculationrules">[\s\S]*?<\/script>/, () => SPEC) : h.replace('</head>', SPEC + '</head>');
+  // package cards follow the packages published in the CRM
+  if (/class="(?:pricing-card|pk)[ "]/.test(h) && h.includes('/account?order=') && !h.includes('packages-live.js')) {
+    const pre = rel.includes('/') ? '../' : '';
+    h = h.replace(/(<script src="(?:\.\.\/)*account-nav\.js(?:\?v=[0-9a-f]+)?" defer><\/script>)/, (m) => m + '<script src="' + pre + 'packages-live.js" defer></script>');
+  }
   return h;
 }
 module.exports = { transform };

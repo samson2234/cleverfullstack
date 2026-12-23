@@ -82,6 +82,7 @@
     pops.me.addEventListener('click', function (e) {
       if (!e.target.closest('[data-logout]')) return;
       e.preventDefault();
+      try { Object.keys(sessionStorage).forEach(function (x) { if (x.indexOf('cs_') === 0) sessionStorage.removeItem(x); }); } catch (err) {} // saved account pages
       fetch('/api/account', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ op: 'logout' }) }).then(function () { location.href = '/'; });
     });
     document.addEventListener('click', close);

@@ -98,6 +98,14 @@ Not built yet. When you are ready, sign up at https://developer.apple.com/progra
 - **Lifecycle emails** (`lib/lifecycle.js`, daily job): order reminders (offer waiting, unpaid when card payments are on, requirements, delivery to review, review request) and tips (welcome tips, two no-order nudges, a 30-day check-in). Each goes once; at most 40 a day (Resend free plan is 100 a day). Tips respect the sign-up opt-out, the Settings switch, unsubscribes and bounces. Every email is in the CRM Email Log as `client_...`.
 - **Platform updates:** send them as a CRM email campaign; account holders are CRM contacts.
 
+## Packages, requirements, team workflow and speed (added 23 Dec)
+
+- **Packages are edited in the CRM** (/admin-packages, owner and admins): name, price, currency, revisions, delivery days, description, features and the requirement questions (free text, choose one, choose several; required or not). Edits are drafts until **Publish**. Removing hides a package; orders already placed keep their own copy. The pricing, services and homepage cards follow published changes (`packages-live.js`); untouched cards keep their translated text. New packages appear on the pricing grids and in the account's New order tab.
+- **Order flow:** ordering creates the order chat at once (for payment links). The team: Message the client (chat, notification and email), Mark as paid, Skip requirements and start, Deliver with files (up to 10, 4 MB each, downloaded from the order page), Post an update, Cancel. Requirements answered on the order page start the work and land in the order chat. Completion shows a 5-star prompt that opens the review form.
+- **Client panel:** click a client in the Orders page's account list: details, orders, chats, activity, notifications and reminder emails. The Orders page refreshes itself every 15 s; the client's order page every 20 s, the account page every 30 s.
+- **Names:** the owner login shows to clients as "Henry"; team members show their own names ("... at CleverStack" in notifications).
+- **Speed:** pages open from the last copy at once and refresh in the background; actions answer with the whole order (no second request); links are fetched when the pointer rests on them (speculation rules, not on CRM pages); database setup runs once per schema version (`migrateOnce` in lib/db.js; raise a module's version after changing its tables); `op=config` is cached at the edge for 30 s.
+
 ## Before going live
 
 - [ ] Look through every page on the preview link.

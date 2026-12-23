@@ -23,7 +23,8 @@ import { getClient, saveSubmission } from '../lib/db.js';
 import { linkSubmissionToContact } from '../lib/contacts.js';
 import * as A from '../lib/accounts.js';
 import { createPayment, money, options as payOptions } from '../lib/payments.js';
-import { createConversation, linkFor } from '../lib/messages.js';
+import { createConversation, linkFor, addMessage, getFile } from '../lib/messages.js';
+import { livePackages } from '../lib/packages.js';
 import { sendResendEmail, ownerEmail, siteUrl, esc, emailShell } from '../lib/email.js';
 import { rateLimit } from '../lib/rate-limit.js';
 import { withMonitor, reportError } from '../lib/monitor.js';
@@ -83,6 +84,21 @@ async function newLead(u, how) {
   await mail(ownerEmail(), 'New account: ' + (u.name || u.email), '<h2 style="margin:0 0 12px">New CleverStack account</h2><p><b>' + esc(u.name || '') + '</b> (' + esc(u.email) + ')' +
     (u.company ? ', ' + esc(u.company) : '') + (u.country ? ', ' + esc(u.country) : '') + ' signed up with ' + esc(how) + '.</p><p>They are in the CRM under Leads. Their orders and messages appear there as they start.</p>' +
     button(siteUrl() + '/admin-orders', 'Open the team Orders page'));
+}
+
+// everything the order page shows, in one answer (actions return it too, so the page never waits for a second request)
+async function orderView(o) {
+  const [events, chat] = await Promise.all([A.orderEvents(o.id), o.conversation_id ? linkFor(o.conversation_id, siteUrl()) : null]);
+  return { order: publicOrder(o), events, chat };
+}
+// the order's own chat in the CRM Inbox: created with the order, so the team can send a payment link or questions at once
+async function orderChat(user, o, firstMessage) {
+  if (o.conversation_id) return o.conversation_id;
+  try {
+    const c = await createConversation({ name: user.name || user.email, email: user.email, subject: o.number + ': ' + o.title, firstMessage, firstSender: 'client' });
+    await A.setConversation(o.id, c.conversation.id);
+    return c.conversation.id;
+  } catch (e) { console.error('order chat not created:', e.message); return null; }
 }
 
 async function notifyOwner(o, what) {
@@ -155,7 +171,13 @@ async function handler(req, res) {
 
   if (req.method === 'GET') {
     const op = q.get('op');
-    if (op === 'config') return res.status(200).json({ google: googleOn(), pay_ready: payOptions().ready, packages: Object.entries(A.PACKAGES).map(([key, p]) => ({ key, name: p.name, amount: money(p.amount_minor, 'USD'), revisions: p.revisions, days: p.days })) });
+    if (op === 'config') {
+      // the same for everyone, so the CDN keeps it for 30 s: the pricing pages and the account page load it instantly
+      res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=30, stale-while-revalidate=300');
+      const pk = await livePackages();
+      return res.status(200).json({ google: googleOn(), pay_ready: payOptions().ready, packages: pk.map((p) => ({ key: p.key, name: p.name, amount: money(p.amount_minor, p.currency), amount_minor: p.amount_minor,
+        currency: p.currency, revisions: p.revisions, days: p.days, description: p.description, features: p.features, edited: p.edited })) });
+    }
     if (op === 'google') return googleStart(req, res, q);
     if (op === 'google_cb') return googleCallback(req, res, q);
     const user = await A.sessionUser(token);
@@ -172,8 +194,19 @@ async function handler(req, res) {
     if (op === 'order') {
       const o = await A.getOrder(q.get('id'));
       if (!A.canSee(user, o)) return res.status(404).json({ error: 'Order not found.' });
-      const chat = o.conversation_id ? await linkFor(o.conversation_id, siteUrl()) : null;
-      return res.status(200).json({ order: publicOrder(o), events: await A.orderEvents(o.id), chat });
+      return res.status(200).json(await orderView(o));
+    }
+    // a delivery file (only the order's own client, only files in the order's chat)
+    if (op === 'order_file') {
+      const o = await A.getOrder(q.get('id'));
+      if (!A.canSee(user, o) || !o.conversation_id) return res.status(404).json({ error: 'File not found.' });
+      const f = await getFile(o.conversation_id, parseInt(q.get('file')));
+      if (!f) return res.status(404).json({ error: 'File not found.' });
+      res.setHeader('Content-Type', f.mime || 'application/octet-stream');
+      res.setHeader('Content-Disposition', (f.image ? 'inline' : 'attachment') + '; filename="' + String(f.name).replace(/["\\\r\n]/g, '') + '"');
+      res.setHeader('Cache-Control', 'private, max-age=3600');
+      res.setHeader('X-Content-Type-Options', 'nosniff');
+      return res.status(200).send(f.data);
     }
     return res.status(400).json({ error: 'Unknown request.' });
   }
@@ -253,8 +286,9 @@ async function handler(req, res) {
     if (await limited(req, res, 'acct-order', 10, 3600000)) return;
     const r = await A.orderPackage(user, clip(b.package, 20), b.notes);
     if (r.error) return res.status(400).json(r);
+    await orderChat(user, r.order, 'I ordered the ' + r.order.title + ' package (' + r.order.number + ', ' + money(r.order.amount_minor, r.order.currency) + ').' + (r.order.description ? '\n\n' + r.order.description : ''));
     await notifyOwner(r.order, 'new package order');
-    return res.status(200).json({ order: publicOrder(r.order) });
+    return res.status(200).json({ order: publicOrder(await A.getOrder(r.order.id)) });
   }
   if (op === 'order_pay') {
     if (await limited(req, res, 'acct-pay', 10, 900000)) return;
@@ -274,17 +308,18 @@ async function handler(req, res) {
   if (op === 'order_action') {
     const action = clip(b.action, 20);
     if (!['accept', 'decline', 'requirements', 'approve', 'revision', 'withdraw'].includes(action)) return res.status(400).json({ error: 'Unknown action.' });
-    const r = await A.transition(b.id, action, { who: 'client', user, note: b.note });
+    const r = await A.transition(b.id, action, { who: 'client', user, note: b.note, answers: b.answers && typeof b.answers === 'object' ? b.answers : null });
     if (r.error) return res.status(400).json(r);
     const o = r.order;
-    // the order's chat: created the first time the client gets past the offer stage
-    if (!o.conversation_id && ['requirements', 'accept'].includes(action)) {
-      try { const c = await createConversation({ name: user.name, email: user.email, subject: o.number + ': ' + o.title }); await A.setConversation(o.id, c.conversation.id); }
-      catch (e) { console.error('order chat not created:', e.message); }
+    // the order's chat: created with the order (or when an offer is accepted); requirements and revision requests also land there
+    const convId = ['requirements', 'accept', 'revision'].includes(action) ? await orderChat(user, o) : o.conversation_id;
+    if (convId && ['requirements', 'revision'].includes(action)) {
+      const body = action === 'requirements' ? 'My requirements for ' + o.number + ':\n\n' + (o.requirements || '') : 'Revision request for ' + o.number + ':\n\n' + clip(b.note, 4000);
+      try { await addMessage(convId, { sender: 'client', body: body.slice(0, 5000) }); } catch (e) { console.error('order chat message failed:', e.message); }
     }
     const what = { accept: 'offer accepted', decline: 'offer declined', requirements: 'requirements received', approve: 'delivery approved', revision: 'revision requested', withdraw: 'cancelled before payment' }[action];
     await notifyOwner(o, what);
-    return res.status(200).json({ order: publicOrder(await A.getOrder(o.id)) });
+    return res.status(200).json(await orderView(await A.getOrder(o.id)));
   }
   return res.status(400).json({ error: 'Unknown request.' });
 }

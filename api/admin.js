@@ -82,8 +82,12 @@ import { can, login as staffLogin, ownerLogin, userForToken, logout as staffLogo
 import { sendWeeklyReport, sendMonthlyLeadsReport } from '../lib/analytics-report.js';
 import crypto from 'node:crypto';
 import { withMonitor, reportError } from '../lib/monitor.js';
-import { listAccounts, listOrders, getOrder, orderEvents, createOffer, transition as orderTransition, addStaffNote, declineCancellation, notifyEmail, markPaidManually, STATUSES as ORDER_STATUSES } from '../lib/accounts.js';
+import { adminPackages, saveDraft, createPackage, publishPackage, discardDraft, setPackageActive, movePackage } from '../lib/packages.js';
+import { accountDetail, listAccounts, listOrders, getOrder, orderEvents, createOffer, transition as orderTransition, addStaffNote, declineCancellation, notifyEmail, markPaidManually, STATUSES as ORDER_STATUSES } from '../lib/accounts.js';
 import { esc as escHtml, emailShell } from '../lib/email.js';
+
+// the name clients see on messages, offers and updates: the owner login shows as Henry; team members use their own names
+const staffLabel = (me) => (!me || !me.name || me.name === 'Owner') ? 'Henry' : me.name;
 
 // Failed-login lockout: after MAX_FAILS wrong passwords from an IP, the IP is
 // blocked for LOCKOUT_MS. Stored in-memory (per instance) — same threat model
@@ -222,7 +226,7 @@ async function notifyClient(conv, staffName, body) {
   if (!process.env.RESEND_API_KEY || !conv) return { sent: false };
   try {
     const link = await linkFor(conv.id, siteUrl());
-    const r = await sendResendEmail({ to: conv.client_email, subject: 'New message about ' + conv.subject + ' — CleverStack', html: clientMessageTemplate(conv.client_name, staffName, body, link) });
+    const r = await sendResendEmail({ to: conv.client_email, subject: 'New message about ' + conv.subject + ' | CleverStack', html: clientMessageTemplate(conv.client_name, staffName, body, link) });
     return { sent: !!r.ok, error: r.ok ? undefined : r.error };
   } catch (e) { return { sent: false, error: e.message }; }
 }
@@ -447,6 +451,12 @@ async function handler(req, res) {
       }
 
       // client-account orders (lib/accounts.js): list and one order with its timeline
+      if (view === 'account') {
+        const d = await accountDetail(parseInt(params.get('id')));
+        if (!d) return res.status(404).json({ error: 'Account not found' });
+        return res.status(200).json(d);
+      }
+      if (view === 'packages') return res.status(200).json({ packages: await adminPackages() });
       if (view === 'accounts') return res.status(200).json({ accounts: await listAccounts({ q: params.get('q') || '' }) });
       if (view === 'orders') return res.status(200).json({ orders: await listOrders({ status: params.get('status') || '', q: params.get('q') || '' }), statuses: ORDER_STATUSES });
       if (view === 'order') {
@@ -579,55 +589,85 @@ async function handler(req, res) {
         if (action === 'team_delete') { await deleteStaff(parseInt(body.id)); return res.status(200).json({ success: true }); }
         // ---- client-account orders ----
         if (action === 'offer_create') {
-          const r = await createOffer({ email: body.email, title: body.title, description: body.description, amount: body.amount, currency: body.currency, revisions: body.revisions, days: body.days, staffName: me.name || 'CleverStack' });
+          const r = await createOffer({ email: body.email, title: body.title, description: body.description, amount: body.amount, currency: body.currency, revisions: body.revisions, days: body.days, staffName: staffLabel(me) });
           if (r.error) return res.status(400).json({ error: r.error });
-          const mail = await emailOffer(r.order, me.name || 'The CleverStack team');
+          const mail = await emailOffer(r.order, staffLabel(me));
           return res.status(200).json({ order: r.order, emailed: mail.sent, emailError: mail.error });
         }
         if (['order_deliver', 'order_start', 'order_cancel'].includes(action)) {
-          const r = await orderTransition(parseInt(body.id), action.slice(6), { who: 'staff', staffName: me.name || 'CleverStack', note: body.note });
+          const r = await orderTransition(parseInt(body.id), action.slice(6), { who: 'staff', staffName: staffLabel(me), note: body.note, files: Array.isArray(body.files) ? body.files : [] });
           if (r.error) return res.status(400).json({ error: r.error });
-          const mail = await emailOrderUpdate(r.order, { deliver: 'Your delivery is ready', start: 'Work on your order has started', cancel: 'Your order was cancelled' }[action.slice(6)], body.note);
+          const files = action === 'order_deliver' && r.order.delivery.length ? '\n\nFiles: ' + r.order.delivery.map((x) => x.name).join(', ') + ' (download them on your order page)' : '';
+          const mail = await emailOrderUpdate(r.order, { deliver: 'Your delivery is ready', start: 'Work on your order has started', cancel: 'Your order was cancelled' }[action.slice(6)], (body.note || '') + files);
           return res.status(200).json({ order: r.order, emailed: mail.sent });
         }
+        // a message to the client in the order's chat (payment link or invoice, questions, updates); emailed too
+        if (action === 'order_message') {
+          const o = await getOrder(parseInt(body.id));
+          if (!o) return res.status(404).json({ error: 'Order not found' });
+          const text = String(body.body || '').trim().slice(0, 5000);
+          if (!text) return res.status(400).json({ error: 'Write the message first.' });
+          let convId = o.conversation_id;
+          if (!convId) {
+            const { conversation } = await createConversation({ name: o.email, email: o.email, subject: o.number + ': ' + o.title, firstMessage: text, firstSender: 'staff', staffName: staffLabel(me) });
+            convId = conversation.id;
+            await getClient().execute({ sql: 'UPDATE orders SET conversation_id = ? WHERE id = ?', args: [convId, o.id] });
+          } else await addMessage(convId, { sender: 'staff', body: text, staffName: staffLabel(me) });
+          const conv = await getConversation(convId);
+          try { await notifyEmail(o.email, { kind: 'message', title: 'New message from ' + staffLabel(me) + ' at CleverStack', body: text.slice(0, 160), link: '/order?id=' + o.id }); } catch (e) { console.error('message notification failed:', e.message); }
+          const mail = await notifyClient(conv, staffLabel(me), text);
+          return res.status(200).json({ ok: true, conversation_id: convId, emailed: mail.sent });
+        }
+        if (action === 'pkg_save' || action === 'pkg_create') {
+          const r = action === 'pkg_create' ? await createPackage(body.key, body.package) : await saveDraft(String(body.key || ''), body.package);
+          if (r.error) return res.status(400).json({ error: r.error });
+          return res.status(200).json({ ok: true, packages: await adminPackages() });
+        }
+        if (['pkg_publish', 'pkg_discard', 'pkg_hide', 'pkg_show', 'pkg_up', 'pkg_down'].includes(action)) {
+          const k = String(body.key || '');
+          const r = action === 'pkg_publish' ? await publishPackage(k) : action === 'pkg_discard' ? await discardDraft(k)
+            : action === 'pkg_hide' || action === 'pkg_show' ? await setPackageActive(k, action === 'pkg_show') : await movePackage(k, action === 'pkg_up' ? 'up' : 'down');
+          if (r.error) return res.status(400).json({ error: r.error });
+          return res.status(200).json({ ok: true, packages: await adminPackages() });
+        }
         if (action === 'order_mark_paid') {
-          const r = await markPaidManually(parseInt(body.id), me.name || 'CleverStack', body.note);
+          const r = await markPaidManually(parseInt(body.id), staffLabel(me), body.note);
           if (r.error) return res.status(400).json({ error: r.error });
           const mail = await emailOrderUpdate(r.order, 'Payment received, thank you', (body.note ? body.note + '\n\n' : '') + 'Next: open your order and tell us what you need, so we can start.');
           return res.status(200).json({ order: r.order, emailed: mail.sent });
         }
         if (action === 'refund_approve') {
-          const r = await orderTransition(parseInt(body.id), 'refund_approved', { who: 'staff', staffName: me.name || 'CleverStack', note: body.note });
+          const r = await orderTransition(parseInt(body.id), 'refund_approved', { who: 'staff', staffName: staffLabel(me), note: body.note });
           if (r.error) return res.status(400).json({ error: r.error });
           const mail = await emailOrderUpdate(r.order, 'Your cancellation is approved', (body.note ? body.note + '\n\n' : '') + 'Your refund goes back to the card or account you paid with. Banks usually show it within 5 to 10 business days.');
           return res.status(200).json({ order: r.order, emailed: mail.sent });
         }
         if (action === 'refund_decline') {
-          const r = await declineCancellation(parseInt(body.id), me.name || 'CleverStack', body.note);
+          const r = await declineCancellation(parseInt(body.id), staffLabel(me), body.note);
           if (r.error) return res.status(400).json({ error: r.error });
           const mail = await emailOrderUpdate(r.order, 'An answer to your cancellation request', body.note);
           return res.status(200).json({ order: r.order, emailed: mail.sent });
         }
         if (action === 'order_update') {
-          const r = await addStaffNote(parseInt(body.id), me.name || 'CleverStack', body.note);
+          const r = await addStaffNote(parseInt(body.id), staffLabel(me), body.note);
           if (r.error) return res.status(400).json({ error: r.error });
           const mail = await emailOrderUpdate(r.order, 'An update on your order', body.note);
           return res.status(200).json({ order: r.order, emailed: mail.sent });
         }
         if (action === 'msg_send') {
           const id = parseInt(body.id);
-          await addMessage(id, { sender: 'staff', body: body.body, staffName: me.name || 'CleverStack' });
+          await addMessage(id, { sender: 'staff', body: body.body, staffName: staffLabel(me) });
           const conv = await getConversation(id);
           // the client's account bell (if they have a verified account with this email)
-          try { await notifyEmail(conv.client_email, { kind: 'message', title: 'New message from ' + (me.name || 'CleverStack'), body: String(body.body).slice(0, 160), link: '/account#messages' }); } catch (e) { console.error('message notification failed:', e.message); }
-          const [mail] = await Promise.all([body.email === false ? { sent: false } : notifyClient(conv, me.name || 'The CleverStack team', String(body.body)),
-            pushToClient(conv, { staffName: me.name || 'Henry', text: String(body.body) })]);
+          try { await notifyEmail(conv.client_email, { kind: 'message', title: 'New message from ' + staffLabel(me) + ' at CleverStack', body: String(body.body).slice(0, 160), link: '/account#messages' }); } catch (e) { console.error('message notification failed:', e.message); }
+          const [mail] = await Promise.all([body.email === false ? { sent: false } : notifyClient(conv, staffLabel(me), String(body.body)),
+            pushToClient(conv, { staffName: staffLabel(me), text: String(body.body) })]);
           return res.status(200).json({ success: true, emailed: mail.sent, emailError: mail.error });
         }
         if (action === 'conv_create') {
           const { conversation } = await createConversation({ name: body.name, email: body.email, subject: body.subject, submissionId: parseInt(body.submission_id) || null,
-            firstMessage: body.body, firstSender: 'staff', staffName: me.name || 'CleverStack' });
-          const mail = await notifyClient(conversation, me.name || 'The CleverStack team', String(body.body || ''));
+            firstMessage: body.body, firstSender: 'staff', staffName: staffLabel(me) });
+          const mail = await notifyClient(conversation, staffLabel(me), String(body.body || ''));
           return res.status(200).json({ success: true, id: conversation.id, emailed: mail.sent, emailError: mail.error });
         }
         if (action === 'msg_upload') {
@@ -636,9 +676,9 @@ async function handler(req, res) {
           const conv = await getConversation(id);
           if (!conv) return res.status(404).json({ error: 'Conversation not found' });
           const file = await saveFile(id, { name: ps.get('name'), data: req.body });
-          const msgId = await addMessage(id, { sender: 'staff', body: '', fileId: file.id, staffName: me.name || 'CleverStack' });
-          const push = pushToClient(conv, { staffName: me.name || 'Henry', text: '📎 ' + file.name });
-          const mail = ps.get('email') === '1' ? await notifyClient(conv, me.name || 'The CleverStack team', '📎 Sent you a file: ' + file.name + '\n\nOpen the conversation to view or download it.') : { sent: false };
+          const msgId = await addMessage(id, { sender: 'staff', body: '', fileId: file.id, staffName: staffLabel(me) });
+          const push = pushToClient(conv, { staffName: staffLabel(me), text: '📎 ' + file.name });
+          const mail = ps.get('email') === '1' ? await notifyClient(conv, staffLabel(me), '📎 Sent you a file: ' + file.name + '\n\nOpen the conversation to view or download it.') : { sent: false };
           await push;
           return res.status(200).json({ success: true, id: msgId, file, emailed: mail.sent, emailError: mail.error });
         }
