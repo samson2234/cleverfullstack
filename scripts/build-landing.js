@@ -50,6 +50,11 @@ const CASE_BLURB = {
   'alexfit-coaching-fitness-website': 'A demo website for a fitness coach, with trainer profiles and a three-click booking flow.',
   'fytr-hub-fight-night-platform': 'A full-stack Next.js platform for finding UK fight nights by distance, with fight cards and dashboards for gyms and promoters.',
   'stringmaster-guitar-learning-platform': 'A demo guitar learning platform in Next.js, with an interactive fretboard, chord diagrams and a play-along song player.',
+  'clark-crew-bbq-restaurant-website': 'A bold site for a world champion BBQ team\'s restaurant in Oklahoma City, with menus, reservations, online ordering, catering and BBQ classes one tap away.',
+  'bumms-bbq-food-trailer-website': 'A custom site for a family BBQ trailer in Norman, Oklahoma, with a live "where we are today" update, the menu, order-ahead and click-to-call.',
+  'sweet-to-the-soul-food-truck-website': 'A colourful site for a food truck in Fayetteville, Tennessee, with a specials ticker, monthly specials, the full menu and one-tap calling.',
+  'the-party-people-catering-website': 'An elegant catering site for weddings and events in Alabaster, Alabama, with a sample menu, gallery and an availability booking form.',
+  'dmk-party-rentals-event-rental-website': 'An event rental site for a family business in Tulare, California, where customers book tables, chairs and decor by date with an online cart.',
   'fittrack-fitness-tracking-app': 'A React Native fitness app with quick workout logging, progress charts, goals and streaks, on a Node.js backend.'
 };
 

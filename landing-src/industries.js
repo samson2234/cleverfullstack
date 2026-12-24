@@ -193,8 +193,8 @@ module.exports = [
         'Restaurant groups need one page per location with its own address, hours, menu differences, booking link and photos. Each location page can rank in its own neighbourhood, and guests land straight on the place they are going to.'
       ]]
     ],
-    cases: ['spice-and-savor-restaurant-web-app', 'pure-energy-smoothie-landing-page'],
-    caseNote: 'Spice & Savor is a demo restaurant web app we built in React with a dynamic menu that supports dietary filters and dish categories, and an online reservation system. Pure Energy is a demo launch page for a smoothie brand with a sticky call to action and email sign-up.',
+    cases: ['clark-crew-bbq-restaurant-website', 'bumms-bbq-food-trailer-website', 'sweet-to-the-soul-food-truck-website', 'the-party-people-catering-website'],
+    caseNote: 'Real restaurant, food truck and catering websites we built for clients in the United States. Open any of them to see what we built and visit the live site.',
     faqs: [
       ['How much does a restaurant website cost?', 'A restaurant site starts with our Starter Website package at $499 for up to 5 pages with a menu, map and contact details. Online ordering, bookings and larger sites are quoted after a free call.'],
       ['Can I update the menu myself?', 'Yes. The menu is managed in the CMS, so changing a dish or a price takes a minute.'],

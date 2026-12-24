@@ -566,5 +566,142 @@
     "price": "$400 - $600",
     "duration": "7-14 days",
     "industry": "Carpet & Upholstery Cleaning"
+  },
+  {
+    "id": "clarkcrew",
+    "slug": "clark-crew-bbq-restaurant-website",
+    "title": "Clark Crew BBQ",
+    "subtitle": "BBQ Restaurant • Restaurant Website",
+    "img": "/images/portfolio/clarkcrew-1200.webp",
+    "imgAlt": "Clark Crew BBQ restaurant website homepage with a BBQ spread and Order Now button",
+    "liveUrl": "https://www.clarkcrewbbq.com/",
+    "client": {
+      "name": "Clark Crew BBQ",
+      "title": "BBQ restaurant, Oklahoma City",
+      "country": "United States"
+    },
+    "rated": false,
+    "goal": "Clark Crew BBQ is a world champion competition BBQ team with a family restaurant in Oklahoma City. The website had to feel as bold as the food and get guests to the next step fast: see the menus, reserve a table, order online for curbside pickup, book catering or sign up for a BBQ class.",
+    "challenges": "A busy restaurant site has to serve very different visitors at once: diners checking hours, regulars ordering takeout, companies looking for catering and fans who want a class with the pitmaster. All of that had to stay one tap away on a phone, alongside reservations, gift cards and the shop.",
+    "solutions": "We built a full-screen hero slider of real dishes with clear See Our Menus and Order Online buttons, a header with Catering and Order Now always visible, online reservations, menus, gift cards, a shop, BBQ class pages and the team's story. Online ordering connects to the restaurant's ordering system, and the site carries restaurant schema with hours, address and reservations for search engines.",
+    "outcome": "Clark Crew BBQ has a site that matches its championship brand, with menus, reservations, online ordering, catering and classes all reachable from the first screen.",
+    "skills": [
+      "Restaurant Website",
+      "Online Ordering",
+      "Reservations",
+      "Menus",
+      "Schema Markup",
+      "Responsive Design"
+    ],
+    "industry": "Restaurants & Catering"
+  },
+  {
+    "id": "bumms",
+    "slug": "bumms-bbq-food-trailer-website",
+    "title": "Bumm's BBQ",
+    "subtitle": "BBQ Food Trailer • Custom Website",
+    "img": "/images/portfolio/bumms-1200.webp",
+    "imgAlt": "Bumm's BBQ website: Backyard BBQ to your table, with Order online and Call to order buttons",
+    "liveUrl": "https://www.bummsbbq.com/",
+    "client": {
+      "name": "Bumm's BBQ",
+      "title": "Family BBQ trailer, Norman, Oklahoma",
+      "country": "United States"
+    },
+    "rated": false,
+    "goal": "Bumm's BBQ is a family-run barbecue trailer in Norman, Oklahoma. They needed a fun, bright website that shows off their smoked meats, lets people order ahead to skip the line, and tells them where the trailer is today.",
+    "challenges": "A food trailer moves, so the most important question is always where are you today. The site also had to make ordering and calling effortless on a phone and give the family's personality and recipes a real voice.",
+    "solutions": "We designed and built a custom, fast-loading site with a bold sunburst brand style, a live Where we are today update, a Find the Trailer page, a full menu, popular items and an Order ahead section linked to their online ordering, plus click-to-call buttons everywhere. It includes restaurant schema for local search.",
+    "outcome": "Bumm's BBQ has a site with as much character as their food, where customers can check the trailer's location, browse the menu and order ahead in a few taps.",
+    "skills": [
+      "Custom Website",
+      "Online Ordering",
+      "Local SEO",
+      "Schema Markup",
+      "Responsive Design",
+      "Netlify"
+    ],
+    "industry": "Restaurants & Catering"
+  },
+  {
+    "id": "sweet2thesoul",
+    "slug": "sweet-to-the-soul-food-truck-website",
+    "title": "Sweet to the Soul",
+    "subtitle": "Food Truck • Custom Website",
+    "img": "/images/portfolio/sweet2thesoul-1200.webp",
+    "imgAlt": "Sweet to the Soul food truck website with specials ticker and See Full Menu button",
+    "liveUrl": "https://sweet2thesoul1.com/",
+    "client": {
+      "name": "Sweet to the Soul",
+      "title": "Food truck, Fayetteville, Tennessee",
+      "country": "United States"
+    },
+    "rated": false,
+    "goal": "Sweet to the Soul is a food truck in Fayetteville, Tennessee, serving specialty grilled sandwiches, loaded nachos, dirty sodas, smoothies and coffee. They wanted a site as colourful as their truck that shows the menu and the monthly specials and gets people to call in their order.",
+    "challenges": "Specials change every month, so the site had to make them easy to update and impossible to miss, while keeping the full menu, a printable menu and the phone number right at hand on mobile.",
+    "solutions": "We built a vibrant custom site around their artwork, with a scrolling specials ticker, a monthly Specials section, Signature Favorites, the full menu with a PDF version, a sticky call button and links to their social pages.",
+    "outcome": "Sweet to the Soul has a bright, playful site that keeps the monthly specials front and centre and turns visitors into phone orders.",
+    "skills": [
+      "Custom Website",
+      "Menu Design",
+      "Specials Section",
+      "Click-to-Call",
+      "Responsive Design"
+    ],
+    "industry": "Restaurants & Catering"
+  },
+  {
+    "id": "dmk",
+    "slug": "dmk-party-rentals-event-rental-website",
+    "title": "DMK Party Rentals & Decoration",
+    "subtitle": "Event Rentals • Booking Website",
+    "img": "/images/portfolio/dmk-1200.webp",
+    "imgAlt": "DMK Party Rentals website: Events Done Right, with Book Now button and rental search",
+    "liveUrl": "https://www.dmk-partyrentals.com/",
+    "client": {
+      "name": "DMK Party Rentals & Decoration",
+      "title": "Family-owned event rentals, Tulare, California",
+      "country": "United States"
+    },
+    "rated": false,
+    "goal": "DMK Party Rentals & Decoration is a Latino family-owned business in Tulare, California, renting tables, chairs, linens, table settings and backdrops for weddings and parties. They needed customers to browse rentals and book online by date instead of calling for every quote.",
+    "challenges": "Rentals depend on availability for a given date, so customers had to be able to pick their event date, see what is available, build a cart and book, with packages and full-service events alongside single items.",
+    "solutions": "We built an elegant rental site with a large event photo and Book Now, a search box, an Order by Date booking flow with a cart, categories for tables, chairs, tablecloths, table settings, outdoor items, backdrops, table and chair packages and full-service events, plus customer reviews, FAQs and links to Yelp, Instagram, Pinterest and TikTok.",
+    "outcome": "DMK customers can now find, check and book their rentals online for their event date, with the full catalogue and packages in one place.",
+    "skills": [
+      "Booking Website",
+      "Order by Date",
+      "Rental Catalogue",
+      "Online Cart",
+      "Responsive Design"
+    ],
+    "industry": "Restaurants & Catering"
+  },
+  {
+    "id": "partypeople",
+    "slug": "the-party-people-catering-website",
+    "title": "The Party People",
+    "subtitle": "Wedding & Event Catering • Web App",
+    "img": "/images/portfolio/partypeople-1200.webp",
+    "imgAlt": "The Party People catering website: Every Celebration Deserves a Personal Touch",
+    "liveUrl": "https://party-people-plates.base44.app/",
+    "client": {
+      "name": "The Party People",
+      "title": "Wedding and event catering, Alabaster, Alabama",
+      "country": "United States"
+    },
+    "rated": false,
+    "goal": "The Party People is a newly licensed caterer in Alabaster, Alabama, cooking from scratch for intimate weddings, private parties and small corporate events. They needed a warm, elegant site that sells the personal touch and lets couples check availability and book.",
+    "challenges": "A new caterer has to win trust quickly: the site had to show the food, the story and real moments, explain what to expect, and make checking a date and booking an event simple.",
+    "solutions": "We built an elegant web app with a cinematic hero, the owner's story, a sample menu with dishes, a gallery, services for weddings, private parties and corporate events, a Check Availability booking form with what to expect, kind words from clients and clear Book Your Event buttons throughout.",
+    "outcome": "The Party People has a polished site that feels as special as the events they cater, with availability and booking built in.",
+    "skills": [
+      "Web App",
+      "Booking Form",
+      "Menu Showcase",
+      "Gallery",
+      "Responsive Design"
+    ],
+    "industry": "Restaurants & Catering"
   }
 ]
