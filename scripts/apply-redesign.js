@@ -243,9 +243,13 @@ for (const rel of files()) {
     let n = nav.replace(/<div class="nav-svc">(<a [^>]*data-i18n="nav\.services">[^<]*<\/a>)<!--mega-->[\s\S]*?<!--\/mega--><\/div>/, '$1');
     n = n.replace(/<a href="[^"]*services\.html"[^>]*data-i18n="nav\.services">[^<]*<\/a>/, (a) => `<div class="nav-svc">${a}${MEGA}</div>`);
     if (!n.includes('data-i18n="nav.pricing"')) n = n.replace(/<!--\/mega--><\/div>/, `<!--/mega--></div> <a href="${up}pricing.html"${rel === 'pricing.html' ? ' class="active"' : ''} data-i18n="nav.pricing">Pricing</a>`);
-    // Why CleverStack, right after Pricing: the page that explains why to stay with us rather than a marketplace
-    if (!n.includes('data-i18n="nav.why"')) n = n.replace(/(<a [^>]*data-i18n="nav\.pricing">[^<]*<\/a>)/, `$1 <a href="${up}why-cleverstack.html"${rel === 'why-cleverstack.html' ? ' class="active"' : ''} data-i18n="nav.why">Why CleverStack</a>`);
-    if (rel === 'why-cleverstack.html') n = n.replace(/<a href="why-cleverstack\.html" data-i18n="nav\.why">/, '<a href="why-cleverstack.html" class="active" data-i18n="nav.why">');
+    // Why CleverStack sits under About (a small dropdown), so the header stays on one line
+    n = n.replace(/ ?<a href="[^"]*why-cleverstack\.html"[^>]*data-i18n="nav\.why">[^<]*<\/a>/g, '');
+    n = n.replace(/<div class="nav-about">(<a [^>]*data-i18n="nav\.about">[^<]*<\/a>)[\s\S]*?<\/div><\/div>/, '$1');
+    const whyOn = rel === 'why-cleverstack.html';
+    n = n.replace(/<a href="([^"]*)about\.html"([^>]*) data-i18n="nav\.about">([^<]*)<\/a>/, (m, pre, attrs, label) =>
+      `<div class="nav-about"><a href="${pre}about.html"${whyOn ? attrs.replace(/ class="active"/, '') : attrs} data-i18n="nav.about">${label}</a>` +
+      `<div class="nav-sub"><a href="${pre}about.html" data-i18n="nav.about_us">About us</a><a href="${pre}why-cleverstack.html"${whyOn ? ' class="active"' : ''} data-i18n="nav.why">Why CleverStack</a></div></div>`);
     return n;
   });
   // in <head> (it is deferred): keeps clear of the tags other scripts manage before </body>
