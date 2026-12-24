@@ -97,13 +97,13 @@
       var ringPt = function (rg, a) { var x = Math.cos(a) * rg.k, z = Math.sin(a) * rg.k, ci = Math.cos(rg.inc * RAD), si = Math.sin(rg.inc * RAD);
         var y = -z * ci; z = z * si; var cr = Math.cos(rg.rot * RAD), sr = Math.sin(rg.rot * RAD); return [x * cr - y * sr, x * sr + y * cr, z]; };
       var drawRing = function (rg, front, R, cx, cy, light, time) {
-        ctx.lineWidth = Math.max(1, dpr * (front ? 1.4 : 1));
+        ctx.lineWidth = Math.max(1, dpr * (front ? 1.4 : 1) * (light ? 1.5 : 1));
         var STEP = 96;
         for (var i = 0; i < STEP; i++) {
           var p = ringPt(rg, i / STEP * 6.283), q = ringPt(rg, (i + 1) / STEP * 6.283);
           if ((p[2] > 0) !== front) continue;
           var al = front ? 0.55 : 0.16;
-          ctx.strokeStyle = light ? 'rgba(79,70,229,' + al * 0.75 + ')' : 'rgba(129,140,248,' + al + ')';
+          ctx.strokeStyle = light ? 'rgba(67,56,202,' + Math.min(1, al * 1.15) + ')' : 'rgba(129,140,248,' + al + ')';
           ctx.beginPath(); ctx.moveTo(cx + p[0] * R, cy - p[1] * R); ctx.lineTo(cx + q[0] * R, cy - q[1] * R); ctx.stroke();
         }
         // comet with a fading tail
@@ -111,8 +111,8 @@
         for (var j = 24; j >= 0; j--) {
           var c = ringPt(rg, head - j * 0.03 * Math.sign(rg.spd || 1)); if ((c[2] > 0) !== front) continue;
           var f = 1 - j / 24, rad = dpr * (j ? 2.2 * f : 3.6);
-          ctx.fillStyle = light ? 'rgba(79,70,229,' + (0.85 * f) + ')' : (j ? 'rgba(55,196,187,' + (0.7 * f) + ')' : '#e6fffb');
-          if (!j && !light) { ctx.shadowColor = '#37C4BB'; ctx.shadowBlur = 18 * dpr; }
+          ctx.fillStyle = light ? (j ? 'rgba(13,148,136,' + (0.85 * f) + ')' : '#0d9488') : (j ? 'rgba(55,196,187,' + (0.7 * f) + ')' : '#e6fffb');
+          if (!j) { ctx.shadowColor = light ? 'rgba(13,148,136,.7)' : '#37C4BB'; ctx.shadowBlur = (light ? 12 : 18) * dpr; }
           ctx.beginPath(); ctx.arc(cx + c[0] * R, cy - c[1] * R, rad, 0, 6.283); ctx.fill(); ctx.shadowBlur = 0;
         }
       };
@@ -123,21 +123,22 @@
         for (var r = 0; r < RINGS.length; r++) drawRing(RINGS[r], false, R, cx, cy, light, time);
         // atmosphere and body
         var atm = ctx.createRadialGradient(cx, cy, R * 0.9, cx, cy, R * 1.32);
-        if (light) { atm.addColorStop(0, 'rgba(99,102,241,.12)'); atm.addColorStop(1, 'rgba(99,102,241,0)'); }
+        if (light) { atm.addColorStop(0, 'rgba(99,102,241,.38)'); atm.addColorStop(0.5, 'rgba(45,212,191,.14)'); atm.addColorStop(1, 'rgba(99,102,241,0)'); }
         else { atm.addColorStop(0, 'rgba(99,102,241,.55)'); atm.addColorStop(0.45, 'rgba(42,167,159,.16)'); atm.addColorStop(1, 'rgba(42,167,159,0)'); }
         ctx.fillStyle = atm; ctx.beginPath(); ctx.arc(cx, cy, R * 1.32, 0, 6.283); ctx.fill();
         var body = ctx.createRadialGradient(cx - R * 0.35, cy - R * 0.4, R * 0.1, cx, cy, R);
-        if (light) { body.addColorStop(0, '#ffffff'); body.addColorStop(0.7, '#f3f4ff'); body.addColorStop(1, '#e4e7fb'); }
+        // light mode: a deep indigo globe with bright continents, so it stands out on the white page
+        if (light) { body.addColorStop(0, '#6d6af5'); body.addColorStop(0.55, '#4338ca'); body.addColorStop(1, '#1e1b4b'); }
         else { body.addColorStop(0, '#1d1f4a'); body.addColorStop(0.55, '#0b0c22'); body.addColorStop(1, '#04040b'); }
         ctx.fillStyle = body; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 6.283); ctx.fill();
-        ctx.lineWidth = dpr * 1.2; ctx.strokeStyle = light ? 'rgba(79,70,229,.22)' : 'rgba(165,180,252,.5)'; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 6.283); ctx.stroke();
+        ctx.lineWidth = dpr * (light ? 1.6 : 1.2); ctx.strokeStyle = light ? 'rgba(165,180,252,.9)' : 'rgba(165,180,252,.5)'; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 6.283); ctx.stroke();
         // dots: land bright, sea faint; brighter toward the lit side
         for (var i = 0; i < pts.length; i++) {
           var p = pts[i], x = p[0] * c - p[2] * s, z = p[0] * s + p[2] * c, y = p[1] * ct - z * st; z = p[1] * st + z * ct;
           if (z < 0) continue;
           var a = Math.min(1, z * 1.15), lit = Math.max(0.25, 0.65 - x * 0.35 + y * 0.2);
-          if (p[3] > 0) { ctx.fillStyle = light ? 'rgba(79,70,229,' + (0.25 + 0.6 * a * lit) + ')' : (i % 5 ? 'rgba(165,180,252,' : 'rgba(55,196,187,') + (0.35 + 0.65 * a * lit) + ')'; var rd = d0 * (0.8 + 0.7 * a); }
-          else { ctx.fillStyle = light ? 'rgba(79,70,229,' + (0.1 * a) + ')' : 'rgba(129,140,248,' + (0.16 * a) + ')'; rd = d0 * 0.55; }
+          if (p[3] > 0) { ctx.fillStyle = light ? (i % 5 ? 'rgba(224,231,255,' : 'rgba(94,234,212,') + (0.4 + 0.6 * a * lit) + ')' : (i % 5 ? 'rgba(165,180,252,' : 'rgba(55,196,187,') + (0.35 + 0.65 * a * lit) + ')'; var rd = d0 * (0.8 + 0.7 * a); }
+          else { ctx.fillStyle = light ? 'rgba(199,210,254,' + (0.14 * a) + ')' : 'rgba(129,140,248,' + (0.16 * a) + ')'; rd = d0 * 0.55; }
           ctx.fillRect(cx + x * R - rd / 2, cy - y * R - rd / 2, rd, rd);
         }
         // city lights that twinkle
@@ -145,13 +146,13 @@
           var cp = cities[q2], xx = cp[0] * c - cp[2] * s, zz = cp[0] * s + cp[2] * c, yv = cp[1] * ct - zz * st; zz = cp[1] * st + zz * ct;
           if (zz < 0.1) continue;
           var tw = 0.55 + 0.45 * Math.sin(time * 0.002 + cp[3] * 40);
-          ctx.fillStyle = light ? 'rgba(15,118,110,' + 0.8 * tw + ')' : 'rgba(230,255,250,' + 0.9 * tw + ')';
-          if (!light) { ctx.shadowColor = '#37C4BB'; ctx.shadowBlur = 8 * dpr; }
+          ctx.fillStyle = 'rgba(230,255,250,' + 0.9 * tw + ')';
+          ctx.shadowColor = '#37C4BB'; ctx.shadowBlur = 8 * dpr;
           ctx.beginPath(); ctx.arc(cx + xx * R, cy - yv * R, d0 * 1.5, 0, 6.283); ctx.fill(); ctx.shadowBlur = 0;
         }
         // light on the rim, from the top left
         var rim = ctx.createRadialGradient(cx - R * 0.5, cy - R * 0.55, 0, cx - R * 0.5, cy - R * 0.55, R * 1.2);
-        rim.addColorStop(0, light ? 'rgba(255,255,255,.55)' : 'rgba(199,210,254,.16)'); rim.addColorStop(1, 'rgba(255,255,255,0)');
+        rim.addColorStop(0, light ? 'rgba(255,255,255,.28)' : 'rgba(199,210,254,.16)'); rim.addColorStop(1, 'rgba(255,255,255,0)');
         ctx.fillStyle = rim; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 6.283); ctx.fill();
         for (var r2 = 0; r2 < RINGS.length; r2++) drawRing(RINGS[r2], true, R, cx, cy, light, time);
       };
