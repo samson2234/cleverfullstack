@@ -160,6 +160,11 @@ const SHOW_CSS = `<style>
 .ax-brand{position:absolute;top:18px;right:22px;z-index:2;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.6)}
 @media(max-width:900px){.ax-split{grid-template-columns:1fr;padding-top:90px;min-height:0}.ax-show{order:2;position:relative;top:0;height:auto;min-height:470px}.ax-slide{padding:24px 24px 70px;gap:20px}.ax-frame img{max-height:30vh}.ax-bars{left:24px;right:24px}}
 @media(prefers-reduced-motion:reduce){.ax-slide,.ax-frame{transition:none}.ax-bars button.on span{animation:none;width:100%}}
+/* a phone set to "desktop site" (about 980 wide and very tall): one column, form first, larger text and fields */
+@media(min-width:901px) and (max-aspect-ratio:4/5){.ax-split{grid-template-columns:1fr;min-height:0;padding:120px 40px 56px;gap:36px;max-width:900px}
+.ax-split .ax-auth{max-width:680px;padding:0}.ax-show{order:2;position:relative;top:0;height:auto;min-height:620px;max-height:none}.ax-frame img{max-height:none}
+.ax-split{font-size:20px}.ax-split h1{font-size:44px}.ax-split .ax-form label{font-size:19px}.ax-split .ax-form input,.ax-split .ax-btn,.ax-split .ax-google{font-size:20px;padding:18px 20px}
+.ax-split .ax-links,.ax-split .ax-trust,.ax-split .sub{font-size:18px}.ax-cap strong{font-size:44px}.ax-cap p{font-size:20px}.ax-split .ax-form .hint{font-size:16px}.ax-split .ax-form label:has(input[type=checkbox]){font-size:17px}.ax-split .ax-pw button{font-size:17px}}
 </style>`;
 const showcase = '<aside class="ax-show" aria-label="Recent work by CleverStack" aria-roledescription="carousel"><span class="ax-brand">Our work</span>' +
   WORK.map(([img, name, kind, line, page], i) => `<div class="ax-slide${i ? '' : ' on'}" aria-hidden="${i ? 'true' : 'false'}"><div class="ax-frame"><i><b></b><b></b><b></b></i><img src="/images/portfolio/${img}-1200.webp" alt="${esc(name)}: ${esc(kind)}" width="1200" height="800"${i ? ' loading="lazy"' : ' fetchpriority="high"'}></div><div class="ax-cap"><small>${esc(kind)}</small><strong>${esc(name)}</strong><p>${esc(line)}</p><a href="/work/${page}"${i ? ' tabindex="-1"' : ''}>See the case study</a></div></div>`).join('') +
