@@ -25,6 +25,7 @@ import * as A from '../lib/accounts.js';
 import { createPayment, money, options as payOptions } from '../lib/payments.js';
 import { createConversation, linkFor, addMessage, getFile } from '../lib/messages.js';
 import { publicPackages } from '../lib/packages.js';
+import { clevyOn, clevyReply, emailIn, firstLead } from '../lib/clevy.js';
 import { sendResendEmail, ownerEmail, siteUrl, esc, emailShell } from '../lib/email.js';
 import { rateLimit } from '../lib/rate-limit.js';
 import { withMonitor, reportError } from '../lib/monitor.js';
@@ -177,7 +178,7 @@ async function handler(req, res) {
       // ?svc=<page> gives that service page's three packages; ?pkg=<key> adds one package (the account page's "order=")
       const clean = (v) => String(v || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 60);
       const pk = await publicPackages({ svc: clean(q.get('svc')), pkg: clean(q.get('pkg')) });
-      return res.status(200).json({ google: googleOn(), pay_ready: payOptions().ready, packages: pk.map((p) => ({ key: p.key, name: p.name, amount: money(p.amount_minor, p.currency), amount_minor: p.amount_minor,
+      return res.status(200).json({ google: googleOn(), pay_ready: payOptions().ready, clevy: clevyOn(), packages: pk.map((p) => ({ key: p.key, name: p.name, amount: money(p.amount_minor, p.currency), amount_minor: p.amount_minor,
         currency: p.currency, revisions: p.revisions, days: p.days, description: p.description, features: p.features, edited: p.edited, service: p.service || '', tier: p.tier || '' })) });
     }
     if (op === 'google') return googleStart(req, res, q);
@@ -217,6 +218,26 @@ async function handler(req, res) {
   if (!sameSite(req)) return res.status(403).json({ error: 'Not allowed.' });
   const b = req.body && typeof req.body === 'object' ? req.body : {};
   const op = String(b.op || '');
+
+  // Clevy, the AI assistant (lib/clevy.js): public, rate limited, capped per day; an email given in the chat becomes a lead
+  if (op === 'clevy') {
+    if (await limited(req, res, 'clevy-min', 8, 60000) || await limited(req, res, 'clevy-day', 120, 86400000)) return;
+    const history = Array.isArray(b.messages) ? b.messages : [];
+    const out = await clevyReply(history, { page: b.page });
+    const email = emailIn(history), sid = String(b.sid || '').replace(/[^a-z0-9-]/gi, '').slice(0, 64);
+    if (email && sid) {
+      try {
+        if (await firstLead(sid, email)) {
+          const transcript = history.slice(-12).map((m) => (m.role === 'user' ? 'Visitor: ' : 'Clevy: ') + String(m.content || '').slice(0, 800)).join('\n\n');
+          const id = await saveSubmission({ name: email, email, company: '', country: '', message: 'Chat with Clevy (AI assistant):\n\n' + transcript, source: 'clevy chat' });
+          await linkSubmissionToContact(id, { name: email, email, company: '', country: '', source: 'clevy chat' });
+          await mail(ownerEmail(), 'New lead from Clevy: ' + email, '<h2 style="margin:0 0 12px">New lead from the Clevy chat</h2><p><b>' + esc(email) + '</b> left their email while chatting with Clevy.</p><pre style="white-space:pre-wrap;font:14px/1.5 sans-serif;background:#f5f5f7;padding:14px;border-radius:8px">' + esc(transcript) + '</pre>' + button(siteUrl() + '/admin', 'Open the CRM'));
+          out.lead = true;
+        }
+      } catch (e) { console.error('clevy lead not saved:', e.message); }
+    }
+    return res.status(200).json(out);
+  }
 
   if (op === 'signup') {
     if (await limited(req, res, 'acct-signup', 5, 3600000)) return;

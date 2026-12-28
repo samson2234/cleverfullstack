@@ -15,6 +15,7 @@
     "landing": "node scripts/build-landing.js"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
     "@libsql/client": "^0.17.4",
     "@vercel/analytics": "^2.0.1",
     "@vercel/og": "^0.6.2",

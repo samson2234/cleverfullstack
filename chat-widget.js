@@ -8,6 +8,8 @@
   if (window.CSWidget) return;
   var me = document.currentScript, base = (me && me.src) || location.href;
   function asset(name) { var v = me && me.getAttribute(name); return v ? new URL(v, base).href : ''; }
+  // Clevy, the AI assistant (clevy.js): it shows itself only when switched on, and leaves this chat as it is otherwise
+  (function () { var s = asset('data-clevy-src'); if (!s) return; window.CS_CLEVY_CSS = asset('data-clevy-href'); var x = document.createElement('script'); x.src = s; x.defer = true; document.head.appendChild(x); })();
   var KEY = 'cleverstack_chat', AGENT = 'Falope Henry Sam', FIRST = 'Henry';
   var store = { get: function () { try { return JSON.parse(localStorage.getItem(KEY) || 'null') || {}; } catch (e) { return {}; } },
     set: function (o) { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} } };

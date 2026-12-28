@@ -1,0 +1,36 @@
+/* clevy.css: the Clevy AI assistant panel (clevy.js). Dark by default, light with the site's light theme. */
+.cv{--cv-bg:#0f1020;--cv-card:#171a2e;--cv-line:rgba(255,255,255,.12);--cv-fg:#f4f4f8;--cv-mut:#a1a1b5;--cv-me:#4f46e5;
+  position:fixed;right:20px;bottom:96px;z-index:2600;width:380px;max-width:calc(100vw - 24px);height:min(620px,calc(100vh - 130px));display:flex;flex-direction:column;
+  background:var(--cv-bg);color:var(--cv-fg);border:1px solid var(--cv-line);border-radius:22px;box-shadow:0 30px 80px -20px rgba(0,0,0,.6);overflow:hidden;
+  font:15px/1.5 'Geist','Segoe UI',system-ui,sans-serif;opacity:0;transform:translateY(16px) scale(.98);transition:opacity .2s,transform .2s}
+.cv.in{opacity:1;transform:none}.cv[hidden]{display:none}
+html[data-theme=light] .cv{--cv-bg:#fff;--cv-card:#f4f5fb;--cv-line:#e4e5ef;--cv-fg:#0f1020;--cv-mut:#5b5d70}
+.cv-head{display:flex;align-items:center;gap:10px;padding:14px 14px 12px;border-bottom:1px solid var(--cv-line);background:linear-gradient(135deg,rgba(99,102,241,.22),transparent 70%)}
+.cv-av{flex:none;width:40px;height:40px;border-radius:12px;background:rgba(99,102,241,.18);display:grid;place-items:center}.cv-av svg{width:34px;height:34px}
+.cv-t{flex:1;min-width:0}.cv-t b{display:block;font-size:16px}.cv-t small{color:var(--cv-mut);font-size:12.5px}
+.cv-ic{flex:none;width:36px;height:36px;border-radius:10px;border:1px solid var(--cv-line);background:transparent;color:var(--cv-fg);font-size:17px;cursor:pointer;display:grid;place-items:center}
+.cv-ic:hover{background:var(--cv-card)}.cv-ic[aria-pressed=true].cv-mic,.cv-mic.on{background:#ef4444;border-color:#ef4444;color:#fff}
+.cv-list{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
+.cv-m{display:flex;gap:8px;align-items:flex-end;max-width:92%}.cv-m p{margin:0;padding:10px 13px;border-radius:16px;background:var(--cv-card);word-wrap:break-word}
+.cv-m.me{align-self:flex-end}.cv-m.me p{background:var(--cv-me);color:#fff;border-bottom-right-radius:5px}.cv-m.bot p{border-bottom-left-radius:5px}
+.cv-m a{color:#818cf8;font-weight:600}.cv-m.me a{color:#fff}html[data-theme=light] .cv-m.bot a{color:#4f46e5}
+.cv-mini{flex:none;width:26px;height:26px}.cv-mini svg{width:26px;height:26px}
+.cv-typing p{display:flex;gap:4px;padding:14px}.cv-typing i{width:7px;height:7px;border-radius:50%;background:var(--cv-mut);animation:cvdot 1s infinite}.cv-typing i:nth-child(2){animation-delay:.15s}.cv-typing i:nth-child(3){animation-delay:.3s}
+@keyframes cvdot{50%{opacity:.25;transform:translateY(-3px)}}
+.cv-chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 10px}.cv-chips:empty{display:none}
+.cv-chips button{border:1px solid var(--cv-line);background:var(--cv-card);color:var(--cv-fg);border-radius:999px;padding:7px 12px;font:500 13px/1.2 inherit;cursor:pointer}.cv-chips button:hover{border-color:#6366f1}
+.cv-form{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--cv-line)}
+.cv-in{flex:1;min-width:0;border:1px solid var(--cv-line);background:var(--cv-card);color:var(--cv-fg);border-radius:12px;padding:10px 12px;font:15px inherit}
+.cv-in:focus{outline:2px solid #6366f1;outline-offset:0;border-color:transparent}
+.cv-send{flex:none;width:44px;border:0;border-radius:12px;background:#4f46e5;color:#fff;font-size:18px;cursor:pointer}.cv-send[disabled]{opacity:.5;cursor:wait}
+.cv-team{margin:0 12px;border:0;background:none;color:#37C4BB;font:600 13.5px/1 inherit;padding:8px 0;cursor:pointer;text-align:left}.cv-team.pulse{animation:cvp 1.2s 3}
+@keyframes cvp{50%{opacity:.4}}
+.cv-note{margin:0;padding:0 12px 12px;font-size:11.5px;color:var(--cv-mut)}
+.cv.talking .cv-head .cv-mouth{animation:cvtalk .26s infinite alternate}.cv .cv-eye{transform-box:fill-box;transform-origin:center;animation:cvblink 4s infinite}
+@keyframes cvtalk{to{transform:scaleY(2.6);transform-box:fill-box;transform-origin:center}}@keyframes cvblink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.15)}}
+.cv-hello{position:fixed;right:20px;bottom:96px;z-index:2550;display:flex;align-items:center;gap:10px;max-width:300px;padding:10px 34px 10px 10px;border-radius:16px;border:1px solid rgba(255,255,255,.14);
+  background:#171a2e;color:#f4f4f8;font:500 14px/1.4 'Geist','Segoe UI',system-ui,sans-serif;text-align:left;cursor:pointer;box-shadow:0 20px 50px -15px rgba(0,0,0,.6);opacity:0;transform:translateY(10px);transition:all .3s}
+.cv-hello.in{opacity:1;transform:none}.cv-hello i{position:absolute;top:6px;right:10px;font-style:normal;font-size:18px;color:#a1a1b5}
+html[data-theme=light] .cv-hello{background:#fff;color:#0f1020;border-color:#e4e5ef}
+@media (max-width:640px){.cv{right:0;left:0;bottom:0;width:100%;max-width:none;height:min(88vh,calc(100vh - 60px));border-radius:22px 22px 0 0}.cv-hello{right:12px;bottom:84px;max-width:calc(100vw - 100px)}}
+@media (prefers-reduced-motion:reduce){.cv,.cv-hello{transition:none}.cv .cv-eye,.cv-typing i{animation:none}}

@@ -502,3 +502,23 @@ test('service pages: three packages each, three questions each, ordered online; 
   const digest = await A.orderDigest(new Date(Date.now() + 3 * 86400000));
   assert.ok(digest.reminders.some((x) => x.id === o.id), 'in the morning email on the day');
 });
+
+test('Clevy AI assistant: off without a key, cleans the conversation, saves an email as a lead once', async () => {
+  const C = await import('../lib/clevy.js');
+  const had = process.env.ANTHROPIC_API_KEY; delete process.env.ANTHROPIC_API_KEY;
+  assert.equal(C.clevyOn(), false);
+  assert.equal((await get('/api/account?op=config')).body.clevy, false, 'config tells the site Clevy is off');
+  // the conversation: starts and ends with the visitor, alternates, and is trimmed
+  assert.equal(C.cleanHistory([{ role: 'assistant', content: 'Hi' }]), null);
+  const h = C.cleanHistory([{ role: 'assistant', content: 'Hi' }, { role: 'user', content: 'a' }, { role: 'user', content: 'b' }, { role: 'system', content: 'x' }]);
+  assert.deepEqual(h, [{ role: 'user', content: 'a\nb' }]);
+  assert.ok(C.cleanHistory(Array.from({ length: 41 }, (_, i) => ({ role: i % 2 ? 'assistant' : 'user', content: 'x'.repeat(1400) }))).length <= 9);
+  assert.equal(C.emailIn([{ role: 'user', content: 'I am Ann, ann@Example.com, need a site' }]), 'ann@example.com');
+  // with Clevy off the reply hands over to the team, and an email still becomes a CRM lead, once per chat
+  const sid = 'test' + Date.now(), msgs = [{ role: 'user', content: 'Quote please, my email is lead' + Date.now() + '@example.com' }];
+  const r1 = await post({ op: 'clevy', sid, messages: msgs });
+  assert.equal(r1.code, 200); assert.equal(r1.body.off, true); assert.equal(r1.body.lead, true);
+  const r2 = await post({ op: 'clevy', sid, messages: msgs });
+  assert.equal(r2.body.lead, undefined, 'one lead per chat');
+  if (had) process.env.ANTHROPIC_API_KEY = had;
+});
