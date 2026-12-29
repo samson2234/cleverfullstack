@@ -1,20 +1,20 @@
 /* clevy.js: Clevy, the AI assistant on cleverstack.dev. Loaded by chat-widget.js; shows only when the server says
    Clevy is on (/api/account?op=config -> clevy: true), otherwise the normal team chat works exactly as before.
-   - opens from the round chat button; a small greeting appears once per visit
+   - opens from its own "Ask Clevy" button; a small greeting appears once per visit
    - quick questions, typing indicator, clickable links, conversation kept for the visit
    - voice: Clevy reads replies aloud (browser voice, free; switch off with the speaker button), and visitors can talk
      with the microphone where the browser supports it. Browsers only allow sound after the visitor taps something.
-   - "Talk to the team" opens the normal chat with a person at any time */
+   - Clevy has its own button at the bottom left; the team chat keeps its own button on the right */
 (function () {
   'use strict';
   if (window.CSClevy) return;
   var KEY = 'cs_clevy', VOICE = 'cs_clevy_voice', HELLO = 'cs_clevy_hello';
-  var GREETING = "Hi, I'm Clevy, CleverStack's AI assistant 👋 Ask me anything about our services, prices, how ordering works or our work. I'm an AI, and you can talk to the team any time.";
+  var GREETING = "Hi, I'm Clevy, CleverStack's AI assistant 👋 Ask me anything about our services, prices, how ordering works or our work.";
   var CHIPS = ['What do you build?', 'How much is a website?', 'How does ordering work?', 'Is my money safe?', 'Book a free consultation'];
   var ss = { get: function (k) { try { return JSON.parse(sessionStorage.getItem(k) || 'null'); } catch (e) { return null; } }, set: function (k, v) { try { sessionStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
   var st = ss.get(KEY) || { sid: (Date.now().toString(36) + Math.random().toString(36).slice(2, 10)), messages: [] };
   var voiceOn = (function () { try { return localStorage.getItem(VOICE) !== '0'; } catch (e) { return true; } })();
-  var root, list, input, sendBtn, micBtn, voiceBtn, open = false, busy = false;
+  var root, list, input, sendBtn, micBtn, voiceBtn, fab = null, open = false, busy = false;
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var linkify = function (s) { return esc(s).replace(/https?:\/\/[^\s<)]+[^\s<).,!?]/g, function (u) { return '<a href="' + u + '"' + (u.indexOf('https://cleverstack.dev') === 0 ? '' : ' target="_blank" rel="noopener"') + '>' + u.replace(/^https:\/\/cleverstack\.dev/, 'cleverstack.dev') + '</a>'; }).replace(/\n/g, '<br>'); };
   var save = function () { st.messages = st.messages.slice(-30); ss.set(KEY, st); };
@@ -58,12 +58,12 @@
       '<div class="cv-list" aria-live="polite"></div><div class="cv-chips"></div>' +
       '<form class="cv-form"><button type="button" class="cv-ic cv-mic" aria-pressed="false" title="Speak" aria-label="Speak your question"' + (Rec ? '' : ' hidden') + '>&#127908;</button>' +
       '<input class="cv-in" maxlength="1500" placeholder="Ask Clevy anything..." aria-label="Your message"><button class="cv-send" type="submit" aria-label="Send">&#10148;</button></form>' +
-      '<button type="button" class="cv-team">Talk to the team instead &#8594;</button><p class="cv-note">Clevy is an AI and can make mistakes. For orders and payments, talk to the team.</p>';
+      '<p class="cv-note">Clevy is an AI assistant and can make mistakes.</p>';
     document.body.appendChild(root);
     list = root.querySelector('.cv-list'); input = root.querySelector('.cv-in'); sendBtn = root.querySelector('.cv-send'); micBtn = root.querySelector('.cv-mic'); voiceBtn = root.querySelector('.cv-voice');
     setVoiceIcon();
     root.querySelector('.cv-x').addEventListener('click', hide);
-    root.querySelector('.cv-team').addEventListener('click', function () { hide(); if (window.CSWidget) window.CSWidget.open(); else location.href = '/contact?chat=1'; });
+    // (no hand-over button: Clevy is its own chat)
     voiceBtn.addEventListener('click', function () { voiceOn = !voiceOn; try { localStorage.setItem(VOICE, voiceOn ? '1' : '0'); } catch (e) {} if (!voiceOn && synth) synth.cancel(); setVoiceIcon(); });
     micBtn.addEventListener('click', listen);
     root.querySelector('.cv-form').addEventListener('submit', function (e) { e.preventDefault(); send(input.value); });
@@ -83,38 +83,38 @@
     st.messages.push({ role: 'user', content: text }); save(); bubble('user', text);
     var dots = document.createElement('div'); dots.className = 'cv-m bot cv-typing'; dots.innerHTML = '<span class="cv-mini">' + BOT + '</span><p><i></i><i></i><i></i></p>'; list.appendChild(dots); list.scrollTop = list.scrollHeight;
     fetch('/api/account', { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin', body: JSON.stringify({ op: 'clevy', sid: st.sid, page: location.pathname, messages: st.messages }) })
-      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (r.status === 429) j.reply = j.reply || 'You are sending messages quickly. Give me a minute, or talk to the team below.'; return j; }); })
-      .catch(function () { return { reply: 'I lost the connection. Please try again, or talk to the team below.' }; })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (r.status === 429) j.reply = 'You are sending messages quickly. Give me a minute and try again.'; return j; }); })
+      .catch(function () { return { reply: 'I lost the connection. Please try again in a moment.' }; })
       .then(function (j) {
         dots.remove(); busy = false; sendBtn.disabled = false;
-        var reply = j.reply || 'Sorry, something went wrong. Please try again, or talk to the team below.';
+        var reply = j.reply || 'Sorry, something went wrong. Please try again in a moment.';
         st.messages.push({ role: 'assistant', content: reply }); save(); bubble('assistant', reply); say(reply);
-        if (j.handover) root.querySelector('.cv-team').classList.add('pulse');
+        // a reply with handover: Clevy has already asked for an email
         if (window.innerWidth > 640) input.focus();
       });
   }
   function show() {
     if (!root) build(); root.hidden = false; open = true; requestAnimationFrame(function () { root.classList.add('in'); });
     var t = document.querySelector('.cv-hello'); if (t) t.remove();
+    if (fab) fab.setAttribute('aria-expanded', 'true');
     if (!st.greeted) { st.greeted = true; save(); say(GREETING); }
     if (window.innerWidth > 640) setTimeout(function () { input.focus(); }, 80);
   }
-  function hide() { if (!root) return; root.classList.remove('in'); open = false; if (synth) synth.cancel(); stopRec(); setTimeout(function () { if (!open) root.hidden = true; }, 200); }
+  function hide() { if (!root) return; root.classList.remove('in'); open = false; if (fab) fab.setAttribute('aria-expanded', 'false'); if (synth) synth.cancel(); stopRec(); setTimeout(function () { if (!open) root.hidden = true; }, 200); }
 
   // ---------- start: only when Clevy is switched on ----------
   fetch('/api/account?op=config', { credentials: 'same-origin' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (c) {
     if (!c || !c.clevy) return;
     window.CSClevy = { open: show, close: hide };
-    // the round chat button opens Clevy (unless the team has unread replies waiting: then the team chat opens)
-    document.addEventListener('click', function (e) {
-      var f = e.target.closest && e.target.closest('.chat-float');
-      if (!f || f.querySelector('.cw-badge')) return;
-      e.preventDefault(); e.stopImmediatePropagation(); open ? hide() : show();
-    }, true);
-    // a small hello once per visit, beside the chat button
+    // Clevy's own round button, bottom left (the team chat keeps its button on the right)
+    if (!document.querySelector('link[href*="clevy.css"]')) { var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = window.CS_CLEVY_CSS || '/clevy.css'; document.head.appendChild(css); }
+    fab = document.createElement('button'); fab.type = 'button'; fab.className = 'cv-fab'; fab.setAttribute('aria-expanded', 'false'); fab.setAttribute('aria-label', 'Ask Clevy, the CleverStack AI assistant');
+    fab.innerHTML = '<span class="cv-fab-av">' + BOT + '</span><span class="cv-fab-t">Ask Clevy</span>';
+    fab.addEventListener('click', function () { open ? hide() : show(); });
+    document.body.appendChild(fab);
+    // a small hello once per visit, above Clevy's button
     if (!ss.get(HELLO) && window.innerWidth > 380) setTimeout(function () {
-      var f = document.querySelector('.chat-float'); if (!f || open) return; ss.set(HELLO, 1);
-      if (!document.querySelector('link[href*="clevy.css"]')) { var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = window.CS_CLEVY_CSS || '/clevy.css'; document.head.appendChild(css); }
+      if (open) return; ss.set(HELLO, 1);
       var h = document.createElement('button'); h.type = 'button'; h.className = 'cv-hello'; h.innerHTML = '<span class="cv-av">' + BOT + '</span><span>Hi, I\'m Clevy! Ask me anything about CleverStack.</span><i aria-label="Dismiss">&#215;</i>';
       h.addEventListener('click', function (e) { if (e.target.tagName === 'I') { h.remove(); return; } show(); });
       document.body.appendChild(h); setTimeout(function () { h.classList.add('in'); }, 30);
