@@ -26,6 +26,20 @@
   fetch('/api/account?op=config' + (svc ? '&svc=' + encodeURIComponent(svc.getAttribute('data-svc')) : ''), { credentials: 'same-origin' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (c) {
     if (!c || !c.packages) return;
     var byKey = {}; c.packages.forEach(function (p) { byKey[p.key] = p; });
+    // service pages: the "From" price in the hero and the cost answer follow the published packages too
+    if (svc) {
+      var order = { basic: 0, standard: 1, premium: 2 }, T = c.packages.filter(function (p) { return p.tier in order; }).sort(function (a, b) { return order[a.tier] - order[b.tier]; });
+      if (T.length) {
+        var low = T.reduce(function (m, p) { return p.amount_minor < m.amount_minor ? p : m; }, T[0]);
+        var chip = document.querySelector('.quote-card .q b'); if (chip && /^From /.test(chip.textContent)) text(chip, 'From ' + price(low));
+        var LBL = { basic: 'Basic', standard: 'Standard', premium: 'Premium' };
+        document.querySelectorAll('.faq-a p').forEach(function (pEl) {
+          if (pEl.textContent.indexOf('There are three fixed-price packages') !== 0) return;
+          text(pEl, 'There are three fixed-price packages: ' + T.map(function (p) { return p.name + ' (' + LBL[p.tier] + ') at ' + price(p) + ', delivered in about ' + p.days + ' days'; }).join('; ') +
+            '. You see the full price before you order. If you need something bigger or different, ask for a custom offer and we send a fixed quote after a free call.');
+        });
+      }
+    }
     var seen = {}, template = null, grid = null;
     cards.forEach(function (a) {
       var key = (a.getAttribute('href').match(/order=([a-z0-9-]+)/) || [])[1];

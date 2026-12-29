@@ -505,7 +505,7 @@ test('service pages: three packages each, three questions each, ordered online; 
 
 test('Clevy AI assistant: off without a key, cleans the conversation, saves an email as a lead once', async () => {
   const C = await import('../lib/clevy.js');
-  const had = process.env.ANTHROPIC_API_KEY; delete process.env.ANTHROPIC_API_KEY;
+  const had = process.env.ANTHROPIC_API_KEY, hadG = process.env.GEMINI_API_KEY; delete process.env.ANTHROPIC_API_KEY; delete process.env.GEMINI_API_KEY;
   assert.equal(C.clevyOn(), false);
   assert.equal((await get('/api/account?op=config')).body.clevy, false, 'config tells the site Clevy is off');
   // the conversation: starts and ends with the visitor, alternates, and is trimmed
@@ -520,5 +520,5 @@ test('Clevy AI assistant: off without a key, cleans the conversation, saves an e
   assert.equal(r1.code, 200); assert.equal(r1.body.off, true); assert.equal(r1.body.lead, true);
   const r2 = await post({ op: 'clevy', sid, messages: msgs });
   assert.equal(r2.body.lead, undefined, 'one lead per chat');
-  if (had) process.env.ANTHROPIC_API_KEY = had;
+  if (had) process.env.ANTHROPIC_API_KEY = had; if (hadG) process.env.GEMINI_API_KEY = hadG;
 });

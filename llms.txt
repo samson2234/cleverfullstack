@@ -65,7 +65,7 @@
 
 ## Common questions
 ### How much does a Shopify store cost?
-There are three fixed-price packages: Shopify Store Setup (Basic) at $599, delivered in about 7 days; Custom Shopify Store (Standard) at $1,199, delivered in about 12 days; Advanced Shopify Store (Premium) at $1,999, delivered in about 18 days. You see the full price before you order. If you need something bigger or different, ask for a custom offer and we send a fixed quote after a free call.
+There are three fixed-price packages: Shopify Store Setup (Basic) at $599, delivered in about 7 days; Custom Shopify Store (Standard) at $1,199, delivered in about 12 days; Advanced Shopify Store (Premium) at $1,599, delivered in about 18 days. You see the full price before you order. If you need something bigger or different, ask for a custom offer and we send a fixed quote after a free call.
 ### How long does it take to build a Shopify store?
 Most stores are delivered in 10 to 18 days once we have your products, images and branding. A migration or a fully custom theme can take longer, and you will get a specific timeline in your proposal.
 ### How much does an MVP cost?

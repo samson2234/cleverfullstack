@@ -58,7 +58,7 @@
       '<div class="cv-list" aria-live="polite"></div><div class="cv-chips"></div>' +
       '<form class="cv-form"><button type="button" class="cv-ic cv-mic" aria-pressed="false" title="Speak" aria-label="Speak your question"' + (Rec ? '' : ' hidden') + '>&#127908;</button>' +
       '<input class="cv-in" maxlength="1500" placeholder="Ask Clevy anything..." aria-label="Your message"><button class="cv-send" type="submit" aria-label="Send">&#10148;</button></form>' +
-      '<p class="cv-note">Clevy is an AI assistant and can make mistakes.</p>';
+      '<p class="cv-note">Clevy is an AI assistant and can make mistakes. Please don&#39;t share passwords or card details.</p>';
     document.body.appendChild(root);
     list = root.querySelector('.cv-list'); input = root.querySelector('.cv-in'); sendBtn = root.querySelector('.cv-send'); micBtn = root.querySelector('.cv-mic'); voiceBtn = root.querySelector('.cv-voice');
     setVoiceIcon();

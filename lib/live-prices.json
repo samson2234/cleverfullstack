@@ -1,0 +1,2067 @@
+{
+ "business": {
+  "name": "Business Website",
+  "price": 999,
+  "currency": "USD",
+  "days": 14,
+  "revisions": 2,
+  "description": "A full CMS-powered website with a blog, so you can update content yourself and grow your organic traffic.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "Up to 10 pages with CMS (WordPress, Wix, or Squarespace)",
+   "Custom theme tailored to your brand",
+   "Blog setup with categories & tags",
+   "Advanced on-page SEO (schema + sitemap)",
+   "Google Analytics 4 + Google Search Console",
+   "Performance optimization (80+ Lighthouse)",
+   "Cookie consent banner (GDPR-ready)",
+   "2 rounds of revisions",
+   "Editor training video",
+   "Delivery in 7-14 days",
+   "14 days of free fixes after delivery",
+   "Full ownership of the code, designs and files",
+   "Priority replies from the team",
+   "Handover call to walk you through it"
+  ]
+ },
+ "ecommerce": {
+  "name": "E-Commerce Store",
+  "price": 1749,
+  "currency": "USD",
+  "days": 18,
+  "revisions": 2,
+  "description": "A ready-to-sell online store on Shopify or WooCommerce with products, payments, and shipping configured.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "Up to 20 products with categories",
+   "Shopify or WooCommerce setup",
+   "Cart & secure checkout flow",
+   "Payment gateway (Stripe / PayPal / Flutterwave)",
+   "Shipping & tax configuration",
+   "Product search & filtering",
+   "Mobile-optimized storefront",
+   "Order management dashboard",
+   "2 rounds of revisions",
+   "Delivery in 10-18 days",
+   "14 days of free fixes after delivery",
+   "Full ownership of the code, designs and files",
+   "Priority replies from the team",
+   "Handover call to walk you through it"
+  ]
+ },
+ "starter": {
+  "name": "Starter Website",
+  "price": 499,
+  "currency": "USD",
+  "days": 5,
+  "revisions": 3,
+  "description": "Perfect for freelancers, startups, and small businesses who need a clean, professional web presence.",
+  "features": [
+   "Up to 5 pages (Home, About, Services, Contact, etc.)",
+   "Mobile-responsive design",
+   "SEO foundation (meta tags, headings, alt text)",
+   "Contact form with email delivery",
+   "Social media links integration",
+   "Google Maps embed",
+   "1 round of revisions",
+   "Basic analytics setup",
+   "Delivery in 5-7 days"
+  ]
+ },
+ "webapp": {
+  "name": "Custom Web App",
+  "price": 3000,
+  "currency": "USD",
+  "days": 28,
+  "revisions": 3,
+  "description": "A custom dashboard, client portal, or internal tool built with React, Next.js, or Laravel.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "User authentication & roles (login/signup)",
+   "Database design & setup (MySQL / PostgreSQL)",
+   "1 third-party API integration",
+   "Responsive dashboard UI",
+   "Basic admin panel",
+   "Data visualization (charts/tables)",
+   "Form with validation",
+   "3 rounds of revisions",
+   "Delivery in 14-28 days",
+   "30 days of free fixes after delivery",
+   "Full ownership of the code, designs and files",
+   "Priority replies from the team",
+   "Handover call and training for your team",
+   "A plan for what to build next"
+  ]
+ },
+ "seo": {
+  "name": "SEO & Growth",
+  "price": 549,
+  "currency": "USD",
+  "days": 5,
+  "revisions": 1,
+  "description": "Get your site found on Google with a full technical audit, keyword strategy, and analytics setup.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "Full technical SEO audit (50+ checkpoints)",
+   "Keyword research (20+ keywords)",
+   "On-page SEO optimization (up to 10 pages)",
+   "Meta descriptions & title tags rewrite",
+   "Google Analytics 4 setup",
+   "Google Search Console setup",
+   "XML sitemap generation",
+   "Performance recommendations",
+   "1 round of revisions",
+   "Delivery in 3-5 days",
+   "Follow-up call to go through the results",
+   "14 days of follow-up questions answered",
+   "Everything in writing, yours to keep"
+  ]
+ },
+ "redesign": {
+  "name": "Fix & Redesign",
+  "price": 799,
+  "currency": "USD",
+  "days": 10,
+  "revisions": 2,
+  "description": "Already have a site but it's slow, broken, or outdated? We'll fix it, optimize it, and give it a fresh look.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "Full site audit (performance, mobile, SEO)",
+   "Redesign up to 5 existing pages",
+   "Mobile responsiveness fixes",
+   "Speed optimization (target: 80+ Lighthouse)",
+   "Broken link & error fixes",
+   "Contact form repair or install",
+   "Security check & basic hardening",
+   "Content migration (if changing platform)",
+   "2 rounds of revisions",
+   "Delivery in 5-10 days",
+   "14 days of free fixes after delivery",
+   "Full ownership of the code, designs and files",
+   "Priority replies from the team",
+   "Handover call to walk you through it"
+  ]
+ },
+ "shopify-basic": {
+  "name": "Shopify Store Setup",
+  "price": 599,
+  "currency": "USD",
+  "days": 7,
+  "revisions": 1,
+  "description": "A clean Shopify store on a proven theme, styled to your brand and ready to sell.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "Theme set up and styled to your brand",
+   "Up to 15 products added",
+   "Payments, shipping and taxes set up",
+   "Mobile-ready home, collection, product and cart pages",
+   "Basic SEO and Google Analytics",
+   "7 days of free fixes after delivery",
+   "Full ownership of the code, designs and files",
+   "Progress updates in your account"
+  ]
+ },
+ "shopify-standard": {
+  "name": "Custom Shopify Store",
+  "price": 1199,
+  "currency": "USD",
+  "days": 12,
+  "revisions": 2,
+  "description": "A store with custom sections, filters and the apps you need to grow.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "Custom homepage and product page sections",
+   "Up to 40 products with variants",
+   "Collection filters and search",
+   "Reviews, email sign-up and up to 3 apps set up",
+   "SEO setup and speed tuning",
+   "14 days of free fixes after delivery",
+   "Full ownership of the code, designs and files",
+   "Priority replies from the team",
+   "Handover call to walk you through it"
+  ]
+ },
+ "shopify-premium": {
+  "name": "Advanced Shopify Store",
+  "price": 1599,
+  "currency": "USD",
+  "days": 18,
+  "revisions": 3,
+  "description": "A fully custom store, or a move to Shopify from another platform.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "Custom theme sections built in Liquid",
+   "Up to 100 products, or migration from another platform",
+   "Bundles, subscriptions or a product builder",
+   "Klaviyo or email flows connected",
+   "Speed optimisation and launch checks",
+   "30 days of free fixes after delivery",
+   "Full ownership of the code, designs and files",
+   "Priority replies from the team",
+   "Handover call and training for your team",
+   "A plan for what to build next"
+  ]
+ },
+ "wordpress-basic": {
+  "name": "WordPress Starter Site",
+  "price": 449,
+  "currency": "USD",
+  "days": 7,
+  "revisions": 1,
+  "description": "A fast WordPress site you can edit yourself.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "Up to 5 pages on a fast theme",
+   "Mobile-responsive design",
+   "Contact form with email delivery",
+   "Basic SEO setup",
+   "Edit text and images yourself",
+   "7 days of free fixes after delivery",
+   "Full ownership of the code, designs and files",
+   "Progress updates in your account"
+  ]
+ },
+ "wordpress-standard": {
+  "name": "WordPress Business Site",
+  "price": 899,
+  "currency": "USD",
+  "days": 12,
+  "revisions": 2,
+  "description": "A custom-designed site with a blog and full SEO setup.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "Up to 10 pages, custom design",
+   "Blog set up",
+   "SEO plugin and Google Analytics 4",
+   "Speed optimisation",
+   "Cookie consent and editor training",
+   "14 days of free fixes after delivery",
+   "Full ownership of the code, designs and files",
+   "Priority replies from the team",
+   "Handover call to walk you through it"
+  ]
+ },
+ "wordpress-premium": {
+  "name": "WooCommerce Store",
+  "price": 1599,
+  "currency": "USD",
+  "days": 18,
+  "revisions": 3,
+  "description": "A complete online store on WordPress.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "Up to 50 products with variants",
+   "Payments, shipping and tax set up",
+   "Product search and filters",
+   "Order and customer emails",
+   "SEO and speed optimisation",
+   "30 days of free fixes after delivery",
+   "Full ownership of the code, designs and files",
+   "Priority replies from the team",
+   "Handover call and training for your team",
+   "A plan for what to build next"
+  ]
+ },
+ "nextjs-basic": {
+  "name": "Next.js Website",
+  "price": 799,
+  "currency": "USD",
+  "days": 10,
+  "revisions": 2,
+  "description": "A very fast marketing site in Next.js, ready for search engines.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "Up to 5 pages in Next.js",
+   "Fast loading and SEO-ready",
+   "Content you can update (CMS or files)",
+   "Contact form",
+   "Deployed on Vercel",
+   "7 days of free fixes after delivery",
+   "Full ownership of the code, designs and files",
+   "Progress updates in your account"
+  ]
+ },
+ "nextjs-standard": {
+  "name": "Web App MVP",
+  "price": 1799,
+  "currency": "USD",
+  "days": 21,
+  "revisions": 2,
+  "description": "A first version of your web app with logins and a database.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "Sign-up and login",
+   "Up to 6 app screens",
+   "Database and API",
+   "Simple admin view",
+   "Deployed and handed over",
+   "14 days of free fixes after delivery",
+   "Full ownership of the code, designs and files",
+   "Priority replies from the team",
+   "Handover call to walk you through it"
+  ]
+ },
+ "nextjs-premium": {
+  "name": "Custom Web App",
+  "price": 3000,
+  "currency": "USD",
+  "days": 28,
+  "revisions": 3,
+  "description": "A custom dashboard, portal or product with roles and an admin panel.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "Logins with roles and permissions",
+   "Database design",
+   "Up to 12 screens",
+   "1 API integration",
+   "Admin panel and data charts",
+   "30 days of free fixes after delivery",
+   "Full ownership of the code, designs and files",
+   "Priority replies from the team",
+   "Handover call and training for your team",
+   "A plan for what to build next"
+  ]
+ },
+ "saas-basic": {
+  "name": "SaaS Prototype",
+  "price": 1499,
+  "currency": "USD",
+  "days": 14,
+  "revisions": 2,
+  "description": "One core feature working end to end, so you can show real users.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "One core feature, working",
+   "Sign-up and login",
+   "Landing page",
+   "Database",
+   "Deployed for testers",
+   "7 days of free fixes after delivery",
+   "Full ownership of the code, designs and files",
+   "Progress updates in your account"
+  ]
+ },
+ "saas-standard": {
+  "name": "SaaS MVP",
+  "price": 3000,
+  "currency": "USD",
+  "days": 30,
+  "revisions": 3,
+  "description": "A launch-ready MVP with subscriptions and an admin panel.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "Up to 3 core features",
+   "Stripe subscriptions",
+   "User dashboard and admin panel",
+   "Email notifications",
+   "Deployed with analytics",
+   "14 days of free fixes after delivery",
+   "Full ownership of the code, designs and files",
+   "Priority replies from the team",
+   "Handover call to walk you through it"
+  ]
+ },
+ "saas-premium": {
+  "name": "SaaS MVP Plus",
+  "price": 5500,
+  "currency": "USD",
+  "days": 50,
+  "revisions": 3,
+  "description": "A bigger first release with teams, plans and onboarding.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "Up to 6 core features",
+   "Teams, roles and permissions",
+   "Plans, trials and billing",
+   "Onboarding flow",
+   "Product analytics and handover notes",
+   "30 days of free fixes after delivery",
+   "Full ownership of the code, designs and files",
+   "Priority replies from the team",
+   "Handover call and training for your team",
+   "A plan for what to build next"
+  ]
+ },
+ "zoho-basic": {
+  "name": "Zoho CRM Setup",
+  "price": 299,
+  "currency": "USD",
+  "days": 5,
+  "revisions": 1,
+  "description": "Zoho CRM set up around how you sell.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "Modules, fields and layouts set up",
+   "One sales pipeline",
+   "Up to 3 users added",
+   "Import of up to 1,000 records",
+   "7 days of free fixes after delivery",
+   "Full ownership of the code, designs and files",
+   "Progress updates in your account"
+  ]
+ },
+ "zoho-standard": {
+  "name": "Zoho CRM and Automation",
+  "price": 699,
+  "currency": "USD",
+  "days": 10,
+  "revisions": 2,
+  "description": "Your CRM connected to your website, with the busywork automated.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "Everything in Basic",
+   "Website form to CRM",
+   "Up to 5 workflow rules",
+   "Email templates",
+   "Dashboard with key reports",
+   "14 days of free fixes after delivery",
+   "Full ownership of the code, designs and files",
+   "Priority replies from the team",
+   "Handover call to walk you through it"
+  ]
+ },
+ "zoho-premium": {
+  "name": "Zoho CRM Full Build",
+  "price": 1299,
+  "currency": "USD",
+  "days": 18,
+  "revisions": 2,
+  "description": "Custom modules, functions and integrations across your Zoho apps.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "Custom modules",
+   "Deluge functions",
+   "Integrations with Zoho apps or other tools",
+   "Up to 10,000 records moved in",
+   "Training session for your team",
+   "30 days of free fixes after delivery",
+   "Full ownership of the code, designs and files",
+   "Priority replies from the team",
+   "Handover call and training for your team",
+   "A plan for what to build next"
+  ]
+ },
+ "redesign-basic": {
+  "name": "Website Refresh",
+  "price": 399,
+  "currency": "USD",
+  "days": 5,
+  "revisions": 1,
+  "description": "A modern look and quick fixes for a small site.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "New look for up to 3 pages",
+   "Mobile fixes",
+   "Speed fixes",
+   "Broken links fixed",
+   "7 days of free fixes after delivery",
+   "Full ownership of the code, designs and files",
+   "Progress updates in your account"
+  ]
+ },
+ "redesign-standard": {
+  "name": "Fix and Redesign",
+  "price": 799,
+  "currency": "USD",
+  "days": 10,
+  "revisions": 2,
+  "description": "A full audit and redesign of your key pages.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "Full site audit",
+   "Redesign of up to 5 pages",
+   "Speed work to 80+ on Lighthouse",
+   "Contact form repair and security check",
+   "Content moved across",
+   "14 days of free fixes after delivery",
+   "Full ownership of the code, designs and files",
+   "Priority replies from the team",
+   "Handover call to walk you through it"
+  ]
+ },
+ "redesign-premium": {
+  "name": "Full Redesign",
+  "price": 1499,
+  "currency": "USD",
+  "days": 18,
+  "revisions": 3,
+  "description": "A complete new design that keeps your search rankings safe.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "New design for up to 12 pages",
+   "All content moved across",
+   "Redirects so search rankings are kept",
+   "Speed optimisation",
+   "Analytics set up",
+   "30 days of free fixes after delivery",
+   "Full ownership of the code, designs and files",
+   "Priority replies from the team",
+   "Handover call and training for your team",
+   "A plan for what to build next"
+  ]
+ },
+ "landing-basic": {
+  "name": "Landing Page",
+  "price": 249,
+  "currency": "USD",
+  "days": 4,
+  "revisions": 1,
+  "description": "One focused page that turns visitors into leads.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "One page, up to 5 sections",
+   "Mobile-responsive",
+   "Sign-up or contact form",
+   "Basic SEO",
+   "7 days of free fixes after delivery",
+   "Full ownership of the code, designs and files",
+   "Progress updates in your account"
+  ]
+ },
+ "landing-standard": {
+  "name": "Conversion Landing Page",
+  "price": 449,
+  "currency": "USD",
+  "days": 6,
+  "revisions": 2,
+  "description": "A longer page with polished copy and your tools connected.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "Up to 8 sections",
+   "Copy polish",
+   "Form connected to your email tool or CRM",
+   "Analytics and ad pixel set up",
+   "Speed optimised",
+   "14 days of free fixes after delivery",
+   "Full ownership of the code, designs and files",
+   "Priority replies from the team",
+   "Handover call to walk you through it"
+  ]
+ },
+ "landing-premium": {
+  "name": "Launch Page Kit",
+  "price": 749,
+  "currency": "USD",
+  "days": 9,
+  "revisions": 3,
+  "description": "Everything for a launch or an ad campaign.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "Landing page and thank-you page",
+   "A second version for A/B testing",
+   "Scroll animations",
+   "Email tool or CRM connected",
+   "Analytics and ad pixel set up",
+   "30 days of free fixes after delivery",
+   "Full ownership of the code, designs and files",
+   "Priority replies from the team",
+   "Handover call and training for your team",
+   "A plan for what to build next"
+  ]
+ },
+ "seo-basic": {
+  "name": "SEO and Speed Audit",
+  "price": 249,
+  "currency": "USD",
+  "days": 3,
+  "revisions": 1,
+  "description": "Know exactly what is holding your site back.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "Technical SEO audit (50+ checks)",
+   "Speed report with fixes ranked",
+   "10 keyword ideas",
+   "Written action plan",
+   "Follow-up call to go through the results",
+   "Everything in writing, yours to keep"
+  ]
+ },
+ "seo-standard": {
+  "name": "SEO and Growth",
+  "price": 549,
+  "currency": "USD",
+  "days": 5,
+  "revisions": 1,
+  "description": "The audit, plus the fixes done for you on your key pages.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "Technical SEO audit (50+ checks)",
+   "Keyword research (20+ keywords)",
+   "On-page optimisation of up to 10 pages",
+   "Meta title and description rewrites",
+   "Google Analytics 4 and Search Console set up",
+   "Follow-up call to go through the results",
+   "14 days of follow-up questions answered",
+   "Everything in writing, yours to keep"
+  ]
+ },
+ "seo-premium": {
+  "name": "SEO and Speed Pro",
+  "price": 999,
+  "currency": "USD",
+  "days": 10,
+  "revisions": 2,
+  "description": "A bigger SEO and speed project for growing sites.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "Everything in Standard, for up to 25 pages",
+   "Core Web Vitals fixes",
+   "Schema markup",
+   "Internal linking",
+   "3-month content plan",
+   "Follow-up call to go through the results",
+   "30 days of follow-up support",
+   "Priority replies from the team",
+   "Everything in writing, yours to keep"
+  ]
+ },
+ "marketplace-basic": {
+  "name": "Marketplace Starter",
+  "price": 1000,
+  "currency": "USD",
+  "days": 21,
+  "revisions": 2,
+  "description": "A working marketplace where sellers list and buyers check out.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "Seller sign-up and shop pages",
+   "Product listings",
+   "One cart and checkout",
+   "Commission set up",
+   "Admin panel",
+   "7 days of free fixes after delivery",
+   "Full ownership of the code, designs and files",
+   "Progress updates in your account"
+  ]
+ },
+ "marketplace-standard": {
+  "name": "Marketplace Pro",
+  "price": 2500,
+  "currency": "USD",
+  "days": 35,
+  "revisions": 3,
+  "description": "Seller dashboards and automatic payouts.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "Everything in Basic",
+   "Seller dashboards",
+   "Payouts to sellers (Stripe Connect)",
+   "Reviews, search and filters",
+   "Order emails",
+   "14 days of free fixes after delivery",
+   "Full ownership of the code, designs and files",
+   "Priority replies from the team",
+   "Handover call to walk you through it"
+  ]
+ },
+ "marketplace-premium": {
+  "name": "Marketplace Plus",
+  "price": 4500,
+  "currency": "USD",
+  "days": 50,
+  "revisions": 3,
+  "description": "A full marketplace with refunds, disputes and reports.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "Everything in Standard",
+   "Refunds and disputes",
+   "Ledger for every commission and refund",
+   "Multiple currencies",
+   "Reports for you and your sellers",
+   "30 days of free fixes after delivery",
+   "Full ownership of the code, designs and files",
+   "Priority replies from the team",
+   "Handover call and training for your team",
+   "A plan for what to build next"
+  ]
+ },
+ "appfix-basic": {
+  "name": "Quick Fix",
+  "price": 199,
+  "currency": "USD",
+  "days": 3,
+  "revisions": 1,
+  "description": "We fix the bugs that are blocking you.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "Up to 3 bugs fixed",
+   "Notes on what changed",
+   "Tested before handover",
+   "7 days of free fixes after delivery",
+   "Full ownership of the code, designs and files",
+   "Progress updates in your account"
+  ]
+ },
+ "appfix-standard": {
+  "name": "Fix and Launch",
+  "price": 499,
+  "currency": "USD",
+  "days": 7,
+  "revisions": 2,
+  "description": "Your app fixed, checked and live on your own domain.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "Up to 10 issues fixed",
+   "Logins and database rules checked",
+   "Deployed to your domain",
+   "Speed check",
+   "14 days of free fixes after delivery",
+   "Full ownership of the code, designs and files",
+   "Priority replies from the team",
+   "Handover call to walk you through it"
+  ]
+ },
+ "appfix-premium": {
+  "name": "Production Ready",
+  "price": 999,
+  "currency": "USD",
+  "days": 14,
+  "revisions": 2,
+  "description": "A full review so your app is safe for real users and payments.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "Full code review",
+   "Security and data rules fixed",
+   "Payments or emails connected",
+   "Performance work",
+   "Handover notes",
+   "30 days of free fixes after delivery",
+   "Full ownership of the code, designs and files",
+   "Priority replies from the team",
+   "Handover call and training for your team",
+   "A plan for what to build next"
+  ]
+ },
+ "n8n-basic": {
+  "name": "One Automation",
+  "price": 249,
+  "currency": "USD",
+  "days": 4,
+  "revisions": 1,
+  "description": "One workflow that saves you hours every week.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "One workflow, up to 6 steps",
+   "Up to 3 apps connected",
+   "Tested with your data",
+   "Written guide",
+   "7 days of free fixes after delivery",
+   "Full ownership of the code, designs and files",
+   "Progress updates in your account"
+  ]
+ },
+ "n8n-standard": {
+  "name": "Automation Bundle",
+  "price": 549,
+  "currency": "USD",
+  "days": 8,
+  "revisions": 2,
+  "description": "A set of workflows with alerts when something fails.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "Up to 3 workflows",
+   "Up to 15 steps each",
+   "Error alerts",
+   "An AI step where it helps",
+   "Written guide",
+   "14 days of free fixes after delivery",
+   "Full ownership of the code, designs and files",
+   "Priority replies from the team",
+   "Handover call to walk you through it"
+  ]
+ },
+ "n8n-premium": {
+  "name": "Automation System",
+  "price": 999,
+  "currency": "USD",
+  "days": 14,
+  "revisions": 2,
+  "description": "Your business processes running on their own.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "Up to 6 workflows",
+   "n8n set up on your server, or your Make.com account",
+   "Webhooks and APIs",
+   "Error handling and logs",
+   "Written guide",
+   "30 days of free fixes after delivery",
+   "Full ownership of the code, designs and files",
+   "Priority replies from the team",
+   "Handover call and training for your team",
+   "A plan for what to build next"
+  ]
+ },
+ "aiseo-basic": {
+  "name": "AI Visibility Check",
+  "price": 299,
+  "currency": "USD",
+  "days": 5,
+  "revisions": 1,
+  "description": "See how AI assistants answer questions about your business.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "10 key questions checked in ChatGPT, Google AI Overviews, Perplexity, Gemini and Copilot",
+   "Fix list ranked by impact",
+   "AI crawler and llms.txt check",
+   "Follow-up call to go through the results",
+   "Everything in writing, yours to keep"
+  ]
+ },
+ "aiseo-standard": {
+  "name": "AI Visibility Fixes",
+  "price": 699,
+  "currency": "USD",
+  "days": 14,
+  "revisions": 2,
+  "description": "The check, plus the fixes on your key pages.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "Everything in Basic",
+   "Structured data and entity fixes",
+   "Answer-ready rewrites of up to 5 pages",
+   "llms.txt set up",
+   "Tracking sheet for your key questions",
+   "Follow-up call to go through the results",
+   "14 days of follow-up questions answered",
+   "Everything in writing, yours to keep"
+  ]
+ },
+ "aiseo-premium": {
+  "name": "AI Visibility Pro",
+  "price": 1299,
+  "currency": "USD",
+  "days": 28,
+  "revisions": 2,
+  "description": "A bigger round of fixes and tracking.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "Everything in Standard, for up to 12 pages",
+   "25 questions tracked",
+   "Comparison and FAQ content",
+   "Results review after 30 days",
+   "Follow-up call to go through the results",
+   "30 days of follow-up support",
+   "Priority replies from the team",
+   "Everything in writing, yours to keep"
+  ]
+ },
+ "mobile-basic": {
+  "name": "Simple App",
+  "price": 1500,
+  "currency": "USD",
+  "days": 21,
+  "revisions": 2,
+  "description": "A focused app for iPhone and Android.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "iOS and Android (React Native)",
+   "Up to 5 screens",
+   "Login",
+   "Connects to your API or a simple backend",
+   "App Store and Google Play submission",
+   "7 days of free fixes after delivery",
+   "Full ownership of the code, designs and files",
+   "Progress updates in your account"
+  ]
+ },
+ "mobile-standard": {
+  "name": "Business App",
+  "price": 3000,
+  "currency": "USD",
+  "days": 35,
+  "revisions": 3,
+  "description": "A complete app with its own backend and admin panel.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "Up to 12 screens",
+   "Backend and database",
+   "Push notifications",
+   "Admin panel",
+   "App Store and Google Play submission",
+   "14 days of free fixes after delivery",
+   "Full ownership of the code, designs and files",
+   "Priority replies from the team",
+   "Handover call to walk you through it"
+  ]
+ },
+ "mobile-premium": {
+  "name": "Advanced App",
+  "price": 6000,
+  "currency": "USD",
+  "days": 60,
+  "revisions": 3,
+  "description": "A bigger app with payments and real-time features.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "Up to 25 screens",
+   "Payments or subscriptions",
+   "Real-time features",
+   "Analytics",
+   "App Store and Google Play submission",
+   "30 days of free fixes after delivery",
+   "Full ownership of the code, designs and files",
+   "Priority replies from the team",
+   "Handover call and training for your team",
+   "A plan for what to build next"
+  ]
+ },
+ "desktop-basic": {
+  "name": "Desktop Utility",
+  "price": 1500,
+  "currency": "USD",
+  "days": 21,
+  "revisions": 2,
+  "description": "A small desktop tool for one platform.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "Windows or macOS",
+   "Up to 4 screens",
+   "Installer",
+   "Local storage",
+   "7 days of free fixes after delivery",
+   "Full ownership of the code, designs and files",
+   "Progress updates in your account"
+  ]
+ },
+ "desktop-standard": {
+  "name": "Cross-platform App",
+  "price": 3000,
+  "currency": "USD",
+  "days": 35,
+  "revisions": 3,
+  "description": "One app for Windows, macOS and Linux.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "Windows, macOS and Linux",
+   "Up to 10 screens",
+   "Local database",
+   "Auto-updates",
+   "Installers for each platform",
+   "14 days of free fixes after delivery",
+   "Full ownership of the code, designs and files",
+   "Priority replies from the team",
+   "Handover call to walk you through it"
+  ]
+ },
+ "desktop-premium": {
+  "name": "Desktop App Pro",
+  "price": 5000,
+  "currency": "USD",
+  "days": 50,
+  "revisions": 3,
+  "description": "A full desktop product with code signing and cloud sync.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "Up to 20 screens",
+   "Code signing for each platform",
+   "Sync with a cloud backend",
+   "Works offline",
+   "Auto-updates",
+   "30 days of free fixes after delivery",
+   "Full ownership of the code, designs and files",
+   "Priority replies from the team",
+   "Handover call and training for your team",
+   "A plan for what to build next"
+  ]
+ },
+ "plugin-basic": {
+  "name": "Simple Extension",
+  "price": 399,
+  "currency": "USD",
+  "days": 7,
+  "revisions": 1,
+  "description": "A browser extension or WordPress plugin with one main feature.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "Chrome extension or WordPress plugin",
+   "One main feature",
+   "Settings page",
+   "Tested on current versions",
+   "7 days of free fixes after delivery",
+   "Full ownership of the code, designs and files",
+   "Progress updates in your account"
+  ]
+ },
+ "plugin-standard": {
+  "name": "Plugin Pro",
+  "price": 999,
+  "currency": "USD",
+  "days": 14,
+  "revisions": 2,
+  "description": "More features, an API connection and store submission.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "Up to 4 features",
+   "API integration",
+   "Chrome Web Store or WordPress.org submission",
+   "Documentation",
+   "14 days of free fixes after delivery",
+   "Full ownership of the code, designs and files",
+   "Priority replies from the team",
+   "Handover call to walk you through it"
+  ]
+ },
+ "plugin-premium": {
+  "name": "Advanced Plugin",
+  "price": 1999,
+  "currency": "USD",
+  "days": 28,
+  "revisions": 3,
+  "description": "A product you can sell, with licensing.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "Chrome, Firefox and Edge, or a WooCommerce plugin",
+   "Licence keys or payments",
+   "Up to 8 features",
+   "Documentation and store submission",
+   "30 days of free fixes after delivery",
+   "Full ownership of the code, designs and files",
+   "Priority replies from the team",
+   "Handover call and training for your team",
+   "A plan for what to build next"
+  ]
+ },
+ "fullstack-basic": {
+  "name": "Feature Sprint",
+  "price": 499,
+  "currency": "USD",
+  "days": 7,
+  "revisions": 1,
+  "description": "One feature built end to end by a full-stack developer.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "One feature: frontend, backend and database",
+   "Code review",
+   "Deployed to your app",
+   "7 days of free fixes after delivery",
+   "Full ownership of the code, designs and files",
+   "Progress updates in your account"
+  ]
+ },
+ "fullstack-standard": {
+  "name": "Two-week Sprint",
+  "price": 1499,
+  "currency": "USD",
+  "days": 14,
+  "revisions": 2,
+  "description": "A batch of features or fixes with updates every day.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "Up to 4 features or a set of fixes",
+   "Daily written updates",
+   "Tests for key flows",
+   "Deployed to your app",
+   "14 days of free fixes after delivery",
+   "Full ownership of the code, designs and files",
+   "Priority replies from the team",
+   "Handover call to walk you through it"
+  ]
+ },
+ "fullstack-premium": {
+  "name": "One-month Build",
+  "price": 2999,
+  "currency": "USD",
+  "days": 30,
+  "revisions": 3,
+  "description": "A month of focused work with weekly demos.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "Up to 10 features",
+   "Weekly demos",
+   "A project lead as your contact",
+   "Tests and handover notes",
+   "30 days of free fixes after delivery",
+   "Full ownership of the code, designs and files",
+   "Priority replies from the team",
+   "Handover call and training for your team",
+   "A plan for what to build next"
+  ]
+ },
+ "frontend-basic": {
+  "name": "UI Fixes",
+  "price": 199,
+  "currency": "USD",
+  "days": 3,
+  "revisions": 1,
+  "description": "We fix the layout and styling problems in your app or site.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "Up to 5 UI issues fixed",
+   "Checked on mobile and desktop",
+   "Notes on what changed",
+   "7 days of free fixes after delivery",
+   "Full ownership of the code, designs and files",
+   "Progress updates in your account"
+  ]
+ },
+ "frontend-standard": {
+  "name": "Page Build",
+  "price": 599,
+  "currency": "USD",
+  "days": 7,
+  "revisions": 2,
+  "description": "Pages built from your designs, pixel for pixel.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "Up to 3 pages from your Figma",
+   "Responsive on every screen",
+   "Animations",
+   "Accessibility basics",
+   "14 days of free fixes after delivery",
+   "Full ownership of the code, designs and files",
+   "Priority replies from the team",
+   "Handover call to walk you through it"
+  ]
+ },
+ "frontend-premium": {
+  "name": "Frontend Build",
+  "price": 1499,
+  "currency": "USD",
+  "days": 18,
+  "revisions": 3,
+  "description": "A complete frontend with a reusable component library.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "Up to 10 screens",
+   "Component library",
+   "Connected to your API",
+   "Accessibility checks",
+   "30 days of free fixes after delivery",
+   "Full ownership of the code, designs and files",
+   "Priority replies from the team",
+   "Handover call and training for your team",
+   "A plan for what to build next"
+  ]
+ },
+ "backend-basic": {
+  "name": "API Endpoint",
+  "price": 299,
+  "currency": "USD",
+  "days": 4,
+  "revisions": 1,
+  "description": "A few endpoints or one integration, done properly.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "Up to 3 endpoints, or one integration",
+   "Input checks and error handling",
+   "Notes for your team",
+   "7 days of free fixes after delivery",
+   "Full ownership of the code, designs and files",
+   "Progress updates in your account"
+  ]
+ },
+ "backend-standard": {
+  "name": "Backend Module",
+  "price": 999,
+  "currency": "USD",
+  "days": 14,
+  "revisions": 2,
+  "description": "A complete backend module with logins and documentation.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "Database design",
+   "Logins and roles",
+   "Up to 10 endpoints",
+   "API documentation",
+   "14 days of free fixes after delivery",
+   "Full ownership of the code, designs and files",
+   "Priority replies from the team",
+   "Handover call to walk you through it"
+  ]
+ },
+ "backend-premium": {
+  "name": "Full Backend",
+  "price": 2499,
+  "currency": "USD",
+  "days": 28,
+  "revisions": 3,
+  "description": "The whole backend for your product.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "Complete API",
+   "Roles and permissions",
+   "Payments and webhooks",
+   "Tests and deployment",
+   "30 days of free fixes after delivery",
+   "Full ownership of the code, designs and files",
+   "Priority replies from the team",
+   "Handover call and training for your team",
+   "A plan for what to build next"
+  ]
+ },
+ "claudecode-basic": {
+  "name": "AI Code Review",
+  "price": 199,
+  "currency": "USD",
+  "days": 3,
+  "revisions": 1,
+  "description": "A senior review of code written with AI tools.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "Review of your AI-written code",
+   "List of risks and bugs",
+   "Fix plan in priority order",
+   "7 days of free fixes after delivery",
+   "Full ownership of the code, designs and files",
+   "Progress updates in your account"
+  ]
+ },
+ "claudecode-standard": {
+  "name": "Claude Code Sprint",
+  "price": 799,
+  "currency": "USD",
+  "days": 10,
+  "revisions": 2,
+  "description": "Features built with Claude Code and checked by a senior developer.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "Up to 4 features",
+   "Every change reviewed by a developer",
+   "Tests for key flows",
+   "Deployed to your app",
+   "14 days of free fixes after delivery",
+   "Full ownership of the code, designs and files",
+   "Priority replies from the team",
+   "Handover call to walk you through it"
+  ]
+ },
+ "claudecode-premium": {
+  "name": "AI-assisted Build",
+  "price": 2499,
+  "currency": "USD",
+  "days": 28,
+  "revisions": 3,
+  "description": "A full build, fast, with human review at every step.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "Web app built with Claude Code",
+   "Logins, database and admin panel",
+   "Every change reviewed by a developer",
+   "Tests and handover notes",
+   "30 days of free fixes after delivery",
+   "Full ownership of the code, designs and files",
+   "Priority replies from the team",
+   "Handover call and training for your team",
+   "A plan for what to build next"
+  ]
+ },
+ "dental-basic": {
+  "name": "Clinic Website",
+  "price": 499,
+  "currency": "USD",
+  "days": 7,
+  "revisions": 1,
+  "description": "A clean clinic website patients can trust.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "Up to 5 pages",
+   "Treatment and team pages",
+   "Map, opening hours and contact form",
+   "Mobile-friendly and SEO-ready",
+   "7 days of free fixes after delivery",
+   "Full ownership of the code, designs and files",
+   "Progress updates in your account"
+  ]
+ },
+ "dental-standard": {
+  "name": "Clinic Website and Booking",
+  "price": 999,
+  "currency": "USD",
+  "days": 12,
+  "revisions": 2,
+  "description": "More pages, online booking and local search.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "Up to 10 pages",
+   "Online booking connected",
+   "Reviews shown on the site",
+   "Local SEO setup",
+   "Edit it yourself",
+   "14 days of free fixes after delivery",
+   "Full ownership of the code, designs and files",
+   "Priority replies from the team",
+   "Handover call to walk you through it"
+  ]
+ },
+ "dental-premium": {
+  "name": "Multi-location Clinic",
+  "price": 1749,
+  "currency": "USD",
+  "days": 18,
+  "revisions": 3,
+  "description": "For practices with several locations.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "Up to 20 pages",
+   "A page for each location",
+   "Team profiles",
+   "Online booking",
+   "Blog and local SEO",
+   "30 days of free fixes after delivery",
+   "Full ownership of the code, designs and files",
+   "Priority replies from the team",
+   "Handover call and training for your team",
+   "A plan for what to build next"
+  ]
+ },
+ "law-basic": {
+  "name": "Law Firm Starter",
+  "price": 499,
+  "currency": "USD",
+  "days": 7,
+  "revisions": 1,
+  "description": "A professional site for a solo lawyer or small firm.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "Up to 5 pages",
+   "Practice area and attorney pages",
+   "Consultation form",
+   "Mobile-friendly and SEO-ready",
+   "7 days of free fixes after delivery",
+   "Full ownership of the code, designs and files",
+   "Progress updates in your account"
+  ]
+ },
+ "law-standard": {
+  "name": "Law Firm Website",
+  "price": 999,
+  "currency": "USD",
+  "days": 12,
+  "revisions": 2,
+  "description": "A page for every practice area and attorney.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "Up to 10 pages",
+   "Practice area pages",
+   "Attorney profiles",
+   "Blog",
+   "Consultation form",
+   "14 days of free fixes after delivery",
+   "Full ownership of the code, designs and files",
+   "Priority replies from the team",
+   "Handover call to walk you through it"
+  ]
+ },
+ "law-premium": {
+  "name": "Law Firm Pro",
+  "price": 1749,
+  "currency": "USD",
+  "days": 18,
+  "revisions": 3,
+  "description": "For firms with several offices and intake forms.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "Up to 20 pages",
+   "Several offices",
+   "Client intake forms",
+   "Blog and local SEO",
+   "Edit it yourself",
+   "30 days of free fixes after delivery",
+   "Full ownership of the code, designs and files",
+   "Priority replies from the team",
+   "Handover call and training for your team",
+   "A plan for what to build next"
+  ]
+ },
+ "realestate-basic": {
+  "name": "Agent Website",
+  "price": 499,
+  "currency": "USD",
+  "days": 7,
+  "revisions": 1,
+  "description": "A personal site for an agent that brings in leads.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "Up to 5 pages",
+   "About, services and areas pages",
+   "Lead form",
+   "Mobile-friendly and SEO-ready",
+   "7 days of free fixes after delivery",
+   "Full ownership of the code, designs and files",
+   "Progress updates in your account"
+  ]
+ },
+ "realestate-standard": {
+  "name": "Agency Website",
+  "price": 999,
+  "currency": "USD",
+  "days": 12,
+  "revisions": 2,
+  "description": "Listings you manage yourself and lead capture on every page.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "Up to 10 pages",
+   "Listings you add and edit",
+   "Lead forms on every listing",
+   "Area guides",
+   "Edit it yourself",
+   "14 days of free fixes after delivery",
+   "Full ownership of the code, designs and files",
+   "Priority replies from the team",
+   "Handover call to walk you through it"
+  ]
+ },
+ "realestate-premium": {
+  "name": "Listings Search Website",
+  "price": 1999,
+  "currency": "USD",
+  "days": 21,
+  "revisions": 3,
+  "description": "Property search from your listings feed (IDX).",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "Up to 20 pages",
+   "IDX or listings feed search (provider fees not included)",
+   "Saved searches and alerts",
+   "Agent profiles",
+   "Local SEO",
+   "30 days of free fixes after delivery",
+   "Full ownership of the code, designs and files",
+   "Priority replies from the team",
+   "Handover call and training for your team",
+   "A plan for what to build next"
+  ]
+ },
+ "restaurant-basic": {
+  "name": "Restaurant Website",
+  "price": 349,
+  "currency": "USD",
+  "days": 5,
+  "revisions": 1,
+  "description": "A mouth-watering site with your menu and opening hours.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "Up to 4 pages",
+   "Menu page",
+   "Map, hours and contact",
+   "Photo gallery",
+   "Mobile-friendly",
+   "7 days of free fixes after delivery",
+   "Full ownership of the code, designs and files",
+   "Progress updates in your account"
+  ]
+ },
+ "restaurant-standard": {
+  "name": "Restaurant and Bookings",
+  "price": 699,
+  "currency": "USD",
+  "days": 9,
+  "revisions": 2,
+  "description": "A menu you can edit and table bookings online.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "Up to 8 pages",
+   "Menu you can edit",
+   "Table bookings connected",
+   "Google Business Profile tips",
+   "Local SEO",
+   "14 days of free fixes after delivery",
+   "Full ownership of the code, designs and files",
+   "Priority replies from the team",
+   "Handover call to walk you through it"
+  ]
+ },
+ "restaurant-premium": {
+  "name": "Online Ordering",
+  "price": 1199,
+  "currency": "USD",
+  "days": 14,
+  "revisions": 2,
+  "description": "Take orders online, for one or more locations.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "Up to 12 pages",
+   "Online ordering connected",
+   "Several locations",
+   "Bookings",
+   "Local SEO",
+   "30 days of free fixes after delivery",
+   "Full ownership of the code, designs and files",
+   "Priority replies from the team",
+   "Handover call and training for your team",
+   "A plan for what to build next"
+  ]
+ },
+ "saasweb-basic": {
+  "name": "Startup Launch Site",
+  "price": 599,
+  "currency": "USD",
+  "days": 7,
+  "revisions": 1,
+  "description": "A sharp launch site with your pricing page.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "Up to 5 pages",
+   "Pricing page",
+   "Sign-up or waitlist form",
+   "SEO-ready",
+   "7 days of free fixes after delivery",
+   "Full ownership of the code, designs and files",
+   "Progress updates in your account"
+  ]
+ },
+ "saasweb-standard": {
+  "name": "SaaS Marketing Site",
+  "price": 999,
+  "currency": "USD",
+  "days": 12,
+  "revisions": 2,
+  "description": "A full marketing site with a blog.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "Up to 10 pages",
+   "Blog",
+   "Feature and use-case pages",
+   "Analytics",
+   "Edit it yourself",
+   "14 days of free fixes after delivery",
+   "Full ownership of the code, designs and files",
+   "Priority replies from the team",
+   "Handover call to walk you through it"
+  ]
+ },
+ "saasweb-premium": {
+  "name": "SaaS Site Pro",
+  "price": 1799,
+  "currency": "USD",
+  "days": 18,
+  "revisions": 3,
+  "description": "A bigger site with docs and a changelog.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "Up to 20 pages",
+   "Docs and changelog",
+   "Integrations page",
+   "Animations",
+   "SEO and analytics",
+   "30 days of free fixes after delivery",
+   "Full ownership of the code, designs and files",
+   "Priority replies from the team",
+   "Handover call and training for your team",
+   "A plan for what to build next"
+  ]
+ },
+ "ecom-basic": {
+  "name": "Store Setup",
+  "price": 599,
+  "currency": "USD",
+  "days": 7,
+  "revisions": 1,
+  "description": "A store on Shopify or WooCommerce, ready to sell.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "Shopify or WooCommerce",
+   "Up to 15 products",
+   "Payments and shipping set up",
+   "Mobile-ready",
+   "Basic SEO",
+   "7 days of free fixes after delivery",
+   "Full ownership of the code, designs and files",
+   "Progress updates in your account"
+  ]
+ },
+ "ecom-standard": {
+  "name": "Growth Store",
+  "price": 1199,
+  "currency": "USD",
+  "days": 12,
+  "revisions": 2,
+  "description": "A custom store with filters and email sign-up.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "Up to 40 products",
+   "Custom homepage and product pages",
+   "Filters and search",
+   "Email sign-up and reviews",
+   "SEO and speed",
+   "14 days of free fixes after delivery",
+   "Full ownership of the code, designs and files",
+   "Priority replies from the team",
+   "Handover call to walk you through it"
+  ]
+ },
+ "ecom-premium": {
+  "name": "Advanced Store",
+  "price": 1999,
+  "currency": "USD",
+  "days": 18,
+  "revisions": 3,
+  "description": "A large catalogue, or a move from another platform.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "Up to 100 products, or migration",
+   "Bundles or subscriptions",
+   "Email flows connected",
+   "Speed optimisation",
+   "Launch checks",
+   "30 days of free fixes after delivery",
+   "Full ownership of the code, designs and files",
+   "Priority replies from the team",
+   "Handover call and training for your team",
+   "A plan for what to build next"
+  ]
+ },
+ "cleaning-basic": {
+  "name": "Cleaning Website",
+  "price": 349,
+  "currency": "USD",
+  "days": 5,
+  "revisions": 1,
+  "description": "A site that makes it easy to call or ask for a quote.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "Up to 4 pages",
+   "Click-to-call",
+   "Quote request form",
+   "Mobile-friendly and SEO-ready",
+   "7 days of free fixes after delivery",
+   "Full ownership of the code, designs and files",
+   "Progress updates in your account"
+  ]
+ },
+ "cleaning-standard": {
+  "name": "Cleaning Website Pro",
+  "price": 699,
+  "currency": "USD",
+  "days": 9,
+  "revisions": 2,
+  "description": "Service area pages to show up in local search.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "Up to 8 pages",
+   "Service area pages",
+   "Reviews on the site",
+   "Quote form on every page",
+   "Local SEO",
+   "14 days of free fixes after delivery",
+   "Full ownership of the code, designs and files",
+   "Priority replies from the team",
+   "Handover call to walk you through it"
+  ]
+ },
+ "cleaning-premium": {
+  "name": "Online Booking",
+  "price": 1199,
+  "currency": "USD",
+  "days": 14,
+  "revisions": 2,
+  "description": "Customers book and pay online.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "Up to 15 pages",
+   "Online booking with payments",
+   "Service area pages",
+   "Reviews",
+   "Local SEO",
+   "30 days of free fixes after delivery",
+   "Full ownership of the code, designs and files",
+   "Priority replies from the team",
+   "Handover call and training for your team",
+   "A plan for what to build next"
+  ]
+ },
+ "coaching-basic": {
+  "name": "Coaching Website",
+  "price": 349,
+  "currency": "USD",
+  "days": 5,
+  "revisions": 1,
+  "description": "A personal site that books discovery calls.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "Up to 4 pages",
+   "About and services pages",
+   "Booking link",
+   "Mobile-friendly and SEO-ready",
+   "7 days of free fixes after delivery",
+   "Full ownership of the code, designs and files",
+   "Progress updates in your account"
+  ]
+ },
+ "coaching-standard": {
+  "name": "Coaching and Payments",
+  "price": 699,
+  "currency": "USD",
+  "days": 9,
+  "revisions": 2,
+  "description": "Sessions booked and paid for online.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "Up to 8 pages",
+   "Booking and payments",
+   "Blog",
+   "Email sign-up",
+   "14 days of free fixes after delivery",
+   "Full ownership of the code, designs and files",
+   "Priority replies from the team",
+   "Handover call to walk you through it"
+  ]
+ },
+ "coaching-premium": {
+  "name": "Coaching Platform",
+  "price": 1299,
+  "currency": "USD",
+  "days": 18,
+  "revisions": 3,
+  "description": "Courses or a members area for your clients.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "Up to 12 pages",
+   "Courses or members area",
+   "Booking and payments",
+   "Email sign-up",
+   "Edit it yourself",
+   "30 days of free fixes after delivery",
+   "Full ownership of the code, designs and files",
+   "Priority replies from the team",
+   "Handover call and training for your team",
+   "A plan for what to build next"
+  ]
+ },
+ "aiint-basic": {
+  "name": "AI Feature",
+  "price": 499,
+  "currency": "USD",
+  "days": 10,
+  "revisions": 2,
+  "description": "One AI feature built into your website, app or CRM.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "One AI feature: summaries, drafting, sorting or questions and answers",
+   "OpenAI, Claude or Gemini, chosen for your task",
+   "Usage and cost limits",
+   "Logging of every request",
+   "Tested with real examples from your business",
+   "7 days of free fixes after delivery",
+   "Full ownership of the code, designs and files",
+   "Progress updates in your account"
+  ]
+ },
+ "aiint-standard": {
+  "name": "AI on Your Data",
+  "price": 1299,
+  "currency": "USD",
+  "days": 18,
+  "revisions": 2,
+  "description": "AI that answers from your own documents or database.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "Answers from your documents, help centre or database",
+   "Up to 3 AI features",
+   "Checks and fallbacks when the AI is unsure",
+   "Admin view of questions and answers",
+   "Privacy review of what data leaves your systems",
+   "14 days of free fixes after delivery",
+   "Full ownership of the code, designs and files",
+   "Priority replies from the team",
+   "Handover call to walk you through it"
+  ]
+ },
+ "aiint-premium": {
+  "name": "AI Integration Suite",
+  "price": 2499,
+  "currency": "USD",
+  "days": 30,
+  "revisions": 3,
+  "description": "AI across your website, app and CRM, with a usage dashboard.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "Up to 6 AI features across your website, app and CRM",
+   "Answers from your own data",
+   "Easy switch between AI providers",
+   "Dashboard of usage and costs",
+   "Training for your team",
+   "30 days of free fixes after delivery",
+   "Full ownership of the code, designs and files",
+   "Priority replies from the team",
+   "Handover call and training for your team",
+   "A plan for what to build next"
+  ]
+ },
+ "chatbot-basic": {
+  "name": "Website Chatbot",
+  "price": 349,
+  "currency": "USD",
+  "days": 6,
+  "revisions": 2,
+  "description": "An AI chatbot on your website that answers from your content and captures leads.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "Chatbot on your website, in your brand",
+   "Trained on up to 30 pages or documents",
+   "Lead capture sent to your email",
+   "Says when it does not know, and offers your contact details",
+   "Tested with real customer questions",
+   "7 days of free fixes after delivery",
+   "Full ownership of the code, designs and files",
+   "Progress updates in your account"
+  ]
+ },
+ "chatbot-standard": {
+  "name": "Chatbot Pro",
+  "price": 799,
+  "currency": "USD",
+  "days": 12,
+  "revisions": 2,
+  "description": "Website and WhatsApp, connected to your CRM or help desk.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "Website plus WhatsApp or Messenger",
+   "Trained on up to 100 pages or documents",
+   "Leads and chats sent to your CRM or help desk",
+   "Hand-over to a person with the chat history",
+   "Weekly report of questions and answers",
+   "14 days of free fixes after delivery",
+   "Full ownership of the code, designs and files",
+   "Priority replies from the team",
+   "Handover call to walk you through it"
+  ]
+ },
+ "chatbot-premium": {
+  "name": "Chatbot Suite",
+  "price": 1499,
+  "currency": "USD",
+  "days": 21,
+  "revisions": 3,
+  "description": "Bookings, order lookups and several languages across your channels.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "Up to 3 channels",
+   "Bookings or order lookups connected",
+   "Several languages",
+   "Unlimited pages and documents",
+   "Analytics dashboard",
+   "30 days of free fixes after delivery",
+   "Full ownership of the code, designs and files",
+   "Priority replies from the team",
+   "Handover call and training for your team",
+   "A plan for what to build next"
+  ]
+ },
+ "ml-basic": {
+  "name": "Data Review and Prototype",
+  "price": 799,
+  "currency": "USD",
+  "days": 10,
+  "revisions": 1,
+  "description": "Find out what your data can predict, with a first working model.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "Review of your data and what it can predict",
+   "A first working model",
+   "Honest evaluation on unseen data",
+   "Written recommendation for next steps",
+   "7 days of free fixes after delivery",
+   "Full ownership of the code, designs and files",
+   "Progress updates in your account"
+  ]
+ },
+ "ml-standard": {
+  "name": "Production Model",
+  "price": 2499,
+  "currency": "USD",
+  "days": 28,
+  "revisions": 2,
+  "description": "A tuned model deployed where your team or app uses it.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "Model trained and tuned on your data",
+   "Deployed as an API, a scheduled job or an app feature",
+   "Monitoring and alerts",
+   "Retraining guide and documentation",
+   "14 days of free fixes after delivery",
+   "Full ownership of the code, designs and files",
+   "Priority replies from the team",
+   "Handover call to walk you through it"
+  ]
+ },
+ "ml-premium": {
+  "name": "ML System",
+  "price": 4999,
+  "currency": "USD",
+  "days": 45,
+  "revisions": 3,
+  "description": "Several models or a recommendation system with its own data pipeline.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "Up to 3 models, or a recommendation system",
+   "Data pipeline from your systems",
+   "Automatic retraining schedule",
+   "Dashboard of model results",
+   "Handover to your team",
+   "30 days of free fixes after delivery",
+   "Full ownership of the code, designs and files",
+   "Priority replies from the team",
+   "Handover call and training for your team",
+   "A plan for what to build next"
+  ]
+ },
+ "aidev-basic": {
+  "name": "AI Feature Sprint",
+  "price": 599,
+  "currency": "USD",
+  "days": 7,
+  "revisions": 1,
+  "description": "One AI feature built end to end by a full-stack AI developer.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "One AI feature: interface, backend and AI",
+   "A test set from your real examples",
+   "Cost limits",
+   "Deployed to your app",
+   "7 days of free fixes after delivery",
+   "Full ownership of the code, designs and files",
+   "Progress updates in your account"
+  ]
+ },
+ "aidev-standard": {
+  "name": "AI App MVP",
+  "price": 2499,
+  "currency": "USD",
+  "days": 28,
+  "revisions": 2,
+  "description": "A web app with an AI assistant on your data, logins and an admin panel.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "Web app with sign-up and login",
+   "AI assistant that answers from your data",
+   "Admin panel",
+   "Usage and cost tracking",
+   "Deployed and handed over",
+   "14 days of free fixes after delivery",
+   "Full ownership of the code, designs and files",
+   "Priority replies from the team",
+   "Handover call to walk you through it"
+  ]
+ },
+ "aidev-premium": {
+  "name": "AI Product",
+  "price": 4999,
+  "currency": "USD",
+  "days": 45,
+  "revisions": 3,
+  "description": "A full AI product with agents, billing and analytics.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "AI agents that take approved actions in your tools",
+   "Subscriptions and billing",
+   "Up to 15 screens",
+   "Logs of every AI action",
+   "Analytics and handover",
+   "30 days of free fixes after delivery",
+   "Full ownership of the code, designs and files",
+   "Priority replies from the team",
+   "Handover call and training for your team",
+   "A plan for what to build next"
+  ]
+ },
+ "aiconsult-basic": {
+  "name": "AI Opportunity Plan",
+  "price": 199,
+  "currency": "USD",
+  "days": 3,
+  "revisions": 1,
+  "description": "A call and a short written plan: where AI helps your business first.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "60-minute call about how you work",
+   "Top 5 AI opportunities, ranked",
+   "Tool advice with costs",
+   "Short written plan",
+   "Follow-up call to go through the results",
+   "Everything in writing, yours to keep"
+  ]
+ },
+ "aiconsult-standard": {
+  "name": "AI Plan for Your Business",
+  "price": 599,
+  "currency": "USD",
+  "days": 10,
+  "revisions": 1,
+  "description": "A full review with your team and a costed plan.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "Up to 3 calls with you and your team",
+   "Review of your main processes",
+   "Opportunities ranked by value and effort, with costs",
+   "Recommended tools and what to drop",
+   "Simple AI rules for your staff",
+   "Follow-up call to go through the results",
+   "14 days of follow-up questions answered",
+   "Everything in writing, yours to keep"
+  ]
+ },
+ "aiconsult-premium": {
+  "name": "AI Roadmap and Workshop",
+  "price": 1199,
+  "currency": "USD",
+  "days": 18,
+  "revisions": 2,
+  "description": "A six-month roadmap, a team workshop and a working prototype of your top idea.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "Everything in Standard",
+   "Team workshop (online)",
+   "6-month AI roadmap",
+   "A working prototype of your top idea",
+   "AI policy for your staff",
+   "Follow-up call to go through the results",
+   "30 days of follow-up support",
+   "Priority replies from the team",
+   "Everything in writing, yours to keep"
+  ]
+ },
+ "translation-basic": {
+  "name": "Translation Basic",
+  "price": 99,
+  "currency": "USD",
+  "days": 2,
+  "revisions": 1,
+  "description": "Up to 1,000 words, translated by a professional.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "Up to 1,000 words",
+   "Japanese, English or Thai",
+   "Delivered in your file format",
+   "1 round of changes",
+   "Free corrections for 14 days",
+   "Progress updates in your account"
+  ]
+ },
+ "translation-standard": {
+  "name": "Translation Standard",
+  "price": 449,
+  "currency": "USD",
+  "days": 4,
+  "revisions": 1,
+  "description": "Up to 5,000 words with a second-pass review.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "Up to 5,000 words",
+   "Second-pass review",
+   "Glossary",
+   "Delivered in your file format",
+   "Free corrections for 14 days",
+   "Your glossary kept for your next project",
+   "Priority replies from the team"
+  ]
+ },
+ "translation-premium": {
+  "name": "Translation Premium",
+  "price": 999,
+  "currency": "USD",
+  "days": 8,
+  "revisions": 2,
+  "description": "Up to 12,000 words, with checks in your game or app.",
+  "features": [
+   "Free 30-minute consultation before you order",
+   "Up to 12,000 words",
+   "Second-pass review",
+   "Glossary and style guide",
+   "Language check in your build (LQA)",
+   "Free corrections for 30 days",
+   "Your glossary and style guide kept for next time",
+   "Priority replies from the team"
+  ]
+ }
+}
